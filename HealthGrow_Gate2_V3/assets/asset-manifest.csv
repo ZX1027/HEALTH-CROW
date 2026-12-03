@@ -1,0 +1,39 @@
+﻿素材,路徑,來源,狀態,用途
+原始提案,assets/references/Gate1_原始提案.docx,使用者附件,內部參考；公開權限待確認,需求依據
+花園示意,assets/images/garden.svg,本次AI自製,草稿,P03
+健康任務,data/mock_tasks.json,Gate1及AI整理,虛構規格,P01
+安全題庫,data/mock_scenarios.json,AI建立空題框架,待查證及審核,P02
+官方資料,assets/references/source-notes.md,官方入口待查,未核對,專業審查
+P01,assets/images/P01.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+P02,assets/images/P02.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+P03,assets/images/P03.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+activity-icon,assets/images/activity-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+bp-icon,assets/images/bp-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+diet-icon,assets/images/diet-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+fire-icon,assets/images/fire-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+fraud-icon,assets/images/fraud-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+logo-icon,assets/images/logo-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+med-icon,assets/images/med-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+plant-stage-1,assets/images/plant-stage-1.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+plant-stage-2,assets/images/plant-stage-2.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+plant-stage-3,assets/images/plant-stage-3.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+quake-icon,assets/images/quake-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+測試資料,data/demo-fixtures.json,AI虛構,非實測,開發驗收
+完成音效,assets/audio/complete.wav,本次合成,示範,非MVP
+流程影片,assets/video/workflow.mp4,本次靜態原型製作,示範,簡報
+流程測試題,data/demo_scenarios.json,AI自製,未審／僅流程,P02
+plant-stage-3 PNG,assets/images/plant-stage-3.png,原SVG轉檔,示意,介面素材
+P02 PNG,assets/images/P02.png,原SVG轉檔,示意,介面素材
+med-icon PNG,assets/images/med-icon.png,原SVG轉檔,示意,介面素材
+fire-icon PNG,assets/images/fire-icon.png,原SVG轉檔,示意,介面素材
+fraud-icon PNG,assets/images/fraud-icon.png,原SVG轉檔,示意,介面素材
+diet-icon PNG,assets/images/diet-icon.png,原SVG轉檔,示意,介面素材
+plant-stage-1 PNG,assets/images/plant-stage-1.png,原SVG轉檔,示意,介面素材
+P03 PNG,assets/images/P03.png,原SVG轉檔,示意,介面素材
+quake-icon PNG,assets/images/quake-icon.png,原SVG轉檔,示意,介面素材
+activity-icon PNG,assets/images/activity-icon.png,原SVG轉檔,示意,介面素材
+logo-icon PNG,assets/images/logo-icon.png,原SVG轉檔,示意,介面素材
+P01 PNG,assets/images/P01.png,原SVG轉檔,示意,介面素材
+plant-stage-2 PNG,assets/images/plant-stage-2.png,原SVG轉檔,示意,介面素材
+bp-icon PNG,assets/images/bp-icon.png,原SVG轉檔,示意,介面素材
+garden PNG,assets/images/garden.png,原SVG轉檔,示意,介面素材

@@ -1,0 +1,32 @@
+[
+  {
+    "id": "fire",
+    "title": "公共場所火災",
+    "prompt": "待專業審查後填入",
+    "options": [],
+    "correctId": null,
+    "explanation": null,
+    "source": null,
+    "approved": false
+  },
+  {
+    "id": "quake",
+    "title": "地震",
+    "prompt": "待專業審查後填入",
+    "options": [],
+    "correctId": null,
+    "explanation": null,
+    "source": null,
+    "approved": false
+  },
+  {
+    "id": "fraud",
+    "title": "疑似詐騙",
+    "prompt": "待專業審查後填入",
+    "options": [],
+    "correctId": null,
+    "explanation": null,
+    "source": null,
+    "approved": false
+  }
+]

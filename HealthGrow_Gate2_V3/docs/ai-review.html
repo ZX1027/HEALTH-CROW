@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>ai-review</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#243d30;background:#fafbf7}h1,h2{color:#245c43}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b5c9b8;padding:9px;text-align:left}th{background:#e4efe1}a{color:#245c43}pre{white-space:pre-wrap}img{max-width:100%}</style><body><h1>AI 交叉檢核與修正紀錄</h1>
+<p>2026-11-26｜本次 ChatGPT 文件產出與規格自我複核；非獨立模型審查，非實測。使用者提供 Gate 1、教師工作單、範例導覽及 ZIP，要求依主題製作 Gate 2。</p>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>發現</th>
+  <th>AI 建議及本稿處理</th>
+  <th>小組決策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>R01</td>
+  <td>原提案未定點數及重複規則</td>
+  <td>明訂每日唯一鍵、+10、上限70、取消不追回</td>
+  <td>待確認</td>
+</tr>
+<tr>
+  <td>R02</td>
+  <td>安全題庫未提供已審來源</td>
+  <td>三類保留，未審阻擋正式作答</td>
+  <td>待確認</td>
+</tr>
+<tr>
+  <td>R03</td>
+  <td>本機資料可能遺失或JSON讀取失敗</td>
+  <td>HTTP、單一狀態鍵、失敗提示與重設確認</td>
+  <td>待確認</td>
+</tr>
+<tr>
+  <td>R04</td>
+  <td>血壓及服藥獎勵可能誤導</td>
+  <td>僅格式驗證，獎勵紀錄而非健康結果</td>
+  <td>待確認</td>
+</tr>
+<tr>
+  <td>R05</td>
+  <td>花園操作範圍不明</td>
+  <td>固定四操作及價格，無動畫引擎</td>
+  <td>待確認</td>
+</tr>
+<tr>
+  <td>R06</td>
+  <td>高齡可及性缺乏量化</td>
+  <td>20px、48px、4.5:1、360px與鍵盤測試</td>
+  <td>待確認</td>
+</tr>
+</tbody>
+</table>
+<h2>一致性結果</h2>
+<p>F01–F03 均有頁面、資料、任務及 A01–A03 驗收；三頁導覽與本機儲存一致；非MVP限制一致。規格層面可行，但尚未證明執行可行性、題庫正確性或使用者成效。</p>
+<h2>待完成</h2>
+<p>全員逐項接受／修訂／否決並記錄理由；依老師要求分三輪確認（目前為一次AI初稿，尚未完成三輪）；附本次真實對話截圖或分享連結；核對官方來源及專業審查；建立共用連結並確認教師權限。</p>
+<h2>V2 本次實際自我複核</h2>
+<p>使用者要求「資料夾內容豐富一點」。本次新增資料字典、介面草圖、測試案例與研究規劃；未改 MVP。發現原稿缺少不適用狀態與未儲存輸入處理，已在需求及設計補充，待小組確認。正式題庫仍未審，測試夾具與正式資料分離。未執行程式或使用者測試。此為本次 AI 工作摘要，不是組員確認紀錄。</p>
+</body></html>

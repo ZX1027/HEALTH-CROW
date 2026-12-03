@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>tasks</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#243d30;background:#fafbf7}h1,h2{color:#245c43}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b5c9b8;padding:9px;text-align:left}th{background:#e4efe1}a{color:#245c43}pre{white-space:pre-wrap}img{max-width:100%}</style><body><h1>開發任務清單（教師核准後執行）</h1>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>任務／依賴</th>
+  <th>建議負責人</th>
+  <th>驗收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>T01</td>
+  <td>三頁導覽與共用樣式／無</td>
+  <td>賴子歆</td>
+  <td>三頁可切換、360px不橫捲、鍵盤可用</td>
+</tr>
+<tr>
+  <td>T02</td>
+  <td>四類健康表單與驗證／T01</td>
+  <td>賴子歆、童珮婷</td>
+  <td>A01表單、錯誤提示、略過</td>
+</tr>
+<tr>
+  <td>T03</td>
+  <td>本機狀態與每日進度／T02</td>
+  <td>賴子歆</td>
+  <td>A01重載、修改、取消、跨日、寫入失敗</td>
+</tr>
+<tr>
+  <td>T04</td>
+  <td>固定題庫與答題解析／T01、T03</td>
+  <td>陳可芯</td>
+  <td>A02三情境、未審阻擋、未知ID、重試</td>
+</tr>
+<tr>
+  <td>T05</td>
+  <td>獎勵與去重／T03、T04</td>
+  <td>童珮婷、賴子歆</td>
+  <td>A03首次+10、重複不發、上限70</td>
+</tr>
+<tr>
+  <td>T06</td>
+  <td>花園及點數支出／T05</td>
+  <td>童珮婷</td>
+  <td>A03四操作、容量、餘額不足、重載</td>
+</tr>
+<tr>
+  <td>T07</td>
+  <td>整合驗收與可及性／T01–T06</td>
+  <td>全員</td>
+  <td>A01–A03及失敗情境、記錄實際結果</td>
+</tr>
+<tr>
+  <td>T08</td>
+  <td>使用者試用及專業內容核對／T07</td>
+  <td>全員</td>
+  <td>5–8人規劃、匿名結果、來源及審查紀錄；題庫正式發布前須先審</td>
+</tr>
+</tbody>
+</table>
+<p>全部狀態：未開始。T04 可先用流程模擬資料，正式題庫須經審查才可啟用。</p>
+<h2>細部工作包（不新增 MVP）</h2>
+<p>T01：建立三頁版型、導覽、焦點樣式；T02：四類表單各自驗證；T03：狀態讀寫、日期、取消、失敗處理；T04：題庫載入、未審阻擋、單選、解析；T05：唯一獎勵鍵、日上限、連續日數；T06：四操作及容量驗證；T07：逐項執行 acceptance-cases.csv；T08：審核與匿名試用。每包完成後由另一組員核對，未核准不合併。</p>
+</body></html>

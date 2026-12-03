@@ -1,0 +1,57 @@
+{
+  "notice": "虛構測試輸入，不是醫療建議或實測",
+  "healthInputs": [
+    {
+      "taskId": "activity",
+      "value": {
+        "activityType": "alternative"
+      }
+    },
+    {
+      "taskId": "bp",
+      "value": {
+        "systolic": 120,
+        "diastolic": 80
+      }
+    },
+    {
+      "taskId": "med",
+      "value": {
+        "status": "recorded"
+      }
+    },
+    {
+      "taskId": "diet",
+      "value": {
+        "reviewed": true
+      }
+    }
+  ],
+  "invalidInputs": [
+    {
+      "taskId": "bp",
+      "value": {
+        "systolic": -1,
+        "diastolic": 80
+      }
+    }
+  ],
+  "isolatedQuizFixture": {
+    "id": "test-only",
+    "prompt": "流程測試：請選 A",
+    "options": [
+      {
+        "id": "a",
+        "label": "A"
+      },
+      {
+        "id": "b",
+        "label": "B"
+      }
+    ],
+    "correctId": "a",
+    "explanation": "純流程測試",
+    "source": "人工虛構測試",
+    "approved": false
+  }
+}

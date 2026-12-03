@@ -1,0 +1,62 @@
+[
+  {
+    "id": "fire",
+    "title": "公共場所火災",
+    "prompt": "流程展示：這是尚未經審核的安全學習題目，應如何使用？",
+    "options": [
+      {
+        "id": "a",
+        "text": "僅作介面流程展示，等待專業審核"
+      },
+      {
+        "id": "b",
+        "text": "直接當成正式應變指引"
+      }
+    ],
+    "correctId": "a",
+    "explanation": "本題只驗證選答與回饋流程，不提供實際應變指引。",
+    "source": "AI 自製流程測試題",
+    "approved": false,
+    "demoOnly": true
+  },
+  {
+    "id": "quake",
+    "title": "地震",
+    "prompt": "流程展示：這是尚未經審核的安全學習題目，應如何使用？",
+    "options": [
+      {
+        "id": "a",
+        "text": "僅作介面流程展示，等待專業審核"
+      },
+      {
+        "id": "b",
+        "text": "直接當成正式應變指引"
+      }
+    ],
+    "correctId": "a",
+    "explanation": "本題只驗證選答與回饋流程，不提供實際應變指引。",
+    "source": "AI 自製流程測試題",
+    "approved": false,
+    "demoOnly": true
+  },
+  {
+    "id": "fraud",
+    "title": "疑似詐騙",
+    "prompt": "流程展示：這是尚未經審核的安全學習題目，應如何使用？",
+    "options": [
+      {
+        "id": "a",
+        "text": "僅作介面流程展示，等待專業審核"
+      },
+      {
+        "id": "b",
+        "text": "直接當成正式應變指引"
+      }
+    ],
+    "correctId": "a",
+    "explanation": "本題只驗證選答與回饋流程，不提供實際應變指引。",
+    "source": "AI 自製流程測試題",
+    "approved": false,
+    "demoOnly": true
+  }
+]

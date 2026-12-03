@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>traceability</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#243d30;background:#fafbf7}h1,h2{color:#245c43}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b5c9b8;padding:9px;text-align:left}th{background:#e4efe1}a{color:#245c43}pre{white-space:pre-wrap}img{max-width:100%}</style><body><h1>F→P→T 追溯表</h1>
+<table>
+<thead>
+<tr>
+  <th>需求</th>
+  <th>頁面／資料</th>
+  <th>任務</th>
+  <th>驗收證據（待產出）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>F01</td>
+  <td>P01 / healthRecord</td>
+  <td>T01–T03、T07</td>
+  <td>A01 四類紀錄、錯誤、重載、跨日截圖與測試表</td>
+</tr>
+<tr>
+  <td>F02</td>
+  <td>P02 / scenario、attempt</td>
+  <td>T01、T04、T07、T08</td>
+  <td>A02 三情境、正誤、未審阻擋、來源審查紀錄</td>
+</tr>
+<tr>
+  <td>F03</td>
+  <td>P01/P02/P03 / reward、garden、spend</td>
+  <td>T03–T07</td>
+  <td>A03 首次獎勵、去重、四種支出、重載測試</td>
+</tr>
+<tr>
+  <td>共通</td>
+  <td>P01–P03 / state</td>
+  <td>T01、T03、T07、T08</td>
+  <td>360px、鍵盤、對比、儲存失敗、清除確認、匿名試用</td>
+</tr>
+</tbody>
+</table>
+<h2>V2 測試追溯</h2>
+<p>F01 → AT01–AT10；F02 → AT11–AT16；F03 → AT17–AT26；共用可及性與儲存安全 → AT27–AT30。詳細步驟見 tests/acceptance-cases.csv。</p>
+</body></html>

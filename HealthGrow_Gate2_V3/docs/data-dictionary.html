@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>data-dictionary</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#243d30;background:#fafbf7}h1,h2{color:#245c43}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b5c9b8;padding:9px;text-align:left}th{background:#e4efe1}a{color:#245c43}pre{white-space:pre-wrap}img{max-width:100%}</style><body><h1>資料字典 V2.0</h1>
+<table>
+<thead>
+<tr>
+  <th>欄位</th>
+  <th>型別／例子</th>
+  <th>驗證</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>date</td>
+  <td>string / 2026-11-26</td>
+  <td>裝置本地日 YYYY-MM-DD</td>
+</tr>
+<tr>
+  <td>taskId</td>
+  <td>enum / activity,bp,med,diet</td>
+  <td>必須存在任務定義</td>
+</tr>
+<tr>
+  <td>value.activityType</td>
+  <td>enum / walk,alternative</td>
+  <td>activity 專用</td>
+</tr>
+<tr>
+  <td>value.systolic, value.diastolic</td>
+  <td>integer / 120,80</td>
+  <td>正整數、前者大於後者；不判讀</td>
+</tr>
+<tr>
+  <td>value.status</td>
+  <td>enum / recorded,notApplicable</td>
+  <td>med 專用；後者不完成、不發點</td>
+</tr>
+<tr>
+  <td>value.reviewed</td>
+  <td>boolean / true</td>
+  <td>diet 專用，true 才完成</td>
+</tr>
+<tr>
+  <td>completed</td>
+  <td>boolean</td>
+  <td>取消後 false，獎勵不追回</td>
+</tr>
+<tr>
+  <td>scenario.id</td>
+  <td>string / fire,quake,fraud</td>
+  <td>唯一</td>
+</tr>
+<tr>
+  <td>scenario.options</td>
+  <td>array of {id,label}</td>
+  <td>已審題至少兩選項</td>
+</tr>
+<tr>
+  <td>scenario.correctId</td>
+  <td>string/null</td>
+  <td>已審題須對應選項</td>
+</tr>
+<tr>
+  <td>scenario.approved</td>
+  <td>boolean</td>
+  <td>預設 false；人工確認才改</td>
+</tr>
+<tr>
+  <td>scenario.source, explanation</td>
+  <td>string/null</td>
+  <td>已審題不得空白</td>
+</tr>
+<tr>
+  <td>attempt</td>
+  <td>date,scenarioId,optionId,correct,submittedAt</td>
+  <td>只記有效正式提交</td>
+</tr>
+<tr>
+  <td>reward.key</td>
+  <td>string / 2026-11-26:health:activity</td>
+  <td>唯一，points 固定10</td>
+</tr>
+<tr>
+  <td>garden.capacity</td>
+  <td>integer</td>
+  <td>初始1，擴建+1</td>
+</tr>
+<tr>
+  <td>plant.id,level,waterCount</td>
+  <td>string,integer,integer</td>
+  <td>ID唯一；等級&gt;=1，澆水&gt;=0</td>
+</tr>
+<tr>
+  <td>spend</td>
+  <td>id,action,plantId,cost,at</td>
+  <td>ID唯一；成本依操作</td>
+</tr>
+<tr>
+  <td>state.version</td>
+  <td>integer / 1</td>
+  <td>不支援版本不得靜默覆寫</td>
+</tr>
+</tbody>
+</table>
+<p>餘額、進度及連續日數皆衍生計算，不另存重複欄位。所有示例為虛構。</p>
+</body></html>

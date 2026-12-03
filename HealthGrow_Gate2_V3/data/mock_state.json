@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "records": [],
+  "attempts": [],
+  "rewards": [],
+  "garden": {
+    "capacity": 1,
+    "plants": [
+      {
+        "id": "plant1",
+        "level": 1,
+        "waterCount": 0
+      }
+    ]
+  },
+  "spends": []
+}
