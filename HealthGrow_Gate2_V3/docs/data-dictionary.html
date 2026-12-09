@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>data-dictionary</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#243d30;background:#fafbf7}h1,h2{color:#245c43}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b5c9b8;padding:9px;text-align:left}th{background:#e4efe1}a{color:#245c43}pre{white-space:pre-wrap}img{max-width:100%}</style><body><h1>資料字典 V2.0</h1>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>data-dictionary</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#243d30;background:#fafbf7}h1,h2{color:#245c43}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b5c9b8;padding:9px;text-align:left}th{background:#e4efe1}a{color:#245c43}pre{white-space:pre-wrap}img{max-width:100%}</style><body><h1>資料字典 V2.1</h1>
 <table>
 <thead>
 <tr>
@@ -29,14 +29,24 @@
   <td>正整數、前者大於後者；不判讀</td>
 </tr>
 <tr>
+  <td>value.times</td>
+  <td>enum[] / morning,noon,evening,bedtime</td>
+  <td>med 專用；依個人處方／安排記錄；沒有安排可略過</td>
+</tr>
+<tr>
   <td>value.status</td>
   <td>enum / recorded,notApplicable</td>
-  <td>med 專用；後者不完成、不發點</td>
+  <td>med 舊版資料相容欄位；新紀錄使用 value.times</td>
 </tr>
 <tr>
   <td>value.reviewed</td>
   <td>boolean / true</td>
   <td>diet 專用，true 才完成</td>
+</tr>
+<tr>
+  <td>value.photos</td>
+  <td>object / meal slot to compressed data URL</td>
+  <td>diet 專用；breakfast,lunch,dinner,snack,lateSnack；僅本機保存，不上傳或辨識</td>
 </tr>
 <tr>
   <td>completed</td>

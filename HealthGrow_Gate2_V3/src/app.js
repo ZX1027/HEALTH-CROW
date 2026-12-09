@@ -3,23 +3,33 @@
 
   const STORAGE_KEY = "healthgrow.v1";
   const TASK_IDS = ["activity", "bp", "med", "diet"];
+  const MED_TIMES = ["morning", "noon", "evening", "bedtime"];
+  const MEAL_SLOTS = ["breakfast", "lunch", "dinner", "snack", "lateSnack"];
+  const MAX_PHOTO_SIZE = 12 * 1024 * 1024;
+  const MAX_PHOTO_DATA_URL_LENGTH = 160 * 1024;
   const TASK_TITLES = {
     activity: "活動一下",
     bp: "血壓紀錄",
-    med: "用藥紀錄",
-    diet: "飲食自我檢視"
+    med: "照顧小提醒",
+    diet: "彩虹餐桌"
   };
-  const SCENARIOS = {
-    fire: { title: "公共場所火災", options: ["只當作操作示範，不作為實際指引", "直接依這個未審核範例採取行動"], correctIndex: 0 },
-    quake: { title: "地震", options: ["只當作操作示範，不作為實際指引", "直接依這個未審核範例採取行動"], correctIndex: 0 },
-    fraud: { title: "疑似詐騙", options: ["只當作操作示範，不作為實際指引", "直接依這個未審核範例採取行動"], correctIndex: 0 }
-  };
+  const SCENARIO_BANK = window.HEALTHGROW_SCENARIO_BANK;
+  const SCENARIOS = Array.isArray(SCENARIO_BANK)
+    ? Object.fromEntries(SCENARIO_BANK.map(function (scenario) { return [scenario.id, scenario]; }))
+    : {};
   const POINT_COSTS = { water: 10, plant: 20, expand: 30, upgrade: 40 };
   const ACTION_TITLES = { water: "澆水", plant: "種植", expand: "擴建", upgrade: "升級" };
   let state = createInitialState();
   let currentScenario = "fire";
+  let currentQuestionIndex = 0;
+  let currentScenarioStepIndex = 0;
+  let scenarioIsPlaying = false;
+  let scenarioTimer = null;
   let storageIssue = "";
   let invalidStoredData = false;
+  let dietPhotoDate = "";
+  let dietPhotos = {};
+  const processingMealPhotos = new Set();
 
   function createInitialState() {
     return {
@@ -87,6 +97,12 @@
   function recordsForToday() {
     const date = today();
     return state.records.filter(function (record) { return record.date === date; });
+  }
+
+  function todayRecord(taskId) {
+    return state.records.find(function (record) {
+      return record.date === today() && record.taskId === taskId;
+    });
   }
 
   function activeRecord(taskId) {
@@ -190,7 +206,13 @@
       const isComplete = Boolean(record && record.completed);
       const isNotApplicable = Boolean(record && record.taskId === "med" &&
         record.value && record.value.status === "notApplicable");
-      status.textContent = isComplete ? "已完成" : (isNotApplicable ? "今天不適用" : "尚未完成");
+      const legacyMedication = Boolean(record && record.taskId === "med" &&
+        record.value && record.value.status === "recorded" && !Array.isArray(record.value.times));
+      const hasDietPhotos = Boolean(taskId === "diet" && record && record.value &&
+        record.value.photos && Object.keys(record.value.photos).length);
+      status.textContent = isComplete
+        ? (legacyMedication ? "舊版已記錄" : "完成啦！")
+        : (isNotApplicable ? "今天不適用" : (hasDietPhotos ? "照片已記錄" : "待出發"));
       status.classList.toggle("is-done", isComplete);
       cancel.hidden = !isComplete;
       form.querySelectorAll('input[type="radio"]').forEach(function (input) {
@@ -201,10 +223,16 @@
         form.elements.diastolic.value = record && record.value ? record.value.diastolic : "";
       }
       if (taskId === "med") {
-        form.elements.status.value = record && record.value ? record.value.status : "";
+        const times = record && record.value && Array.isArray(record.value.times)
+          ? record.value.times
+          : [];
+        form.querySelectorAll('input[name="medTimes"]').forEach(function (input) {
+          input.checked = times.includes(input.value);
+        });
       }
       if (taskId === "diet") {
         form.elements.reviewed.checked = Boolean(record && record.value && record.value.reviewed);
+        renderDietPhotos(record);
       }
     });
     const count = completedCount();
@@ -224,10 +252,10 @@
       slot.className = "plant-slot" + (plant ? "" : " is-empty");
       if (plant) {
         const image = document.createElement("img");
-        image.src = "../assets/images/plant-stage-" + Math.min(plant.level, 3) + ".svg";
+        image.src = "../assets/images/plant-chibi-stage-" + Math.min(plant.level, 3) + ".svg";
         image.alt = "第 " + plant.level + " 階植物，已澆水 " + plant.waterCount + " 次";
         const label = document.createElement("span");
-        label.textContent = "第 " + plant.level + " 階・澆水 " + plant.waterCount + " 次";
+        label.textContent = "Lv." + plant.level + " 花花・澆水 " + plant.waterCount + " 次";
         slot.append(image, label);
       } else {
         slot.textContent = "空花圃";
@@ -259,29 +287,145 @@
     const attempts = state.attempts.slice().reverse().slice(0, 8);
     document.getElementById("attempt-count").textContent = state.attempts.length
       ? "已保存 " + state.attempts.length + " 次練習（最多顯示最近 8 次）。"
-      : "目前尚無練習紀錄。";
+      : "目前還沒有闖關紀錄。";
     attempts.forEach(function (attempt) {
       const scenario = SCENARIOS[attempt.scenarioId];
+      const question = scenario && Array.isArray(scenario.questions)
+        ? scenario.questions.find(function (item) { return item.id === attempt.questionId; })
+        : null;
       const item = document.createElement("li");
-      const answer = scenario && scenario.options[attempt.optionIndex];
+      const answer = question && question.options[attempt.optionIndex];
+      const result = attempt.draftOnly
+        ? (attempt.correct ? "符合草稿答案" : "與草稿答案不同")
+        : (attempt.correct ? "符合流程示範" : "再看看流程說明");
       item.textContent = attempt.date + "・" + (scenario ? scenario.title : "安全情境") +
-        "・" + (attempt.correct ? "符合流程示範" : "再看看流程說明") +
-        (answer ? "（" + answer + "）" : "") + "・不計點";
+        (question ? "・" + question.prompt : "") + "・" + result +
+        (answer ? "（" + answer + "）" : "") + "・不收星星";
       list.appendChild(item);
     });
   }
 
+  function stopScenarioAnimation() {
+    if (scenarioTimer !== null) {
+      window.clearInterval(scenarioTimer);
+      scenarioTimer = null;
+    }
+    scenarioIsPlaying = false;
+  }
+
+  function renderScenarioAnimation(scenario) {
+    const step = scenario.animationSteps[currentScenarioStepIndex];
+    const video = document.getElementById("scenario-video");
+    const stage = document.createElement("div");
+    stage.className = "storyboard-stage";
+    stage.dataset.storyboardScenario = scenario.id;
+    stage.setAttribute("role", "img");
+    stage.setAttribute("aria-label", step.caption);
+    const icon = document.createElement("span");
+    icon.className = "storyboard-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = step.icon;
+    const caption = document.createElement("p");
+    caption.className = "storyboard-caption";
+    caption.textContent = step.caption;
+    stage.append(icon, caption);
+    video.replaceChildren(stage);
+    document.getElementById("scenario-step-status").textContent =
+      "第 " + (currentScenarioStepIndex + 1) + " / " + scenario.animationSteps.length + " 幕";
+    const play = document.getElementById("scenario-play");
+    play.textContent = scenarioIsPlaying ? "暫停動畫" : "播放情境";
+    play.setAttribute("aria-pressed", String(scenarioIsPlaying));
+  }
+
+  function startScenarioAnimation(scenario) {
+    if (currentScenarioStepIndex >= scenario.animationSteps.length - 1) {
+      currentScenarioStepIndex = 0;
+    }
+    scenarioIsPlaying = true;
+    renderScenarioAnimation(scenario);
+    scenarioTimer = window.setInterval(function () {
+      if (currentScenarioStepIndex >= scenario.animationSteps.length - 1) {
+        stopScenarioAnimation();
+      } else {
+        currentScenarioStepIndex += 1;
+      }
+      renderScenarioAnimation(scenario);
+    }, 3200);
+  }
+
   function renderScenario() {
     const scenario = SCENARIOS[currentScenario];
+    const video = document.getElementById("scenario-video");
+    const keyPoints = document.getElementById("scenario-key-points");
+    const source = document.getElementById("scenario-source");
+    const submit = document.getElementById("scenario-submit");
+    stopScenarioAnimation();
+    currentScenarioStepIndex = 0;
+    if (!scenario || !Array.isArray(scenario.questions) || scenario.questions.length !== 5 ||
+        !Array.isArray(scenario.animationSteps) || scenario.animationSteps.length !== 3 ||
+        scenario.animationSteps.some(function (step) {
+          return !step || typeof step.icon !== "string" || typeof step.caption !== "string";
+        })) {
+      document.getElementById("scenario-title").textContent = "安全題庫暫時無法載入";
+      document.getElementById("scenario-video-caption").textContent = "";
+      document.getElementById("scenario-prompt").textContent = "請重新整理頁面，或聯絡管理者檢查題庫。";
+      document.getElementById("scenario-question-count").textContent = "";
+      video.replaceChildren();
+      keyPoints.replaceChildren();
+      source.hidden = true;
+      submit.disabled = true;
+      document.getElementById("scenario-options").replaceChildren();
+      document.getElementById("scenario-feedback").hidden = true;
+      document.getElementById("scenario-previous").disabled = true;
+      document.getElementById("scenario-next").disabled = true;
+      document.getElementById("scenario-play").disabled = true;
+      document.getElementById("scenario-replay").disabled = true;
+      document.getElementById("scenario-step-status").textContent = "";
+      document.getElementById("scenario-message").textContent = "安全題庫載入失敗，練習已暫停。";
+      document.getElementById("scenario-message").classList.add("is-error");
+      return;
+    }
+
     document.getElementById("scenario-title").textContent = scenario.title;
-    document.getElementById("scenario-prompt").textContent =
-      "流程展示題：關於「" + scenario.title + "」，這個尚未審核的範例應該如何使用？";
+    document.getElementById("scenario-review-status").textContent = scenario.reviewStatus;
+    document.getElementById("scenario-play").disabled = false;
+    document.getElementById("scenario-replay").disabled = false;
+    renderScenarioAnimation(scenario);
+    const videoCaption = document.getElementById("scenario-video-caption");
+    videoCaption.replaceChildren();
+    const videoLink = document.createElement("a");
+    videoLink.href = scenario.videoUrl;
+    videoLink.target = "_blank";
+    videoLink.rel = "noopener noreferrer";
+    videoLink.textContent = "另開官方原片（YouTube）";
+    videoCaption.append(videoLink, document.createTextNode("・" + scenario.videoTitle));
+    keyPoints.replaceChildren();
+    scenario.keyPoints.forEach(function (point) {
+      const item = document.createElement("li");
+      item.textContent = point;
+      keyPoints.appendChild(item);
+    });
+    source.href = scenario.sourceUrl;
+    source.textContent = scenario.sourceTitle;
+    source.hidden = false;
+    submit.disabled = false;
+    currentQuestionIndex = 0;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const scenario = SCENARIOS[currentScenario];
+    if (!scenario || !Array.isArray(scenario.questions)) return;
+    const question = scenario.questions[currentQuestionIndex];
+    document.getElementById("scenario-question-count").textContent =
+      "第 " + (currentQuestionIndex + 1) + " 題 / " + scenario.questions.length;
+    document.getElementById("scenario-prompt").textContent = question.prompt;
     const options = document.getElementById("scenario-options");
     options.replaceChildren();
     const legend = document.createElement("legend");
     legend.textContent = "選擇你認為合適的答案";
     options.appendChild(legend);
-    scenario.options.forEach(function (text, index) {
+    question.options.forEach(function (text, index) {
       const label = document.createElement("label");
       label.className = "scenario-option";
       const input = document.createElement("input");
@@ -297,6 +441,11 @@
     const feedback = document.getElementById("scenario-feedback");
     feedback.hidden = true;
     feedback.classList.remove("is-wrong");
+    document.getElementById("scenario-previous").disabled = currentQuestionIndex === 0;
+    document.getElementById("scenario-next").disabled = currentQuestionIndex === scenario.questions.length - 1;
+    const message = document.getElementById("scenario-message");
+    message.textContent = "";
+    message.classList.remove("is-error");
   }
 
   function renderAll() {
@@ -305,7 +454,7 @@
     renderGarden();
     renderAttempts();
     document.getElementById("header-points").textContent = balance();
-    document.getElementById("today-earned").textContent = pointsForDate(today()) + " 點";
+    document.getElementById("today-earned").textContent = pointsForDate(today()) + " 顆星";
     document.getElementById("streak-count").textContent = streakDays() + " 天";
     const warning = document.getElementById("storage-warning");
     warning.hidden = !storageIssue;
@@ -330,15 +479,20 @@
       return { value: { systolic: Number(systolic), diastolic: Number(diastolic) }, completed: true };
     }
     if (taskId === "med") {
-      const status = form.elements.status.value;
-      if (status !== "recorded" && status !== "notApplicable") {
-        return { error: "請選擇一個選項，或先略過。" };
+      const times = Array.from(form.querySelectorAll('input[name="medTimes"]:checked'))
+        .map(function (input) { return input.value; });
+      if (!times.length || times.some(function (time) { return !MED_TIMES.includes(time); })) {
+        return { error: "請勾選今天已依個人安排完成的時段；沒有安排可略過。" };
       }
-      return { value: { status: status }, completed: status === "recorded" };
+      return { value: { times: times }, completed: true };
     }
     if (taskId === "diet") {
+      if (processingMealPhotos.size) return { error: "照片正在整理中，請稍後再完成任務。" };
       if (!form.elements.reviewed.checked) return { error: "勾選已檢視後才能儲存；也可以先略過。" };
-      return { value: { reviewed: true }, completed: true };
+      return {
+        value: { reviewed: true, photos: Object.assign({}, dietPhotos) },
+        completed: true
+      };
     }
     return { error: "找不到這項任務，請重新整理頁面。" };
   }
@@ -367,28 +521,140 @@
       ? addReward(next, date + ":health:" + taskId, date)
       : false;
     const success = result.completed
-      ? "已儲存「" + TASK_TITLES[taskId] + "」。" + (earned ? "首次完成獲得 10 點。" : "本次沒有新增點數。")
-      : "已儲存「" + TASK_TITLES[taskId] + "」的今天不適用紀錄，不計入完成或點數。";
-    if (!commit(next, success)) return;
+      ? "完成「" + TASK_TITLES[taskId] + "」！" + (earned ? "收下 10 顆星星！" : "這次沒有新增星星。")
+      : "已記下「" + TASK_TITLES[taskId] + "」今天不適用，不計入任務完成或星星獎勵。";
+    if (!commit(next, success)) {
+      setFormMessage(taskId, "本機儲存失敗，紀錄未更新。請檢查瀏覽器儲存空間或權限後再試。", true);
+      return;
+    }
+    if (taskId === "diet") {
+      renderDietPhotos(todayRecord("diet"));
+    }
+    if (earned) {
+      const card = document.querySelector('[data-task-card="' + taskId + '"]');
+      card.classList.remove("reward-pop");
+      void card.offsetWidth;
+      card.classList.add("reward-pop");
+      card.addEventListener("animationend", function () {
+        card.classList.remove("reward-pop");
+      }, { once: true });
+    }
     setFormMessage(taskId, success, false);
   }
 
+  function renderDietPhotos(record) {
+    const date = today();
+    if (dietPhotoDate !== date) {
+      dietPhotoDate = date;
+      const savedPhotos = record && record.value && record.value.photos;
+      dietPhotos = savedPhotos && typeof savedPhotos === "object" ? Object.assign({}, savedPhotos) : {};
+    }
+    MEAL_SLOTS.forEach(function (meal) {
+      const photo = dietPhotos[meal];
+      const preview = document.querySelector('[data-meal-preview="' + meal + '"]');
+      const status = document.querySelector('[data-meal-photo-status="' + meal + '"]');
+      const remove = document.querySelector('[data-remove-meal-photo="' + meal + '"]');
+      preview.hidden = !photo;
+      if (photo) preview.src = photo;
+      else preview.removeAttribute("src");
+      status.textContent = photo ? "已保存照片" : "尚未拍照";
+      remove.hidden = !photo;
+    });
+  }
+
+  function saveDietPhotos(photos) {
+    const date = today();
+    const next = cloneState();
+    let record = next.records.find(function (item) {
+      return item.date === date && item.taskId === "diet";
+    });
+    if (record) {
+      const value = record.value && typeof record.value === "object" ? record.value : {};
+      record.value = Object.assign({}, value, { photos: photos });
+    } else {
+      record = {
+        date: date,
+        taskId: "diet",
+        value: { reviewed: false, photos: photos },
+        completed: false
+      };
+      next.records.push(record);
+    }
+    if (!commit(next, "餐點照片已保存到本機。")) return false;
+    dietPhotoDate = date;
+    dietPhotos = Object.assign({}, photos);
+    renderDietPhotos(todayRecord("diet"));
+    return true;
+  }
+
+  function compressMealPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file.type.startsWith("image/")) {
+        reject(new Error("請選擇圖片檔案。"));
+        return;
+      }
+      if (file.size > MAX_PHOTO_SIZE) {
+        reject(new Error("照片原始檔超過 12 MB，請先選擇較小的照片。"));
+        return;
+      }
+      const imageUrl = window.URL.createObjectURL(file);
+      const image = new window.Image();
+      image.onload = function () {
+        try {
+          const longestSide = Math.max(image.naturalWidth, image.naturalHeight);
+          if (!longestSide) throw new Error("無法讀取照片尺寸。");
+          let scale = Math.min(1, 720 / longestSide);
+          let quality = 0.68;
+          const canvas = document.createElement("canvas");
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("瀏覽器無法整理照片。");
+          let dataUrl = "";
+          for (let attempt = 0; attempt < 5; attempt += 1) {
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            context.fillStyle = "#fff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+            if (dataUrl.length <= MAX_PHOTO_DATA_URL_LENGTH) break;
+            scale *= 0.82;
+            quality = Math.max(0.5, quality - 0.04);
+          }
+          if (dataUrl.length > MAX_PHOTO_DATA_URL_LENGTH) {
+            throw new Error("照片仍太大，請改選較小的圖片。");
+          }
+          resolve(dataUrl);
+        } catch (error) {
+          reject(error);
+        } finally {
+          window.URL.revokeObjectURL(imageUrl);
+        }
+      };
+      image.onerror = function () {
+        window.URL.revokeObjectURL(imageUrl);
+        reject(new Error("照片無法讀取，請改選其他圖片。"));
+      };
+      image.src = imageUrl;
+    });
+  }
+
   function cancelTask(taskId) {
-    if (!window.confirm("確定取消今天的「" + TASK_TITLES[taskId] + "」完成紀錄嗎？已獲得的點數不會追回。")) return;
+    if (!window.confirm("確定取消今天的「" + TASK_TITLES[taskId] + "」任務完成嗎？已收下的星星不會收回。")) return;
     const next = cloneState();
     const record = next.records.find(function (item) {
       return item.date === today() && item.taskId === taskId;
     });
     if (!record) return;
     record.completed = false;
-    if (commit(next, "已取消今天的完成狀態；既有點數不會追回。")) {
-      setFormMessage(taskId, "已取消今天的完成狀態；既有點數不會追回。", false);
+    if (commit(next, "已取消今天的任務完成；已收下的星星不會收回。")) {
+      setFormMessage(taskId, "已取消今天的任務完成；已收下的星星不會收回。", false);
     }
   }
 
   function submitScenario(form) {
     const scenario = SCENARIOS[currentScenario];
-    if (!scenario) {
+    const question = scenario && scenario.questions[currentQuestionIndex];
+    if (!scenario || !question) {
       announce("找不到這個安全情境，請重新選擇。");
       return;
     }
@@ -398,30 +664,45 @@
       return;
     }
     const optionIndex = Number(chosen.value);
-    if (!Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= scenario.options.length) {
+    if (!Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= question.options.length) {
       announce("答案選項無效，請重新選擇。", true);
       return;
     }
-    const correct = optionIndex === scenario.correctIndex;
+    const correct = optionIndex === question.correctIndex;
     const next = cloneState();
     next.attempts.push({
       date: today(),
       scenarioId: currentScenario,
+      questionId: question.id,
       optionIndex: optionIndex,
       correct: correct,
       submittedAt: new Date().toISOString(),
-      demoOnly: true
+      draftOnly: true
     });
-    if (!commit(next, "本次流程練習已保存，不計點，也不是實際應變建議。")) return;
+    if (!commit(next, "草稿練習已保存，不計星星；題目與解析仍待專業審查。")) {
+      const message = document.getElementById("scenario-message");
+      message.textContent = "本機儲存失敗，練習紀錄未更新。";
+      message.classList.add("is-error");
+      return;
+    }
     const feedback = document.getElementById("scenario-feedback");
     feedback.hidden = false;
     feedback.classList.toggle("is-wrong", !correct);
     feedback.replaceChildren();
     const heading = document.createElement("strong");
-    heading.textContent = correct ? "你選對了流程示範答案" : "這是流程示範題，請再看看說明";
+    heading.textContent = correct ? "符合草稿設定的建議答案" : "與草稿設定的建議答案不同";
     const explanation = document.createElement("p");
-    explanation.textContent = "這不是經審核的安全指引。正式內容需由專業人員核對；實際情況請依所在地官方資訊求助。";
+    explanation.textContent = question.explanation + " 此草稿尚待專業審查，不是實際應變指引。";
     feedback.append(heading, explanation);
+  }
+
+  function moveQuestion(amount) {
+    const scenario = SCENARIOS[currentScenario];
+    if (!scenario || !Array.isArray(scenario.questions)) return;
+    const nextIndex = currentQuestionIndex + amount;
+    if (nextIndex < 0 || nextIndex >= scenario.questions.length) return;
+    currentQuestionIndex = nextIndex;
+    renderQuestion();
   }
 
   function gardenAction(action) {
@@ -437,14 +718,14 @@
       return;
     }
     if (action === "plant" && state.garden.plants.length >= state.garden.capacity) {
-      setGardenMessage("花園沒有空格；擴建後才能種植。沒有扣點。", true);
+      setGardenMessage("花圃沒有空位囉！擴建後才能種新朋友，星星沒有減少。", true);
       return;
     }
     if (balance() < cost) {
-      setGardenMessage("點數不足；本次沒有扣點。完成合適的健康紀錄可慢慢累積。", true);
+      setGardenMessage("星星不夠，本次沒有花掉星星。完成適合自己的任務，就能慢慢收集！", true);
       return;
     }
-    if (!window.confirm("要" + ACTION_TITLES[action] + "嗎？將使用 " + cost + " 點。")) return;
+    if (!window.confirm("要" + ACTION_TITLES[action] + "嗎？需要花掉 " + cost + " 顆星星。")) return;
     const next = cloneState();
     const plant = next.garden.plants.find(function (item) { return item.id === selectedId; });
     if (action === "water") plant.waterCount += 1;
@@ -464,10 +745,15 @@
       cost: cost,
       at: new Date().toISOString()
     });
-    if (commit(next, "")) setGardenMessage(action + "完成，已使用 " + cost + " 點。", false);
+    if (commit(next, "")) setGardenMessage(action + "完成！花掉 " + cost + " 顆星星。", false);
+    else setGardenMessage("本機儲存失敗，花園沒有變更。", true);
   }
 
   function clearData() {
+    if (processingMealPhotos.size) {
+      announce("照片正在整理中，請稍後再清除資料。", true);
+      return;
+    }
     if (!window.confirm("確定清除這部裝置上的所有健康紀錄、練習和花園資料？此操作無法復原。")) return;
     try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -478,6 +764,8 @@
     state = createInitialState();
     storageIssue = "";
     invalidStoredData = false;
+    dietPhotoDate = "";
+    dietPhotos = {};
     renderAll();
     announce("本機紀錄已清除，花園已重新開始。");
   }
@@ -494,9 +782,59 @@
       if (active) button.setAttribute("aria-current", "page");
       else button.removeAttribute("aria-current");
     });
-    if (viewName === "safety") renderScenario();
+    if (viewName === "safety") {
+      renderScenario();
+    } else {
+      stopScenarioAnimation();
+      if (SCENARIOS[currentScenario]) renderScenarioAnimation(SCENARIOS[currentScenario]);
+    }
     renderDate();
     window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function bindMealPhotoEvents() {
+    document.querySelectorAll("[data-meal-photo]").forEach(function (input) {
+      input.addEventListener("change", async function () {
+        const meal = input.dataset.mealPhoto;
+        const file = input.files && input.files[0];
+        if (!file) return;
+        let processed = false;
+        let failureMessage = "";
+        processingMealPhotos.add(meal);
+        input.disabled = true;
+        setFormMessage("diet", "正在整理" + meal + "照片……", false);
+        try {
+          const photos = Object.assign({}, dietPhotos);
+          photos[meal] = await compressMealPhoto(file);
+          processed = saveDietPhotos(photos);
+        } catch (error) {
+          failureMessage = error.message;
+        } finally {
+          processingMealPhotos.delete(meal);
+          input.disabled = false;
+          input.value = "";
+          renderDietPhotos(todayRecord("diet"));
+        }
+        if (processed) {
+          setFormMessage("diet", "照片已保存到本機。", false);
+        } else {
+          setFormMessage("diet", failureMessage || "照片未保存，請檢查本機儲存空間後再試。", true);
+        }
+      });
+    });
+    document.querySelectorAll("[data-remove-meal-photo]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const meal = button.dataset.removeMealPhoto;
+        if (processingMealPhotos.has(meal)) return;
+        const photos = Object.assign({}, dietPhotos);
+        delete photos[meal];
+        if (saveDietPhotos(photos)) {
+          setFormMessage("diet", "照片已移除並保存。", false);
+        } else {
+          setFormMessage("diet", "照片移除未保存，請檢查本機儲存空間後再試。", true);
+        }
+      });
+    });
   }
 
   function bindEvents() {
@@ -509,6 +847,7 @@
     document.querySelectorAll("[data-cancel-task]").forEach(function (button) {
       button.addEventListener("click", function () { cancelTask(button.dataset.cancelTask); });
     });
+    bindMealPhotoEvents();
     document.querySelectorAll(".nav-button").forEach(function (button) {
       button.addEventListener("click", function () { switchView(button.dataset.view); });
     });
@@ -524,14 +863,34 @@
         currentScenario = button.dataset.scenario;
         document.querySelectorAll("[data-scenario]").forEach(function (item) {
           item.classList.toggle("is-selected", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
         });
         renderScenario();
       });
+    });
+    document.getElementById("scenario-play").addEventListener("click", function () {
+      const scenario = SCENARIOS[currentScenario];
+      if (!scenario) return;
+      if (scenarioIsPlaying) {
+        stopScenarioAnimation();
+        renderScenarioAnimation(scenario);
+      } else {
+        startScenarioAnimation(scenario);
+      }
+    });
+    document.getElementById("scenario-replay").addEventListener("click", function () {
+      const scenario = SCENARIOS[currentScenario];
+      if (!scenario) return;
+      stopScenarioAnimation();
+      currentScenarioStepIndex = 0;
+      startScenarioAnimation(scenario);
     });
     document.getElementById("scenario-form").addEventListener("submit", function (event) {
       event.preventDefault();
       submitScenario(event.currentTarget);
     });
+    document.getElementById("scenario-previous").addEventListener("click", function () { moveQuestion(-1); });
+    document.getElementById("scenario-next").addEventListener("click", function () { moveQuestion(1); });
     document.querySelectorAll("[data-garden-action]").forEach(function (button) {
       button.addEventListener("click", function () { gardenAction(button.dataset.gardenAction); });
     });

@@ -3,21 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f5eb">
+  <meta name="theme-color" content="#fff9ef">
   <title>安心樂活｜每日健康花園</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="../data/scenario-bank.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳到主要內容</a>
   <header class="site-header">
-    <a class="brand" href="#today" aria-label="安心樂活首頁">
+    <a class="brand" href="#main-content" aria-label="安心樂活首頁">
       <img src="../assets/images/logo-icon.svg" alt="">
-      <span>安心樂活<small>每天一點照顧，慢慢長成自己的花園</small></span>
+      <span>安心樂活<small>完成每日任務，一起點亮花園！</small></span>
     </a>
     <div class="header-summary">
       <span id="today-date" class="date-label"></span>
-      <span class="points-pill"><span aria-hidden="true">✦</span> <span id="header-points">0</span> 點</span>
+      <span class="points-pill"><span aria-hidden="true">⭐</span> <span id="header-points">0</span> 顆星</span>
     </div>
   </header>
 
@@ -30,46 +31,54 @@
     <div id="app-message" class="app-message" role="status" aria-live="polite" hidden></div>
 
     <section id="view-today" class="view" aria-labelledby="today-title">
-      <div class="welcome-row">
-        <div>
-          <p class="eyebrow">今天也為自己留一點時間</p>
-          <h1 id="today-title">今日健康清單</h1>
-          <p class="intro">挑選適合自己的小任務，不必全部完成；身體不舒服時，安心跳過就好。</p>
+      <div class="game-hero">
+        <div class="hero-copy">
+          <p class="game-level"><span aria-hidden="true">🌼</span> 每日委託・花園探險隊</p>
+          <h1 id="today-title">今天的花園冒險！</h1>
+          <p class="intro">完成適合自己的小任務，收集星星，讓花園一天天長大。</p>
         </div>
-        <div class="daily-progress" aria-label="今日完成進度">
-          <strong id="progress-count">0 / 4</strong>
-          <span>項健康紀錄</span>
+        <div class="hero-art" aria-hidden="true">
+          <img src="../assets/images/chibi-gardener.svg" alt="">
+          <span class="hero-sparkle sparkle-one">✦</span>
+          <span class="hero-sparkle sparkle-two">✧</span>
+          <span class="hero-mascot">🌱</span>
+        </div>
+        <div class="daily-progress" aria-label="今日冒險進度">
+          <div class="progress-title"><span>今日冒險進度</span><strong id="progress-count">0 / 4</strong></div>
           <progress id="progress-bar" value="0" max="4">0 / 4</progress>
+          <span class="progress-caption">完成小任務，一起收集星星！</span>
         </div>
       </div>
 
       <div class="notice notice-info">
         <strong>安心提醒</strong>
-        <p>紀錄只保存在這部裝置的瀏覽器，不會上傳。血壓欄位僅檢查輸入格式，不提供判讀或診斷；測試時請使用虛構資料。</p>
+        <p>紀錄與壓縮後的餐點照片只保存在這部裝置，不會上傳或辨識。血壓欄位僅檢查輸入格式，不提供判讀或診斷；拍照時避免拍到人臉或個人資料。</p>
       </div>
 
       <div class="task-grid">
         <article class="task-card" data-task-card="activity">
+          <div class="quest-ribbon"><span class="quest-label">每日任務 01</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
           <div class="task-heading">
-            <img src="../assets/images/activity-icon.svg" alt="">
-            <div><h2>活動一下</h2><p>步行或選擇適合自己的替代活動</p></div>
+            <img src="../assets/images/chibi-walk.svg" alt="">
+            <div><h2>活力充電</h2><p>步行或做適合自己的替代活動</p></div>
             <span class="task-status" data-status-for="activity">尚未完成</span>
           </div>
           <form data-task-form="activity">
             <fieldset>
-              <legend>今天做了哪一種活動？</legend>
+              <legend>選一個今天做過的活動</legend>
               <label class="choice"><input type="radio" name="activityType" value="walk" required> 步行</label>
               <label class="choice"><input type="radio" name="activityType" value="alternative" required> 替代活動</label>
             </fieldset>
-            <div class="task-actions"><button class="button button-primary" type="submit">儲存紀錄</button><button class="button button-text" data-cancel-task="activity" type="button" hidden>取消今日完成</button></div>
+            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="activity" type="button" hidden>取消今日完成</button></div>
             <p class="form-message" data-message-for="activity" aria-live="polite"></p>
           </form>
         </article>
 
         <article class="task-card" data-task-card="bp">
+          <div class="quest-ribbon"><span class="quest-label">每日任務 02</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
           <div class="task-heading">
-            <img src="../assets/images/bp-icon.svg" alt="">
-            <div><h2>血壓紀錄</h2><p>依手邊量測結果記錄，可自由略過</p></div>
+            <img src="../assets/images/chibi-heart.svg" alt="">
+            <div><h2>健康觀察站</h2><p>記下量測數字，不判讀、可略過</p></div>
             <span class="task-status" data-status-for="bp">尚未完成</span>
           </div>
           <form data-task-form="bp">
@@ -81,81 +90,154 @@
                 <label>舒張壓<input name="diastolic" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 80" required><span>mmHg</span></label>
               </div>
             </fieldset>
-            <div class="task-actions"><button class="button button-primary" type="submit">儲存紀錄</button><button class="button button-text" data-cancel-task="bp" type="button" hidden>取消今日完成</button></div>
+            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="bp" type="button" hidden>取消今日完成</button></div>
             <p class="form-message" data-message-for="bp" aria-live="polite"></p>
           </form>
         </article>
 
         <article class="task-card" data-task-card="med">
+          <div class="quest-ribbon"><span class="quest-label">每日任務 03</span><span class="reward-badge">完成後 +10 ⭐</span></div>
           <div class="task-heading">
-            <img src="../assets/images/med-icon.svg" alt="">
-            <div><h2>用藥紀錄</h2><p>依自己的處方與安排，不需輸入藥名或劑量</p></div>
+            <img src="../assets/images/chibi-medicine.svg" alt="">
+            <div><h2>照顧小提醒</h2><p>依個人安排記錄，不用填藥名或劑量</p></div>
             <span class="task-status" data-status-for="med">尚未完成</span>
           </div>
           <form data-task-form="med">
             <fieldset>
-              <legend>今天的紀錄</legend>
-              <label class="select-label" for="med-status">選擇一項</label>
-              <select id="med-status" name="status" required>
-                <option value="">請選擇</option>
-                <option value="recorded">已依個人安排記錄</option>
-                <option value="notApplicable">今天不適用</option>
-              </select>
+              <legend>今天已依個人安排完成的用藥時段</legend>
+              <div class="med-time-grid">
+                <label class="choice"><input type="checkbox" name="medTimes" value="morning"> 早上</label>
+                <label class="choice"><input type="checkbox" name="medTimes" value="noon"> 中午</label>
+                <label class="choice"><input type="checkbox" name="medTimes" value="evening"> 晚上</label>
+                <label class="choice"><input type="checkbox" name="medTimes" value="bedtime"> 睡前</label>
+              </div>
+              <p class="task-hint">只勾選依個人處方／安排的時段；沒有安排可略過。本功能只做紀錄，不提供用藥建議。</p>
             </fieldset>
-            <div class="task-actions"><button class="button button-primary" type="submit">儲存紀錄</button><button class="button button-text" data-cancel-task="med" type="button" hidden>取消今日完成</button></div>
+            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="med" type="button" hidden>取消今日完成</button></div>
             <p class="form-message" data-message-for="med" aria-live="polite"></p>
           </form>
         </article>
 
         <article class="task-card" data-task-card="diet">
+          <div class="quest-ribbon"><span class="quest-label">每日任務 04</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
           <div class="task-heading">
-            <img src="../assets/images/diet-icon.svg" alt="">
-            <div><h2>飲食自我檢視</h2><p>不評價食物，只留意今天的飲食狀況</p></div>
+            <img src="../assets/images/chibi-bento.svg" alt="">
+            <div><h2>彩虹餐桌</h2><p>花一點時間觀察今天的飲食</p></div>
             <span class="task-status" data-status-for="diet">尚未完成</span>
           </div>
           <form data-task-form="diet">
             <fieldset>
-              <legend>今天是否已花一點時間檢視飲食？</legend>
-              <label class="choice"><input type="checkbox" name="reviewed" value="yes"> 是，我已檢視</label>
+              <legend>把今天的餐點拍下來</legend>
+              <p class="task-hint">每個時段可拍照或選一張；選取後會縮小並立即保存在本機，可替換或移除，不會上傳或辨識。</p>
+              <div class="meal-photo-grid">
+                <div class="meal-photo-card">
+                  <h3>早餐</h3>
+                  <label for="meal-photo-breakfast">拍照或選照片</label>
+                  <input id="meal-photo-breakfast" class="meal-photo-input" data-meal-photo="breakfast" type="file" accept="image/*" capture="environment" aria-label="早餐照片，拍照或從相簿選取">
+                  <img data-meal-preview="breakfast" alt="早餐照片預覽" hidden>
+                  <p data-meal-photo-status="breakfast" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="breakfast" type="button" hidden>移除照片</button>
+                </div>
+                <div class="meal-photo-card">
+                  <h3>午餐</h3>
+                  <label for="meal-photo-lunch">拍照或選照片</label>
+                  <input id="meal-photo-lunch" class="meal-photo-input" data-meal-photo="lunch" type="file" accept="image/*" capture="environment" aria-label="午餐照片，拍照或從相簿選取">
+                  <img data-meal-preview="lunch" alt="午餐照片預覽" hidden>
+                  <p data-meal-photo-status="lunch" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="lunch" type="button" hidden>移除照片</button>
+                </div>
+                <div class="meal-photo-card">
+                  <h3>晚餐</h3>
+                  <label for="meal-photo-dinner">拍照或選照片</label>
+                  <input id="meal-photo-dinner" class="meal-photo-input" data-meal-photo="dinner" type="file" accept="image/*" capture="environment" aria-label="晚餐照片，拍照或從相簿選取">
+                  <img data-meal-preview="dinner" alt="晚餐照片預覽" hidden>
+                  <p data-meal-photo-status="dinner" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="dinner" type="button" hidden>移除照片</button>
+                </div>
+                <div class="meal-photo-card">
+                  <h3>點心</h3>
+                  <label for="meal-photo-snack">拍照或選照片</label>
+                  <input id="meal-photo-snack" class="meal-photo-input" data-meal-photo="snack" type="file" accept="image/*" capture="environment" aria-label="點心照片，拍照或從相簿選取">
+                  <img data-meal-preview="snack" alt="點心照片預覽" hidden>
+                  <p data-meal-photo-status="snack" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="snack" type="button" hidden>移除照片</button>
+                </div>
+                <div class="meal-photo-card">
+                  <h3>消夜</h3>
+                  <label for="meal-photo-late-snack">拍照或選照片</label>
+                  <input id="meal-photo-late-snack" class="meal-photo-input" data-meal-photo="lateSnack" type="file" accept="image/*" capture="environment" aria-label="消夜照片，拍照或從相簿選取">
+                  <img data-meal-preview="lateSnack" alt="消夜照片預覽" hidden>
+                  <p data-meal-photo-status="lateSnack" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="lateSnack" type="button" hidden>移除照片</button>
+                </div>
+              </div>
             </fieldset>
-            <div class="task-actions"><button class="button button-primary" type="submit">儲存紀錄</button><button class="button button-text" data-cancel-task="diet" type="button" hidden>取消今日完成</button></div>
+            <fieldset>
+              <legend>今天有留意自己的飲食嗎？</legend>
+              <label class="choice"><input type="checkbox" name="reviewed" value="yes"> 有，我完成觀察了</label>
+            </fieldset>
+            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="diet" type="button" hidden>取消今日完成</button></div>
             <p class="form-message" data-message-for="diet" aria-live="polite"></p>
           </form>
         </article>
       </div>
 
       <section class="summary-strip" aria-label="今日養成摘要">
-        <div><span class="summary-icon" aria-hidden="true">✦</span><p><strong id="today-earned">0 點</strong><span>今日獲得</span></p></div>
-        <div><span class="summary-icon" aria-hidden="true">🌱</span><p><strong id="streak-count">0 天</strong><span>連續參與</span></p></div>
-        <button id="go-garden" class="button button-secondary" type="button" data-go-view="garden">看看我的花園</button>
+        <div><span class="summary-icon" aria-hidden="true">⭐</span><p><strong id="today-earned">0 顆星</strong><span>今日收集</span></p></div>
+        <div><span class="summary-icon" aria-hidden="true">🌱</span><p><strong id="streak-count">0 天</strong><span>連續冒險</span></p></div>
+        <button id="go-garden" class="button button-secondary" type="button" data-go-view="garden">前往我的花園 →</button>
       </section>
     </section>
 
     <section id="view-safety" class="view" aria-labelledby="safety-title" hidden>
       <div class="page-heading">
-        <p class="eyebrow">安心學習，不急著作答</p>
-        <h1 id="safety-title">安全情境練習</h1>
-        <p class="intro">選擇一個情境，看看流程如何操作。以下內容尚未經專業審核，僅供介面示範，不是實際應變指引。</p>
+        <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span>安心學習，不急著作答</p>
+        <h1 id="safety-title">安全小關卡</h1>
+        <p class="intro">先看本機動畫，再練習 5 題；內容待專業審查，僅供草稿展示。</p>
       </div>
       <div class="safety-layout">
         <div class="scenario-picker" role="group" aria-label="選擇安全情境">
-          <button class="scenario-button is-selected" type="button" data-scenario="fire"><img src="../assets/images/fire-icon.svg" alt=""><span>公共場所火災</span></button>
-          <button class="scenario-button" type="button" data-scenario="quake"><img src="../assets/images/quake-icon.svg" alt=""><span>地震</span></button>
-          <button class="scenario-button" type="button" data-scenario="fraud"><img src="../assets/images/fraud-icon.svg" alt=""><span>疑似詐騙</span></button>
+          <button class="scenario-button is-selected" type="button" data-scenario="fire" aria-pressed="true"><img src="../assets/images/fire-icon.svg" alt=""><span>公共場所火災</span></button>
+          <button class="scenario-button" type="button" data-scenario="quake" aria-pressed="false"><img src="../assets/images/quake-icon.svg" alt=""><span>地震</span></button>
+          <button class="scenario-button" type="button" data-scenario="fraud" aria-pressed="false"><img src="../assets/images/fraud-icon.svg" alt=""><span>疑似詐騙</span></button>
         </div>
         <article class="scenario-panel">
-          <span class="demo-badge">流程示範・未審核</span>
+          <span id="scenario-review-status" class="demo-badge">草稿練習・待專業審查</span>
           <h2 id="scenario-title">公共場所火災</h2>
-          <p id="scenario-prompt" class="scenario-prompt"></p>
+          <section class="scenario-media" aria-label="情境動畫與重點">
+            <div class="scenario-animation">
+              <div id="scenario-video" class="scenario-video" aria-label="本機情境動畫畫面"></div>
+              <div class="scenario-animation-controls">
+                <button id="scenario-play" class="button button-primary" type="button" aria-pressed="false">播放情境</button>
+                <button id="scenario-replay" class="button button-secondary" type="button">重看</button>
+                <span id="scenario-step-status" class="scenario-step-status" aria-live="polite"></span>
+              </div>
+              <p id="scenario-video-caption" class="video-caption"></p>
+            </div>
+            <div class="scenario-keypoint-panel">
+              <h3>情境重點</h3>
+              <ul id="scenario-key-points" class="key-points"></ul>
+              <p class="source-note">本機動畫不需連線；官方原片另開 YouTube。題目、動畫重點與解析仍待專業審查。</p>
+            </div>
+          </section>
+          <div class="scenario-question-heading">
+            <p id="scenario-question-count" class="question-count">第 1 題 / 5</p>
+            <p id="scenario-prompt" class="scenario-prompt"></p>
+          </div>
           <form id="scenario-form">
             <fieldset id="scenario-options">
               <legend>選擇你認為合適的答案</legend>
             </fieldset>
-            <button class="button button-primary" type="submit">送出練習</button>
+            <button id="scenario-submit" class="button button-primary" type="submit">記錄草稿作答</button>
+            <p id="scenario-message" class="form-message" aria-live="polite"></p>
           </form>
           <div id="scenario-feedback" class="feedback-box" aria-live="polite" hidden></div>
+          <div class="question-navigation" aria-label="題目導覽">
+            <button id="scenario-previous" class="button button-secondary" type="button">上一題</button>
+            <button id="scenario-next" class="button button-secondary" type="button">下一題</button>
+          </div>
           <div class="help-card"><strong>需要立即協助？</strong><p>若正處於危險，請依所在地官方指引聯絡緊急服務，或向附近工作人員求助。本示範不能取代專業建議。</p></div>
-          <p class="source-note">資料來源：專案流程展示題（未審核）。正式安全內容須先由專業人員核對。</p>
+          <p class="source-note">官方原片：<a id="scenario-source" href="https://www.nfa.gov.tw/" target="_blank" rel="noopener noreferrer">內政部消防署</a>，另開 YouTube 播放；本機情境動畫可離線觀看。</p>
         </article>
       </div>
       <section class="history-section" aria-labelledby="history-title">
@@ -167,38 +249,41 @@
 
     <section id="view-garden" class="view" aria-labelledby="garden-title" hidden>
       <div class="page-heading">
-        <p class="eyebrow">一點一滴，慢慢養成</p>
-        <h1 id="garden-title">我的安心花園</h1>
-        <p class="intro">完成適合自己的健康紀錄，累積點數照顧植物。略過任務不會扣分。</p>
+        <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span>一點一滴，慢慢養成</p>
+        <h1 id="garden-title">我的花園小天地</h1>
+        <p class="intro">用收集到的星星照顧植物、開闢新花圃。今天想怎麼布置呢？</p>
       </div>
       <div class="garden-overview">
-        <div class="balance-card"><span class="summary-icon" aria-hidden="true">✦</span><div><span>可用點數</span><strong><span id="garden-points">0</span> 點</strong></div><p>點數只依首次有效紀錄累積，不看數值、步數或用藥量。</p></div>
-        <div class="garden-scene"><div class="garden-topline"><strong>今天的花園</strong><span id="garden-capacity">1 格</span></div><div id="garden-grid" class="garden-grid" aria-label="花園植物"></div></div>
+        <div class="balance-card"><span class="summary-icon" aria-hidden="true">⭐</span><div><span>我的星星</span><strong><span id="garden-points">0</span> 顆</strong></div><p>完成健康任務就能收集；不看數值、步數或用藥量。</p></div>
+        <div class="garden-scene"><div class="garden-topline"><strong>🌷 花園地圖</strong><span id="garden-capacity">1 格</span></div><div id="garden-grid" class="garden-grid" aria-label="花園植物"></div></div>
       </div>
       <section class="garden-care" aria-labelledby="care-title">
-        <h2 id="care-title">照顧花園</h2>
+        <h2 id="care-title">花園小舖</h2>
         <label class="select-label" for="plant-select">先選一株植物</label>
         <select id="plant-select"></select>
         <div class="care-grid">
-          <article class="care-card"><span aria-hidden="true">💧</span><h3>澆水</h3><p>照顧選取的植物</p><button class="button button-secondary" type="button" data-garden-action="water">澆水・10 點</button></article>
-          <article class="care-card"><span aria-hidden="true">🌱</span><h3>種植</h3><p>在空格種下一株幼苗</p><button class="button button-secondary" type="button" data-garden-action="plant">種植・20 點</button></article>
-          <article class="care-card"><span aria-hidden="true">🌿</span><h3>擴建</h3><p>為花園增加一格空間</p><button class="button button-secondary" type="button" data-garden-action="expand">擴建・30 點</button></article>
-          <article class="care-card"><span aria-hidden="true">🌼</span><h3>升級</h3><p>讓選取的植物再長大一階</p><button class="button button-secondary" type="button" data-garden-action="upgrade">升級・40 點</button></article>
+          <article class="care-card"><span aria-hidden="true">💧</span><h3>澆澆水</h3><p>讓選取的植物精神滿滿</p><button class="button button-secondary" type="button" data-garden-action="water">澆水・10 ⭐</button></article>
+          <article class="care-card"><span aria-hidden="true">🌱</span><h3>種新朋友</h3><p>在空花圃種下一株幼苗</p><button class="button button-secondary" type="button" data-garden-action="plant">種植・20 ⭐</button></article>
+          <article class="care-card"><span aria-hidden="true">🌿</span><h3>擴大花園</h3><p>多開一格，迎接新植物</p><button class="button button-secondary" type="button" data-garden-action="expand">擴建・30 ⭐</button></article>
+          <article class="care-card"><span aria-hidden="true">🌼</span><h3>植物升級</h3><p>讓選取的植物再長大一階</p><button class="button button-secondary" type="button" data-garden-action="upgrade">升級・40 ⭐</button></article>
         </div>
         <p id="garden-message" class="form-message" aria-live="polite"></p>
       </section>
     </section>
 
-    <section class="data-tools" aria-label="資料管理">
-      <button id="clear-data" class="button button-text" type="button">清除這部裝置上的所有紀錄</button>
-      <p>僅適用於目前瀏覽器；清除後無法復原。</p>
-    </section>
+    <details class="data-settings">
+      <summary>資料與設定</summary>
+      <section class="data-tools" aria-label="資料管理">
+        <button id="clear-data" class="button button-text" type="button">清除這部裝置上的所有紀錄</button>
+        <p>紀錄只存在目前瀏覽器；清除後無法復原。</p>
+      </section>
+    </details>
   </main>
 
   <nav class="bottom-nav" aria-label="主要導覽">
-    <button class="nav-button is-active" type="button" data-view="today"><span aria-hidden="true">☀</span>今日清單</button>
-    <button class="nav-button" type="button" data-view="safety"><span aria-hidden="true">♧</span>安全練習</button>
-    <button class="nav-button" type="button" data-view="garden"><span aria-hidden="true">🌱</span>我的花園</button>
+    <button class="nav-button is-active" type="button" data-view="today"><span aria-hidden="true">☀</span>每日冒險</button>
+    <button class="nav-button" type="button" data-view="safety"><span aria-hidden="true">🛟</span>安全關卡</button>
+    <button class="nav-button" type="button" data-view="garden"><span aria-hidden="true">🌷</span>我的花園</button>
   </nav>
 </body>
 </html>

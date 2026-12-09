@@ -17,6 +17,14 @@ med-icon,assets/images/med-icon.svg,本次AI輔助自製向量草圖,待組員�
 plant-stage-1,assets/images/plant-stage-1.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
 plant-stage-2,assets/images/plant-stage-2.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
 plant-stage-3,assets/images/plant-stage-3.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
+Q版園丁角色,assets/images/chibi-gardener.svg,本次原創AI輔助自製SVG,草稿,P01冒險橫幅
+Q版活動任務,assets/images/chibi-walk.svg,本次原創AI輔助自製SVG,草稿,P01活力任務
+Q版健康任務,assets/images/chibi-heart.svg,本次原創AI輔助自製SVG,草稿,P01健康觀察任務
+Q版用藥任務,assets/images/chibi-medicine.svg,本次原創AI輔助自製SVG,草稿,P01照顧提醒任務
+Q版飲食任務,assets/images/chibi-bento.svg,本次原創AI輔助自製SVG,草稿,P01彩虹餐桌任務
+Q版植物階段1,assets/images/plant-chibi-stage-1.svg,本次原創AI輔助自製SVG,草稿,P03幼苗
+Q版植物階段2,assets/images/plant-chibi-stage-2.svg,本次原創AI輔助自製SVG,草稿,P03成長植物
+Q版植物階段3,assets/images/plant-chibi-stage-3.svg,本次原創AI輔助自製SVG,草稿,P03開花植物
 quake-icon,assets/images/quake-icon.svg,本次AI輔助自製向量草圖,待組員確認,靜態設計參考
 測試資料,data/demo-fixtures.json,AI虛構,非實測,開發驗收
 完成音效,assets/audio/complete.wav,本次合成,示範,非MVP

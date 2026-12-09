@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>design</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#243d30;background:#fafbf7}h1,h2{color:#245c43}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b5c9b8;padding:9px;text-align:left}th{background:#e4efe1}a{color:#245c43}pre{white-space:pre-wrap}img{max-width:100%}</style><body><h1>系統設計說明書 v2.0</h1>
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>design</title><style>body{font:18px/1.7 system-ui,sans-serif;max-width:1050px;margin:40px auto;padding:0 24px;color:#243d30;background:#fafbf7}h1,h2{color:#245c43}table{border-collapse:collapse;width:100%}td,th{border:1px solid #b5c9b8;padding:9px;text-align:left}th{background:#e4efe1}a{color:#245c43}pre{white-space:pre-wrap}img{max-width:100%}</style><body><h1>系統設計說明書 v2.1</h1>
 <h2>架構</h2>
 <p>HTML/CSS/JavaScript 靜態 Web App；固定 JSON 題庫與任務定義，LocalStorage 單一狀態鍵 healthgrow.v1。以本機 HTTP 靜態伺服器或 GitHub Pages（權限允許時）讀取 JSON，不依賴付費 API；離線展示備援為本機 HTTP。無後端、無帳號。</p>
 <h2>頁面與操作</h2>
@@ -13,12 +13,12 @@
 <tbody>
 <tr>
   <td>P01 每日健康（首頁）</td>
-  <td>日期、四張任務卡、n/4、儲存／修改／取消、點數摘要、清除資料</td>
+  <td>日期、四張任務卡、n/4、用藥四時段、餐點照片即時本機保存、儲存／修改／取消、點數摘要、清除資料</td>
   <td>F01/F03</td>
 </tr>
 <tr>
   <td>P02 安全學習</td>
-  <td>三情境卡、單選、提交、解析、來源、重試、返回；未審標記</td>
+  <td>三情境卡、本機動畫播放／暫停／重看、官方原片連結、單選、提交、解析、來源、重試；未審標記</td>
   <td>F02/F03</td>
 </tr>
 <tr>
@@ -42,7 +42,7 @@
 <tr>
   <td>healthRecord</td>
   <td>date:string YYYY-MM-DD, taskId:string, value:object, completed:boolean</td>
-  <td>date+taskId 唯一；value 依四類表單</td>
+  <td>date+taskId 唯一；用藥時段與壓縮餐點照片依當日紀錄保存於 LocalStorage</td>
 </tr>
 <tr>
   <td>scenario</td>
@@ -81,7 +81,7 @@
 <h2>UI 與素材</h2>
 <p>奶綠、米白底色，深綠文字；正文20px、按鈕48px以上、高對比4.5:1目標。花園示意使用自製SVG，非正式介面。所有圖片附替代文字；錯誤提示文字化。參考 assets/asset-manifest.csv；題庫未審前僅展示流程。</p>
 <h2>安全與驗證</h2>
-<p>不提供醫療判讀、即時避難指令或服藥獎勵；展示只用虛構資料。A01–A03 詳見需求，T07 驗證360px、鍵盤、儲存失敗、跨日及重載。尚未實作或測試。</p>
+<p>不提供醫療判讀、用藥建議、即時避難指令或依服藥量計點；餐點照片僅供使用者自行記錄，不上傳或辨識。安全題庫與本機動畫未審前僅作草稿預覽，不發學習獎勵。本機動畫不需外部影片解碼；官方原片另開 YouTube，健康、照片及練習紀錄仍只存本機。A01–A03 詳見需求，T07 驗證直式、橫式、360px、鍵盤、儲存失敗、跨日及重載。</p>
 <h2>V2 補充設計</h2>
 <p>頁面狀態分為初始、輸入中、驗證失敗、儲存成功及儲存失敗。切頁前若有未儲存輸入，提示保留編輯或放棄；不自動計點。花園操作顯示成本與選定植物，確認後才寫入。資料讀取失敗時顯示重試，不使用空題庫假裝成功。
 靜態原型見 assets/images/P01.svg、P02.svg、P03.svg；欄位見 docs/data-dictionary.md；測試見 tests/acceptance-cases.csv。所有圖示皆須搭配文字。</p>
