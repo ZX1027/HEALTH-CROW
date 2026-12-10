@@ -25,3 +25,4 @@
 - [`assets/`](assets/)：視覺素材及來源
 
 本原型是展示用途，並未經正式使用者試驗或專業內容審核。
+最新成果預覽連結：https://zen-garden-care.base44.app
