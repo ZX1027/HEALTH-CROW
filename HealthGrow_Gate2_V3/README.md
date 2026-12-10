@@ -4,7 +4,7 @@
 
 ## 開始使用
 
-直接用瀏覽器開啟 [`src/index.html`](src/index.html)。應用不需安裝套件或連線服務；資料保存在目前瀏覽器的 LocalStorage。若瀏覽器限制 `file://` 頁面的本機儲存，請使用本機靜態伺服器開啟專案。
+直接用瀏覽器開啟 [`src/index.html`](src/index.html)。也可開啟 [`HealthGrow-standalone.html`](HealthGrow-standalone.html)，使用內嵌樣式、程式與圖片的單檔版本。應用不需安裝套件或連線服務；資料保存在目前瀏覽器的 LocalStorage。若瀏覽器限制 `file://` 頁面的本機儲存，請使用本機靜態伺服器開啟專案。
 
 ## 目前功能
 

@@ -1,0 +1,1743 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9ef">
+  <title>安心樂活｜每日健康花園</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #293d32;
+  --muted: #52695a;
+  --green: #3d7654;
+  --green-dark: #28563d;
+  --green-soft: #e8f3e4;
+  --canvas: #fff9ef;
+  --paper: #fffefa;
+  --line: #d7e2d1;
+  --gold: #f2cf79;
+  --danger: #8c302b;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 4% 12%, rgb(251 220 213 / 36%) 0 100px, transparent 102px),
+    radial-gradient(ellipse at 96% 28%, rgb(226 232 250 / 42%) 0 130px, transparent 132px),
+    var(--canvas);
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 320px; padding-bottom: 92px; }
+button, input, select { font: inherit; }
+button { color: inherit; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 4px solid #d38c20;
+  outline-offset: 3px;
+}
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 20;
+  padding: 12px 18px;
+  color: #fff;
+  background: var(--green-dark);
+}
+.skip-link:focus { top: 12px; }
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 22px 28px;
+}
+.brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; font-size: 1.2rem; font-weight: 800; }
+.brand img { width: 56px; height: 56px; }
+.brand small { display: block; color: var(--muted); font-size: .8rem; font-weight: 500; }
+.header-summary { display: flex; align-items: center; gap: 14px; }
+.date-label { color: var(--muted); font-size: .82rem; }
+.points-pill { padding: 8px 15px; border: 1px solid #dcc986; border-radius: 999px; background: #fff7da; font-weight: 800; white-space: nowrap; }
+main { width: min(1280px, calc(100% - 56px)); min-height: calc(100vh - 190px); margin: 0 auto; padding: 16px 0 40px; }
+h1, h2, h3, p { margin-top: 0; }
+h1 { margin-bottom: 10px; font-size: clamp(1.65rem, 3vw, 2rem); line-height: 1.3; }
+h2 { font-size: 1.15rem; }
+.eyebrow { margin-bottom: 8px; color: var(--green-dark); font-size: .8rem; font-weight: 800; letter-spacing: .04em; }
+.eyebrow-flower { margin-right: 8px; color: #d9897c; }
+.intro { max-width: 740px; margin-bottom: 0; color: var(--muted); }
+.game-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) 170px minmax(240px, .8fr);
+  align-items: center;
+  gap: 22px;
+  min-height: 232px;
+  margin: 14px 0 22px;
+  padding: 24px 30px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  border-radius: 32px;
+  background: linear-gradient(115deg, #f8efff, #fff4d5 52%, #e5f5e1);
+  box-shadow: 0 8px 24px rgb(73 97 71 / 10%);
+}
+.game-hero::before, .game-hero::after { position: absolute; z-index: -1; border-radius: 50%; content: ""; }
+.game-hero::before { top: -72px; right: 24%; width: 185px; height: 185px; background: rgb(255 255 255 / 42%); }
+.game-hero::after { right: -55px; bottom: -88px; width: 230px; height: 230px; background: rgb(210 235 198 / 48%); }
+.hero-copy { min-width: 0; }
+.game-level { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 6px 13px; border: 1px solid #eadb9d; border-radius: 999px; background: #fff9db; color: #66531e; font-size: .8rem; font-weight: 800; }
+.game-level span { font-size: 1.05rem; }
+.game-hero h1 { margin-bottom: 8px; }
+.game-hero .intro { max-width: 590px; }
+.hero-art { position: relative; display: grid; width: 165px; height: 150px; place-items: center; }
+.hero-art img { width: 150px; height: 140px; object-fit: contain; filter: drop-shadow(0 8px 6px rgb(46 85 53 / 13%)); }
+.hero-sparkle { position: absolute; color: #d59631; font-size: 1.5rem; }
+.sparkle-one { top: 5px; right: 10px; animation: twinkle 1.8s ease-in-out infinite alternate; }
+.sparkle-two { top: 33px; left: 5px; color: #d98880; font-size: 1.1rem; animation: twinkle 1.5s ease-in-out infinite alternate-reverse; }
+.hero-mascot { position: absolute; right: 0; bottom: 1px; display: grid; width: 48px; height: 48px; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #f3eddb; font-size: 1.5rem; animation: bob 2.4s ease-in-out infinite; }
+@keyframes twinkle { to { opacity: .45; transform: scale(.82) rotate(-12deg); } }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes storyboard-enter { from { opacity: .45; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+.daily-progress { display: grid; min-width: 0; padding: 18px; border: 2px solid #fff; border-radius: 24px; background: rgb(255 255 255 / 76%); box-shadow: 0 5px 14px rgb(73 97 71 / 8%); }
+.progress-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.daily-progress strong { font-size: 1.35rem; }
+.daily-progress span { color: var(--muted); font-size: .8rem; }
+.daily-progress .progress-title span { color: var(--ink); font-weight: 800; }
+.daily-progress progress { width: 100%; height: 17px; margin-top: 12px; overflow: hidden; border: 0; border-radius: 999px; background: #eee8d7; accent-color: #e4ad43; }
+.daily-progress progress::-webkit-progress-bar { border-radius: 999px; background: #eee8d7; }
+.daily-progress progress::-webkit-progress-value { border-radius: 999px; background: linear-gradient(90deg, #f2c85f, #ed9d62); }
+.daily-progress progress::-moz-progress-bar { border-radius: 999px; background: linear-gradient(90deg, #f2c85f, #ed9d62); }
+.daily-progress .progress-caption { display: block; margin-top: 8px; color: var(--muted); font-size: .8rem; }
+.notice { margin: 18px 0 22px; padding: 14px 18px; border-radius: 14px; }
+.notice p { margin: 3px 0 0; font-size: .82rem; }
+.notice-info { border: 1px solid #c9ddc7; background: #f0f7e9; }
+.notice-error { border: 2px solid #b75a51; background: #fff0ed; color: #62231f; }
+.notice-error[hidden] { display: none; }
+.notice-error button { margin-top: 12px; }
+.app-message { margin: 0 0 16px; padding: 12px 16px; border: 1px solid #8da78f; border-radius: 12px; background: #edf4e9; }
+.app-message[hidden] { display: none; }
+.app-message.is-error { border-color: #b75a51; background: #fff0ed; color: #62231f; }
+.task-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.task-card, .scenario-panel, .history-section, .garden-care {
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow: 0 6px 18px rgb(73 97 71 / 7%);
+}
+.task-card { position: relative; display: flex; flex-direction: column; overflow: hidden; padding: 20px; transition: transform 160ms ease, box-shadow 160ms ease; }
+.task-card::after { position: absolute; top: -34px; right: -28px; width: 94px; height: 94px; border-radius: 50%; background: var(--card-accent, #fff0e8); content: ""; opacity: .8; }
+.task-card:nth-child(4n + 2) { --card-accent: #fff3cc; }
+.task-card:nth-child(4n + 3) { --card-accent: #eeebff; }
+.task-card:nth-child(4n + 4) { --card-accent: #e7f2ff; }
+.task-card:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgb(73 97 71 / 11%); }
+.task-card.reward-pop { animation: reward-pop 540ms ease-out; }
+@keyframes reward-pop {
+  45% { transform: translateY(-5px) scale(1.015); box-shadow: 0 0 0 5px #ffe69a, 0 12px 24px rgb(151 111 33 / 18%); }
+}
+.task-heading { position: relative; z-index: 1; display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 10px 12px; margin-bottom: 16px; }
+.task-heading img { grid-row: span 2; width: 58px; height: 58px; border-radius: 18px; object-fit: contain; filter: drop-shadow(0 3px 4px rgb(73 97 71 / 10%)); }
+.task-heading h2 { margin: 0 0 2px; }
+.task-heading p { margin: 0; color: var(--muted); font-size: .8rem; }
+.task-hint { margin: 7px 0 0; color: var(--muted); font-size: .8rem; }
+.med-time-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; }
+.task-status { grid-column: 2; justify-self: start; padding: 4px 10px; border-radius: 999px; background: #f2f1e8; color: #45554a; font-size: .8rem; white-space: nowrap; }
+.task-status.is-done { background: #dff1dd; color: #28563d; font-weight: 800; }
+.task-card form { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; }
+.task-card fieldset { flex: 1; }
+.quest-ribbon { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; margin-bottom: 12px; }
+.quest-label, .reward-badge { display: inline-flex; align-items: center; min-height: 34px; padding: 4px 10px; border-radius: 999px; font-size: .8rem; font-weight: 800; }
+.quest-label { background: #f2efff; color: #514878; }
+.reward-badge { border: 1px solid #f0d47a; background: #fff6ce; color: #6a5114; white-space: nowrap; }
+fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: 9px; font-weight: 700; }
+.choice { display: flex; align-items: center; min-height: 48px; gap: 10px; padding: 6px 10px; }
+.choice + .choice { margin-top: 4px; }
+input[type="radio"], input[type="checkbox"] { width: 24px; height: 24px; flex: 0 0 auto; accent-color: var(--green); }
+.task-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 14px; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 9px 18px; border: 2px solid transparent; border-radius: 16px; cursor: pointer; font-weight: 800; text-align: center; text-decoration: none; transition: transform 140ms ease, background-color 140ms ease; }
+.button:active { transform: translateY(1px) scale(.99); }
+.button:disabled { cursor: not-allowed; opacity: .6; }
+.button-primary { background: var(--green); color: #fff; box-shadow: 0 3px 0 #28563d; }
+.button-primary:hover:not(:disabled) { background: var(--green-dark); }
+.button-secondary { border-color: #9cbd9a; background: #f7fbf4; color: var(--green-dark); }
+.button-secondary:hover:not(:disabled) { background: var(--green-soft); }
+.button-text { background: transparent; color: var(--green-dark); text-decoration: underline; text-underline-offset: 3px; }
+.form-message { min-height: 1.45em; margin: 8px 0 0; color: var(--green-dark); font-size: .8rem; }
+.form-message.is-error { color: var(--danger); font-weight: 700; }
+.bp-fields { display: flex; align-items: end; gap: 10px; }
+.bp-fields label { display: grid; flex: 1; gap: 5px; font-size: .8rem; font-weight: 700; }
+.bp-fields input, select { width: 100%; min-height: 50px; padding: 8px 12px; border: 1px solid #819586; border-radius: 10px; background: #fff; color: var(--ink); }
+.bp-fields label span { color: var(--muted); font-size: .8rem; font-weight: 500; }
+.bp-divider { padding-bottom: 28px; color: var(--muted); }
+.meal-photo-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.meal-photo-card { min-width: 0; padding: 10px; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: #fffefa; }
+.meal-photo-card h3 { margin: 0 0 5px; font-size: .85rem; }
+.meal-photo-card > label { display: block; margin-bottom: 3px; font-size: .72rem; font-weight: 700; }
+.meal-photo-input { display: block; width: 100%; min-width: 0; min-height: 42px; font-size: .65rem; }
+.meal-photo-input::file-selector-button { min-height: 38px; margin-right: 5px; padding: 4px 7px; border: 1px solid #9cbd9a; border-radius: 8px; background: #f7fbf4; color: var(--green-dark); font: inherit; }
+.meal-photo-card img { display: block; width: 100%; aspect-ratio: 4 / 3; margin-top: 6px; border-radius: 9px; object-fit: cover; }
+.meal-photo-card p { min-height: 1.4em; margin: 5px 0 0; color: var(--muted); font-size: .68rem; }
+.meal-photo-card .button { width: 100%; min-height: 42px; margin-top: 2px; padding: 5px; font-size: .72rem; }
+.select-label { display: block; margin: 0 0 7px; font-weight: 700; }
+.summary-strip { display: flex; align-items: center; gap: 26px; margin-top: 22px; padding: 18px 20px; border: 1px solid #d5e5ce; border-radius: 24px; background: linear-gradient(110deg, #eaf5e5, #fff5e3); }
+.summary-strip > div { display: flex; align-items: center; gap: 10px; }
+.summary-icon { display: inline-grid; width: 48px; height: 48px; place-items: center; border: 2px solid #fff; border-radius: 50%; background: #fff3bd; color: #77590b; font-size: 1.25rem; }
+.summary-strip p { display: grid; margin: 0; line-height: 1.35; }
+.summary-strip p span { color: var(--muted); font-size: .8rem; }
+.summary-strip .button { margin-left: auto; }
+.page-heading { margin: 14px 0 24px; }
+.safety-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 20px; }
+.scenario-picker { display: grid; gap: 10px; }
+.scenario-button { display: flex; align-items: center; min-height: 68px; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); cursor: pointer; font-size: .8rem; font-weight: 700; text-align: left; transition: transform 140ms ease, background-color 140ms ease; }
+.scenario-button:hover { transform: translateY(-1px); }
+.scenario-button.is-selected { border: 2px solid var(--green); background: #e8f3e4; box-shadow: 0 4px 12px rgb(73 97 71 / 8%); }
+.scenario-button img { width: 42px; height: 42px; object-fit: contain; }
+.scenario-panel { padding: 24px; }
+.demo-badge { display: inline-block; margin-bottom: 10px; padding: 5px 11px; border-radius: 999px; background: #fff0d3; color: #66480b; font-size: .8rem; font-weight: 800; }
+.scenario-media { margin: 14px 0 20px; padding: 14px; border: 1px solid #dfe8d8; border-radius: 18px; background: #f7faf3; }
+.scenario-video { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 13px; background: #e7eee2; }
+.storyboard-stage { display: grid; width: 100%; height: 100%; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; justify-items: center; gap: 12px; padding: clamp(12px, 3vw, 30px); animation: storyboard-enter 360ms ease-out; background: radial-gradient(circle at 18% 25%, rgb(255 255 255 / 78%) 0 24px, transparent 26px), linear-gradient(135deg, #fff2d6, #e6f4e3 60%, #e8eaff); }
+.storyboard-stage[data-storyboard-scenario="quake"] { background: radial-gradient(circle at 18% 25%, rgb(255 255 255 / 78%) 0 24px, transparent 26px), linear-gradient(135deg, #eaf3ff, #e7f5e4 60%, #fff1d8); }
+.storyboard-stage[data-storyboard-scenario="fraud"] { background: radial-gradient(circle at 18% 25%, rgb(255 255 255 / 78%) 0 24px, transparent 26px), linear-gradient(135deg, #f3edff, #fff3df 60%, #e4f4e5); }
+.storyboard-icon { display: grid; min-width: 90px; min-height: 90px; place-items: center; color: var(--ink); font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 800; text-align: center; }
+.storyboard-caption { max-width: 22em; margin: 0; font-size: clamp(.9rem, 2.2vw, 1.2rem); font-weight: 800; text-align: center; }
+.scenario-animation-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 9px; }
+.scenario-animation-controls .button { min-height: 46px; }
+.scenario-step-status { margin-left: auto; color: var(--muted); font-size: .8rem; font-weight: 700; }
+.video-caption { margin: 8px 0 12px; color: var(--muted); font-size: .8rem; }
+.video-caption a, .source-note a { color: var(--green-dark); font-weight: 700; text-underline-offset: 3px; }
+.scenario-media h3 { margin: 0 0 5px; font-size: .9rem; }
+.key-points { display: grid; gap: 4px; margin: 0; padding-left: 24px; font-size: .8rem; }
+.scenario-media .source-note { margin: 10px 0 0; }
+.scenario-question-heading { margin: 14px 0 16px; }
+.question-count { margin: 0 0 5px; color: var(--green-dark); font-size: .8rem; font-weight: 800; }
+.scenario-prompt { margin: 0; font-size: 1.03rem; font-weight: 700; }
+.scenario-panel fieldset { display: grid; gap: 8px; margin-bottom: 16px; }
+.scenario-option { display: flex; align-items: start; min-height: 58px; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; cursor: pointer; }
+.scenario-option:has(input:checked) { border-color: var(--green); background: #f0f7e9; }
+.feedback-box { margin-top: 18px; padding: 16px; border-left: 5px solid var(--green); border-radius: 10px; background: #edf4e9; }
+.feedback-box.is-wrong { border-color: #b75a51; background: #fff0ed; }
+.feedback-box p { margin: 5px 0 0; }
+.question-navigation { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.help-card { margin-top: 20px; padding: 15px 17px; border: 1px solid #e6dfc7; border-radius: 18px; background: #fff8e7; }
+.help-card p { margin: 4px 0 0; color: var(--muted); font-size: .8rem; }
+.source-note { margin: 14px 0 0; color: var(--muted); font-size: .8rem; }
+.history-section { margin-top: 20px; padding: 20px; }
+.history-section h2 { margin-bottom: 8px; }
+.history-section p { color: var(--muted); font-size: .8rem; }
+.attempt-list { display: grid; gap: 7px; margin-bottom: 0; padding-left: 24px; }
+.attempt-list li { padding-left: 4px; font-size: .8rem; }
+.garden-overview { display: grid; grid-template-columns: minmax(200px, .7fr) 1.5fr; gap: 18px; }
+.balance-card { display: flex; flex-wrap: wrap; align-content: start; align-items: center; gap: 12px; padding: 22px; border: 3px solid #fff; border-radius: 26px; background: linear-gradient(145deg, #477b59, #326347); color: #fff; box-shadow: 0 8px 18px rgb(48 69 47 / 14%); }
+.balance-card .summary-icon { background: #fff7da; }
+.balance-card div { display: grid; }
+.balance-card div > span { opacity: .9; font-size: .8rem; }
+.balance-card strong { font-size: 1.45rem; }
+.balance-card p { width: 100%; margin: 8px 0 0; font-size: .8rem; }
+.garden-scene { padding: 18px; border: 1px solid #cfdfc8; border-radius: 24px; background: radial-gradient(circle at 95% 15%, rgb(255 246 200 / 85%) 0 35px, transparent 37px), linear-gradient(180deg, #f8fbf2, #e3eedb); }
+.garden-topline { display: flex; justify-content: space-between; gap: 12px; }
+.garden-topline span { color: var(--muted); font-size: .8rem; }
+.garden-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 10px; margin-top: 14px; }
+.plant-slot { display: grid; min-height: 145px; place-items: center; align-content: center; gap: 4px; padding: 8px; border: 1px dashed #90a98f; border-radius: 20px; background: rgb(255 255 255 / 65%); text-align: center; }
+.plant-slot img { width: 82px; height: 82px; object-fit: contain; }
+.plant-slot span { font-size: .8rem; }
+.plant-slot.is-empty { color: var(--muted); font-size: .8rem; }
+.garden-care { margin-top: 20px; padding: 22px; }
+.garden-care h2 { margin-bottom: 14px; }
+#plant-select { max-width: 420px; margin-bottom: 18px; }
+.care-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.care-card { display: flex; flex-direction: column; align-items: flex-start; padding: 15px; border: 1px solid var(--line); border-radius: 20px; background: #fffefa; box-shadow: 0 4px 11px rgb(73 97 71 / 5%); }
+.care-card > span { font-size: 1.35rem; }
+.care-card h3 { margin: 7px 0 2px; }
+.care-card p { min-height: 2.4em; margin-bottom: 12px; color: var(--muted); font-size: .8rem; }
+.care-card .button { width: 100%; margin-top: auto; padding: 8px; font-size: .8rem; }
+.data-settings { margin-top: 28px; }
+.data-settings summary { width: fit-content; min-height: 48px; padding: 8px 14px; border-radius: 14px; color: var(--muted); cursor: pointer; font-size: .8rem; font-weight: 700; }
+.data-settings summary:hover { background: #f2efff; color: var(--green-dark); }
+.data-tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 5px; padding: 14px 0; border-top: 1px solid var(--line); }
+.data-tools p { margin: 0; color: var(--muted); font-size: .8rem; }
+.bottom-nav { position: fixed; z-index: 10; right: auto; bottom: 14px; left: 50%; display: flex; width: min(520px, calc(100% - 32px)); justify-content: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 24px; background: rgb(255 254 250 / 96%); box-shadow: 0 8px 24px rgb(48 69 47 / 17%); transform: translateX(-50%); }
+.nav-button { display: grid; min-width: min(180px, 30vw); min-height: 58px; place-items: center; padding: 4px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); cursor: pointer; font-size: .8rem; font-weight: 700; }
+.nav-button span { font-size: 1.15rem; line-height: 1.2; }
+.nav-button.is-active { background: var(--green-soft); color: var(--green-dark); }
+.view[hidden] { display: none; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+@media (max-width: 760px) {
+  .site-header { padding: 16px 20px; }
+  main { width: min(100% - 28px, 680px); padding-top: 7px; }
+  .game-hero { grid-template-columns: minmax(0, 1fr) 108px; gap: 8px 12px; min-height: 0; padding: 18px; border-radius: 26px; }
+  .hero-art { width: 104px; height: 104px; }
+  .hero-art img { width: 98px; height: 98px; }
+  .hero-mascot { right: -2px; bottom: -2px; width: 40px; height: 40px; }
+  .game-hero .daily-progress { grid-column: 1 / -1; width: 100%; }
+  .daily-progress { padding: 14px 16px; }
+  .task-grid { grid-template-columns: 1fr; }
+  .meal-photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .summary-strip { flex-wrap: wrap; gap: 15px 22px; }
+  .summary-strip .button { width: 100%; margin-left: 0; }
+  .safety-layout { grid-template-columns: 1fr; }
+  .scenario-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scenario-button { flex-direction: column; justify-content: center; gap: 3px; padding: 8px 5px; font-size: .8rem; text-align: center; }
+  .scenario-button img { width: 38px; height: 38px; }
+  .garden-overview { grid-template-columns: 1fr; }
+  .care-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 430px) {
+  body { padding-bottom: 84px; }
+  .site-header { padding: 13px 15px; }
+  .brand { gap: 8px; font-size: 1.05rem; }
+  .brand img { width: 42px; height: 42px; }
+  .brand small { max-width: 180px; font-size: .8rem; }
+  .header-summary { flex-direction: column; align-items: flex-end; gap: 4px; }
+  .date-label { font-size: .8rem; }
+  .points-pill { padding: 5px 10px; font-size: .8rem; }
+  main { width: calc(100% - 24px); }
+  .task-card { padding: 16px; }
+  .quest-ribbon { align-items: flex-start; }
+  .quest-label, .reward-badge { min-height: 32px; padding-inline: 8px; font-size: .8rem; }
+  .game-hero { padding: 15px; }
+  .game-hero h1 { font-size: 1.55rem; }
+  .game-level { margin-bottom: 8px; padding: 5px 9px; }
+  .hero-art { width: 88px; height: 94px; }
+  .hero-art img { width: 86px; height: 86px; }
+  .task-heading { grid-template-columns: 50px minmax(0, 1fr); gap: 8px; }
+  .task-heading img { width: 50px; height: 50px; }
+  .task-status { grid-column: 2; justify-self: start; }
+  .bp-fields { gap: 6px; }
+  .bp-fields input { min-width: 0; padding: 8px; }
+  .scenario-panel { padding: 17px; }
+  .care-grid { gap: 8px; }
+  .care-card { padding: 11px; }
+  .care-card .button { font-size: .8rem; }
+  .data-tools { align-items: flex-start; flex-direction: column; }
+  .bottom-nav { right: 0; bottom: 0; left: 0; width: 100%; padding: 10px 12px max(10px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; transform: none; }
+  .nav-button { min-width: 0; flex: 1; padding-inline: 5px; }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  .game-hero { grid-template-columns: minmax(0, 1fr) 135px; }
+  .hero-art { width: 130px; }
+  .game-hero .daily-progress { grid-column: 1 / -1; }
+}
+@media (min-width: 1100px) {
+  .task-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .task-card { padding: 18px; }
+  .task-heading { grid-template-columns: 54px minmax(0, 1fr); gap: 9px; }
+  .task-heading img { width: 54px; height: 54px; }
+  .daily-progress { min-width: 230px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  body { padding-bottom: 72px; }
+  .site-header { padding-block: 8px; }
+  .brand img { width: 44px; height: 44px; }
+  main { min-height: calc(100vh - 130px); padding-top: 6px; }
+  .page-heading { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: center; gap: 2px 12px; margin: 4px 0 10px; }
+  .page-heading .eyebrow { grid-column: 1 / -1; margin: 0; font-size: .72rem; }
+  .page-heading h1 { grid-column: 1; grid-row: 2; margin: 0; font-size: 1.35rem; }
+  .page-heading .intro { grid-column: 2; grid-row: 2; max-width: none; font-size: .72rem; line-height: 1.35; }
+  .safety-layout { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); gap: 12px; }
+  .scenario-picker { grid-template-columns: 1fr; gap: 7px; }
+  .scenario-button { min-height: 52px; }
+  .scenario-panel { padding: 16px; }
+  .scenario-panel > .demo-badge, .scenario-panel > h2 { display: inline-block; margin: 0 8px 8px 0; vertical-align: middle; }
+  .scenario-media { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: start; gap: 12px; margin: 8px 0 14px; padding: 10px; }
+  .scenario-animation, .scenario-keypoint-panel { min-width: 0; }
+  .scenario-video { aspect-ratio: 2 / 1; }
+  .storyboard-stage { gap: 6px; padding: 8px; }
+  .storyboard-icon { min-width: 0; min-height: 0; font-size: clamp(1.7rem, 5vw, 2.4rem); }
+  .storyboard-caption { font-size: clamp(.75rem, 1.8vw, .95rem); }
+  .scenario-animation-controls .button { min-height: 42px; padding: 6px 12px; }
+  .bottom-nav { bottom: 6px; padding-block: 4px; }
+  .nav-button { min-height: 46px; }
+}
+@media (orientation: landscape) and (max-height: 520px) and (max-width: 760px) {
+  .safety-layout { grid-template-columns: 1fr; }
+  .scenario-picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scenario-button { min-height: 54px; flex-direction: column; justify-content: center; gap: 3px; padding: 6px; text-align: center; }
+  .scenario-button img { width: 32px; height: 32px; }
+  .scenario-media { grid-template-columns: 1fr; }
+  .scenario-video { aspect-ratio: 2 / 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation: none !important; }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">跳到主要內容</a>
+  <header class="site-header">
+    <a class="brand" href="#main-content" aria-label="安心樂活首頁">
+      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjRTJFQ0REIi8+PGcgc3Ryb2tlPSIjMjQ1QzQzIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYwIDEwMFY0MFEyMCAxMCAyMCA1NVEyNSA4MCA2MCA3NVExMDAgODAgMTAwIDM1UTcwIDMwIDYwIDYwIi8+PC9nPjwvc3ZnPg==" alt="">
+      <span>安心樂活<small>完成每日任務，一起點亮花園！</small></span>
+    </a>
+    <div class="header-summary">
+      <span id="today-date" class="date-label"></span>
+      <span class="points-pill"><span aria-hidden="true">⭐</span> <span id="header-points">0</span> 顆星</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div id="storage-warning" class="notice notice-error" role="alert" hidden>
+      <strong>本機資料目前無法使用</strong>
+      <p id="storage-warning-text"></p>
+      <button id="reset-data" class="button button-secondary" type="button">確認清除本機資料並重新開始</button>
+    </div>
+    <div id="app-message" class="app-message" role="status" aria-live="polite" hidden></div>
+
+    <section id="view-today" class="view" aria-labelledby="today-title">
+      <div class="game-hero">
+        <div class="hero-copy">
+          <p class="game-level"><span aria-hidden="true">🌼</span> 每日委託・花園探險隊</p>
+          <h1 id="today-title">今天的花園冒險！</h1>
+          <p class="intro">完成適合自己的小任務，收集星星，讓花園一天天長大。</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIiByb2xlPSJpbWciPg0KICA8cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjM0IiBmaWxsPSIjRkZGMUQ2Ii8+DQogIDxlbGxpcHNlIGN4PSI5MiIgY3k9IjE1MSIgcng9IjY0IiByeT0iMTUiIGZpbGw9IiNEOUVBQ0QiLz4NCiAgPHBhdGggZD0iTTU2IDE0OGMyLTIwIDEzLTM0IDM0LTM0czMyIDE0IDM0IDM0IiBmaWxsPSIjNUU5QTY4Ii8+DQogIDxwYXRoIGQ9Ik03NSAxNDN2MTZtMzEtMTZ2MTYiIHN0cm9rZT0iIzc1NTQzRSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPHBhdGggZD0iTTY1IDE1OGgxNm0yMCAwaDE2IiBzdHJva2U9IiNGMEE3N0MiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxjaXJjbGUgY3g9IjkwIiBjeT0iNzgiIHI9IjMxIiBmaWxsPSIjRjZDQkE5Ii8+DQogIDxwYXRoIGQ9Ik02MCA3NWMtNC0yNSAxMC00MiAzMS00MiAyMCAwIDMzIDE2IDI4IDM5LTgtMi0xNS05LTE4LTE3LTEwIDEyLTI0IDE4LTQxIDIwWiIgZmlsbD0iIzc2NTMzRSIvPg0KICA8cGF0aCBkPSJNNTQgNjJjOC0yMCAyMC0zMCAzOC0zMCAxNyAwIDMwIDEwIDM2IDMwSDU0WiIgZmlsbD0iI0U5QjY1MCIgc3Ryb2tlPSIjOUQ3MTMzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHBhdGggZD0iTTQ3IDY0aDg4IiBzdHJva2U9IiM5RDcxMzMiIHN0cm9rZS13aWR0aD0iOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxjaXJjbGUgY3g9IjgwIiBjeT0iNzkiIHI9IjMiIGZpbGw9IiMzOTRBM0MiLz4NCiAgPGNpcmNsZSBjeD0iMTAxIiBjeT0iNzkiIHI9IjMiIGZpbGw9IiMzOTRBM0MiLz4NCiAgPHBhdGggZD0iTTgzIDkxcTggOCAxNiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiNBOTU2NTEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxlbGxpcHNlIGN4PSI3MiIgY3k9Ijg4IiByeD0iNiIgcnk9IjMiIGZpbGw9IiNFOTkxODQiIG9wYWNpdHk9Ii44Ii8+DQogIDxlbGxpcHNlIGN4PSIxMDkiIGN5PSI4OCIgcng9IjYiIHJ5PSIzIiBmaWxsPSIjRTk5MTg0IiBvcGFjaXR5PSIuOCIvPg0KICA8cGF0aCBkPSJNNjUgMTIwIDQ4IDEzMm01Ni0xMiAxNyA4IiBzdHJva2U9IiNGNkNCQTkiIHN0cm9rZS13aWR0aD0iMTAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KICA8cGF0aCBkPSJNMTIyIDEyNnYtOWwxMC00IDggNy01IDhoLTEzIiBmaWxsPSIjOTFCREUwIiBzdHJva2U9IiM1Mjc1OEYiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8cGF0aCBkPSJNMTMwIDExM2MtMS0xMSA1LTE4IDEyLTI0bS0xMiAyNGMtOS05LTE2LTktMjAtOG0yMCA4YzgtOCAxNS04IDE5LTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzVFOUE2OCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPHBhdGggZD0iTTIyIDQ4aDEwbS01LTV2MTBtMTI0IDI2aDhtLTQtNHY4IiBzdHJva2U9IiNFOEFFNDMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="">
+          <span class="hero-sparkle sparkle-one">✦</span>
+          <span class="hero-sparkle sparkle-two">✧</span>
+          <span class="hero-mascot">🌱</span>
+        </div>
+        <div class="daily-progress" aria-label="今日冒險進度">
+          <div class="progress-title"><span>今日冒險進度</span><strong id="progress-count">0 / 4</strong></div>
+          <progress id="progress-bar" value="0" max="4">0 / 4</progress>
+          <span class="progress-caption">完成小任務，一起收集星星！</span>
+        </div>
+      </div>
+
+      <div class="notice notice-info">
+        <strong>安心提醒</strong>
+        <p>紀錄與壓縮後的餐點照片只保存在這部裝置，不會上傳或辨識。血壓欄位僅檢查輸入格式，不提供判讀或診斷；拍照時避免拍到人臉或個人資料。</p>
+      </div>
+
+      <div class="task-grid">
+        <article class="task-card" data-task-card="activity">
+          <div class="quest-ribbon"><span class="quest-label">每日任務 01</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
+          <div class="task-heading">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciPg0KICA8cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjMwIiBmaWxsPSIjRkZGMEU4Ii8+DQogIDxlbGxpcHNlIGN4PSI4MCIgY3k9IjEzOSIgcng9IjUyIiByeT0iMTAiIGZpbGw9IiNGM0Q2QzkiLz4NCiAgPHBhdGggZD0iTTczIDEwNSA1MyAxMjhsLTE3IDhtNTAtMzEgMTMgMjQgMjAgMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNzY1MzNFIiBzdHJva2Utd2lkdGg9IjEwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHBhdGggZD0iTTM1IDEzNmgxN202OCAwaDE4IiBzdHJva2U9IiNFNUEzN0MiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxwYXRoIGQ9Im02NyA3MiAyNiAyIDkgMzQtMzQgMS0xMC0yNVoiIGZpbGw9IiM3NUE4NzUiIHN0cm9rZT0iIzQ1NkQ0QSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQogIDxwYXRoIGQ9Im02NCA4Mi0yMSAxN200My0xNiAyMC0xNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRjNDNkE3IiBzdHJva2Utd2lkdGg9IjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KICA8Y2lyY2xlIGN4PSI3OSIgY3k9IjQ4IiByPSIyNSIgZmlsbD0iI0Y2Q0JBOSIvPg0KICA8cGF0aCBkPSJNNTQgNDhjMC0yMiAxMi0zNCAyOC0zNCAxNyAwIDI3IDE0IDIxIDMzLTEwLTMtMTctOS0yMS0xNy03IDEwLTE2IDE2LTI4IDE4WiIgZmlsbD0iIzcyNTIzRCIvPg0KICA8Y2lyY2xlIGN4PSI3MSIgY3k9IjUxIiByPSIyLjgiIGZpbGw9IiMzOTRBM0MiLz4NCiAgPGNpcmNsZSBjeD0iODgiIGN5PSI1MSIgcj0iMi44IiBmaWxsPSIjMzk0QTNDIi8+DQogIDxwYXRoIGQ9Ik03MyA2MXE3IDcgMTQgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQTk1NjUxIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KICA8ZWxsaXBzZSBjeD0iNjMiIGN5PSI1OCIgcng9IjUiIHJ5PSIzIiBmaWxsPSIjRTk5MTg0Ii8+DQogIDxlbGxpcHNlIGN4PSI5NiIgY3k9IjU4IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNFOTkxODQiLz4NCiAgPHBhdGggZD0iTTExNyAzN2gxNW0tNy03djE0TTMzIDU5aDEwIiBzdHJva2U9IiNFOEFFNDMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQo8L3N2Zz4NCg==" alt="">
+            <div><h2>活力充電</h2><p>步行或做適合自己的替代活動</p></div>
+            <span class="task-status" data-status-for="activity">尚未完成</span>
+          </div>
+          <form data-task-form="activity">
+            <fieldset>
+              <legend>選一個今天做過的活動</legend>
+              <label class="choice"><input type="radio" name="activityType" value="walk" required> 步行</label>
+              <label class="choice"><input type="radio" name="activityType" value="alternative" required> 替代活動</label>
+            </fieldset>
+            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="activity" type="button" hidden>取消今日完成</button></div>
+            <p class="form-message" data-message-for="activity" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="task-card" data-task-card="bp">
+          <div class="quest-ribbon"><span class="quest-label">每日任務 02</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
+          <div class="task-heading">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciPg0KICA8cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjMwIiBmaWxsPSIjRkNFQUYwIi8+DQogIDxwYXRoIGQ9Ik04MCAxMjhTMjggOTYgMjggNjFjMC0xOSAxNC0zMSAzMS0zMSAxMSAwIDE4IDYgMjEgMTUgNC05IDEyLTE1IDIyLTE1IDE4IDAgMzEgMTMgMzEgMzEgMCAzNS01MyA2Ny01MyA2N1oiIGZpbGw9IiNFRjg3OTAiIHN0cm9rZT0iI0I5NTc2NSIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQogIDxwYXRoIGQ9Ik00MyA2OWgxOGw4LTE0IDEyIDMxIDEwLTIwaDIyIiBmaWxsPSJub25lIiBzdHJva2U9IiNGRkY4RTkiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQogIDxjaXJjbGUgY3g9IjYzIiBjeT0iOTYiIHI9IjMiIGZpbGw9IiM2RTNFNEEiLz4NCiAgPGNpcmNsZSBjeD0iOTciIGN5PSI5NiIgcj0iMyIgZmlsbD0iIzZFM0U0QSIvPg0KICA8cGF0aCBkPSJNNjkgMTA2cTExIDEwIDIyIDAiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzhFNDc1MyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPGVsbGlwc2UgY3g9IjUzIiBjeT0iMTAzIiByeD0iNiIgcnk9IjMiIGZpbGw9IiNGN0IxQUEiLz4NCiAgPGVsbGlwc2UgY3g9IjEwNyIgY3k9IjEwMyIgcng9IjYiIHJ5PSIzIiBmaWxsPSIjRjdCMUFBIi8+DQogIDxwYXRoIGQ9Ik0zMSAxMTMgMjAgMTIwbTEwOS03IDExIDciIHN0cm9rZT0iI0VGODc5MCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPHBhdGggZD0iTTYyIDEzMnY5bTM2LTl2OSIgc3Ryb2tlPSIjQjk1NzY1IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KPC9zdmc+DQo=" alt="">
+            <div><h2>健康觀察站</h2><p>記下量測數字，不判讀、可略過</p></div>
+            <span class="task-status" data-status-for="bp">尚未完成</span>
+          </div>
+          <form data-task-form="bp">
+            <fieldset>
+              <legend>輸入整數（mmHg）</legend>
+              <div class="bp-fields">
+                <label>收縮壓<input name="systolic" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 120" required><span>mmHg</span></label>
+                <span class="bp-divider" aria-hidden="true">／</span>
+                <label>舒張壓<input name="diastolic" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 80" required><span>mmHg</span></label>
+              </div>
+            </fieldset>
+            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="bp" type="button" hidden>取消今日完成</button></div>
+            <p class="form-message" data-message-for="bp" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="task-card" data-task-card="med">
+          <div class="quest-ribbon"><span class="quest-label">每日任務 03</span><span class="reward-badge">完成後 +10 ⭐</span></div>
+          <div class="task-heading">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciPg0KICA8cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjMwIiBmaWxsPSIjRUFGM0ZGIi8+DQogIDxlbGxpcHNlIGN4PSI4MCIgY3k9IjEzOCIgcng9IjQ1IiByeT0iOSIgZmlsbD0iI0Q1RTRGMyIvPg0KICA8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMzUgODAgNzgpIj4NCiAgICA8cmVjdCB4PSI0OCIgeT0iMzUiIHdpZHRoPSI2NCIgaGVpZ2h0PSI5MSIgcng9IjMyIiBmaWxsPSIjRkZGREY0IiBzdHJva2U9IiM2ODhBQTUiIHN0cm9rZS13aWR0aD0iNCIvPg0KICAgIDxwYXRoIGQ9Ik04MCAzN3Y4NyIgc3Ryb2tlPSIjNjg4QUE1IiBzdHJva2Utd2lkdGg9IjQiLz4NCiAgICA8cGF0aCBkPSJNODAgNDBoOGMxNSAwIDIyIDEyIDIyIDI3djI1YzAgMTYtNyAyNi0yMiAzMGgtOFoiIGZpbGw9IiM4M0M5QUUiLz4NCiAgPC9nPg0KICA8Y2lyY2xlIGN4PSI2OSIgY3k9Ijc3IiByPSIzIiBmaWxsPSIjMzQ0QzVCIi8+DQogIDxjaXJjbGUgY3g9IjkxIiBjeT0iNzciIHI9IjMiIGZpbGw9IiMzNDRDNUIiLz4NCiAgPHBhdGggZD0iTTcyIDg4cTggOCAxNiAwIiBmaWxsPSJub25lIiBzdHJva2U9IiM1NTc5OEEiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxlbGxpcHNlIGN4PSI2MCIgY3k9Ijg3IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNGMUFBQTYiLz4NCiAgPGVsbGlwc2UgY3g9IjEwMCIgY3k9Ijg3IiByeD0iNSIgcnk9IjMiIGZpbGw9IiNGMUFBQTYiLz4NCiAgPHBhdGggZD0iTTQxIDk0IDMyIDEwMW04Ny03IDkgN002OCAxMjd2OG0yNC04djgiIHN0cm9rZT0iIzY4OEFBNSIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPHBhdGggZD0iTTMzIDM5aDEwbS01LTV2MTBtODIgMTJoMTBtLTUtNXYxMCIgc3Ryb2tlPSIjRTlCNjUwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KPC9zdmc+DQo=" alt="">
+            <div><h2>照顧小提醒</h2><p>依個人安排記錄，不用填藥名或劑量</p></div>
+            <span class="task-status" data-status-for="med">尚未完成</span>
+          </div>
+          <form data-task-form="med">
+            <fieldset>
+              <legend>今天已依個人安排完成的用藥時段</legend>
+              <div class="med-time-grid">
+                <label class="choice"><input type="checkbox" name="medTimes" value="morning"> 早上</label>
+                <label class="choice"><input type="checkbox" name="medTimes" value="noon"> 中午</label>
+                <label class="choice"><input type="checkbox" name="medTimes" value="evening"> 晚上</label>
+                <label class="choice"><input type="checkbox" name="medTimes" value="bedtime"> 睡前</label>
+              </div>
+              <p class="task-hint">只勾選依個人處方／安排的時段；沒有安排可略過。本功能只做紀錄，不提供用藥建議。</p>
+            </fieldset>
+            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="med" type="button" hidden>取消今日完成</button></div>
+            <p class="form-message" data-message-for="med" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="task-card" data-task-card="diet">
+          <div class="quest-ribbon"><span class="quest-label">每日任務 04</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
+          <div class="task-heading">
+            <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciPg0KICA8cmVjdCB3aWR0aD0iMTYwIiBoZWlnaHQ9IjE2MCIgcng9IjMwIiBmaWxsPSIjRjRFRUZGIi8+DQogIDxlbGxpcHNlIGN4PSI4MCIgY3k9IjEzNiIgcng9IjU0IiByeT0iOSIgZmlsbD0iI0RFRDZGMiIvPg0KICA8cmVjdCB4PSIzMSIgeT0iNjEiIHdpZHRoPSI5OCIgaGVpZ2h0PSI2NyIgcng9IjIwIiBmaWxsPSIjRkZGREY1IiBzdHJva2U9IiM4Qjc5QjgiIHN0cm9rZS13aWR0aD0iNCIvPg0KICA8cGF0aCBkPSJNMzQgNzloOTIiIHN0cm9rZT0iI0M5QkNFNiIgc3Ryb2tlLXdpZHRoPSI0Ii8+DQogIDxyZWN0IHg9IjQzIiB5PSI4NiIgd2lkdGg9IjMxIiBoZWlnaHQ9IjMxIiByeD0iMTAiIGZpbGw9IiNGNUM5NkIiLz4NCiAgPHJlY3QgeD0iODIiIHk9Ijg2IiB3aWR0aD0iMzUiIGhlaWdodD0iMzEiIHJ4PSIxMCIgZmlsbD0iIzhFQzk4RCIvPg0KICA8Y2lyY2xlIGN4PSI1NyIgY3k9Ijk5IiByPSIyLjUiIGZpbGw9IiM1NjQ5NUQiLz4NCiAgPGNpcmNsZSBjeD0iNjYiIGN5PSI5OSIgcj0iMi41IiBmaWxsPSIjNTY0OTVEIi8+DQogIDxwYXRoIGQ9Ik01OCAxMDZxNCA0IDggMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOUM1QzU2IiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxwYXRoIGQ9Ik05MSA5NmgxNm0tOC04djE2IiBzdHJva2U9IiNGRkZERjUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+DQogIDxwYXRoIGQ9Ik00NCA2MHE1LTIwIDE3LTIyIDEyIDIgMTUgMjJtOSAwcTUtMjAgMTctMjIgMTIgMiAxNSAyMiIgZmlsbD0iI0VGOEY4MyIgc3Ryb2tlPSIjQkE2RTY4IiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHBhdGggZD0iTTYyIDQwdi04bTM5IDh2LTgiIHN0cm9rZT0iIzVCOTY1RiIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCiAgPHBhdGggZD0iTTU3IDEyOHY3bTQ2LTd2NyIgc3Ryb2tlPSIjOEI3OUI4IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KICA8cGF0aCBkPSJNMjQgNDloMTBtLTUtNXYxMG0xMDMgOWg4bS00LTR2OCIgc3Ryb2tlPSIjRTlCNjUwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KPC9zdmc+DQo=" alt="">
+            <div><h2>彩虹餐桌</h2><p>花一點時間觀察今天的飲食</p></div>
+            <span class="task-status" data-status-for="diet">尚未完成</span>
+          </div>
+          <form data-task-form="diet">
+            <fieldset>
+              <legend>把今天的餐點拍下來</legend>
+              <p class="task-hint">每個時段可拍照或選一張；選取後會縮小並立即保存在本機，可替換或移除，不會上傳或辨識。</p>
+              <div class="meal-photo-grid">
+                <div class="meal-photo-card">
+                  <h3>早餐</h3>
+                  <label for="meal-photo-breakfast">拍照或選照片</label>
+                  <input id="meal-photo-breakfast" class="meal-photo-input" data-meal-photo="breakfast" type="file" accept="image/*" capture="environment" aria-label="早餐照片，拍照或從相簿選取">
+                  <img data-meal-preview="breakfast" alt="早餐照片預覽" hidden>
+                  <p data-meal-photo-status="breakfast" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="breakfast" type="button" hidden>移除照片</button>
+                </div>
+                <div class="meal-photo-card">
+                  <h3>午餐</h3>
+                  <label for="meal-photo-lunch">拍照或選照片</label>
+                  <input id="meal-photo-lunch" class="meal-photo-input" data-meal-photo="lunch" type="file" accept="image/*" capture="environment" aria-label="午餐照片，拍照或從相簿選取">
+                  <img data-meal-preview="lunch" alt="午餐照片預覽" hidden>
+                  <p data-meal-photo-status="lunch" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="lunch" type="button" hidden>移除照片</button>
+                </div>
+                <div class="meal-photo-card">
+                  <h3>晚餐</h3>
+                  <label for="meal-photo-dinner">拍照或選照片</label>
+                  <input id="meal-photo-dinner" class="meal-photo-input" data-meal-photo="dinner" type="file" accept="image/*" capture="environment" aria-label="晚餐照片，拍照或從相簿選取">
+                  <img data-meal-preview="dinner" alt="晚餐照片預覽" hidden>
+                  <p data-meal-photo-status="dinner" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="dinner" type="button" hidden>移除照片</button>
+                </div>
+                <div class="meal-photo-card">
+                  <h3>點心</h3>
+                  <label for="meal-photo-snack">拍照或選照片</label>
+                  <input id="meal-photo-snack" class="meal-photo-input" data-meal-photo="snack" type="file" accept="image/*" capture="environment" aria-label="點心照片，拍照或從相簿選取">
+                  <img data-meal-preview="snack" alt="點心照片預覽" hidden>
+                  <p data-meal-photo-status="snack" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="snack" type="button" hidden>移除照片</button>
+                </div>
+                <div class="meal-photo-card">
+                  <h3>消夜</h3>
+                  <label for="meal-photo-late-snack">拍照或選照片</label>
+                  <input id="meal-photo-late-snack" class="meal-photo-input" data-meal-photo="lateSnack" type="file" accept="image/*" capture="environment" aria-label="消夜照片，拍照或從相簿選取">
+                  <img data-meal-preview="lateSnack" alt="消夜照片預覽" hidden>
+                  <p data-meal-photo-status="lateSnack" aria-live="polite">尚未拍照</p>
+                  <button class="button button-text" data-remove-meal-photo="lateSnack" type="button" hidden>移除照片</button>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>今天有留意自己的飲食嗎？</legend>
+              <label class="choice"><input type="checkbox" name="reviewed" value="yes"> 有，我完成觀察了</label>
+            </fieldset>
+            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="diet" type="button" hidden>取消今日完成</button></div>
+            <p class="form-message" data-message-for="diet" aria-live="polite"></p>
+          </form>
+        </article>
+      </div>
+
+      <section class="summary-strip" aria-label="今日養成摘要">
+        <div><span class="summary-icon" aria-hidden="true">⭐</span><p><strong id="today-earned">0 顆星</strong><span>今日收集</span></p></div>
+        <div><span class="summary-icon" aria-hidden="true">🌱</span><p><strong id="streak-count">0 天</strong><span>連續冒險</span></p></div>
+        <button id="go-garden" class="button button-secondary" type="button" data-go-view="garden">前往我的花園 →</button>
+      </section>
+    </section>
+
+    <section id="view-safety" class="view" aria-labelledby="safety-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span>安心學習，不急著作答</p>
+        <h1 id="safety-title">安全小關卡</h1>
+        <p class="intro">先看本機動畫，再練習 5 題；內容待專業審查，僅供草稿展示。</p>
+      </div>
+      <div class="safety-layout">
+        <div class="scenario-picker" role="group" aria-label="選擇安全情境">
+          <button class="scenario-button is-selected" type="button" data-scenario="fire" aria-pressed="true"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjRTJFQ0REIi8+PGcgc3Ryb2tlPSIjMjQ1QzQzIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTYwIDE1UTg1IDQ1IDgwIDU1UTEwNSA5MCA2MCAxMDVRMTUgOTAgNDAgNTVaIi8+PC9nPjwvc3ZnPg==" alt=""><span>公共場所火災</span></button>
+          <button class="scenario-button" type="button" data-scenario="quake" aria-pressed="false"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjRTJFQ0REIi8+PGcgc3Ryb2tlPSIjMjQ1QzQzIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIwIDU1bDQwLTMwIDQwIDMwdjQ1SDIwek02MCA1NWwtOCAxNSAxMiAxMC04IDIwIi8+PC9nPjwvc3ZnPg==" alt=""><span>地震</span></button>
+          <button class="scenario-button" type="button" data-scenario="fraud" aria-pressed="false"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI0IiBmaWxsPSIjRTJFQ0REIi8+PGcgc3Ryb2tlPSIjMjQ1QzQzIiBzdHJva2Utd2lkdGg9IjUiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHJlY3QgeD0iMzgiIHk9IjE1IiB3aWR0aD0iNDQiIGhlaWdodD0iOTAiIHJ4PSI4Ii8+PHBhdGggZD0iTTYwIDM1djMwbTAgMTJ2MyIvPjwvZz48L3N2Zz4=" alt=""><span>疑似詐騙</span></button>
+        </div>
+        <article class="scenario-panel">
+          <span id="scenario-review-status" class="demo-badge">草稿練習・待專業審查</span>
+          <h2 id="scenario-title">公共場所火災</h2>
+          <section class="scenario-media" aria-label="情境動畫與重點">
+            <div class="scenario-animation">
+              <div id="scenario-video" class="scenario-video" aria-label="本機情境動畫畫面"></div>
+              <div class="scenario-animation-controls">
+                <button id="scenario-play" class="button button-primary" type="button" aria-pressed="false">播放情境</button>
+                <button id="scenario-replay" class="button button-secondary" type="button">重看</button>
+                <span id="scenario-step-status" class="scenario-step-status" aria-live="polite"></span>
+              </div>
+              <p id="scenario-video-caption" class="video-caption"></p>
+            </div>
+            <div class="scenario-keypoint-panel">
+              <h3>情境重點</h3>
+              <ul id="scenario-key-points" class="key-points"></ul>
+              <p class="source-note">本機動畫不需連線；官方原片另開 YouTube。題目、動畫重點與解析仍待專業審查。</p>
+            </div>
+          </section>
+          <div class="scenario-question-heading">
+            <p id="scenario-question-count" class="question-count">第 1 題 / 5</p>
+            <p id="scenario-prompt" class="scenario-prompt"></p>
+          </div>
+          <form id="scenario-form">
+            <fieldset id="scenario-options">
+              <legend>選擇你認為合適的答案</legend>
+            </fieldset>
+            <button id="scenario-submit" class="button button-primary" type="submit">記錄草稿作答</button>
+            <p id="scenario-message" class="form-message" aria-live="polite"></p>
+          </form>
+          <div id="scenario-feedback" class="feedback-box" aria-live="polite" hidden></div>
+          <div class="question-navigation" aria-label="題目導覽">
+            <button id="scenario-previous" class="button button-secondary" type="button">上一題</button>
+            <button id="scenario-next" class="button button-secondary" type="button">下一題</button>
+          </div>
+          <div class="help-card"><strong>需要立即協助？</strong><p>若正處於危險，請依所在地官方指引聯絡緊急服務，或向附近工作人員求助。本示範不能取代專業建議。</p></div>
+          <p class="source-note">官方原片：<a id="scenario-source" href="https://www.nfa.gov.tw/" target="_blank" rel="noopener noreferrer">內政部消防署</a>，另開 YouTube 播放；本機情境動畫可離線觀看。</p>
+        </article>
+      </div>
+      <section class="history-section" aria-labelledby="history-title">
+        <h2 id="history-title">練習紀錄</h2>
+        <p id="attempt-count">目前尚無練習紀錄。</p>
+        <ol id="attempt-list" class="attempt-list"></ol>
+      </section>
+    </section>
+
+    <section id="view-garden" class="view" aria-labelledby="garden-title" hidden>
+      <div class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span>一點一滴，慢慢養成</p>
+        <h1 id="garden-title">我的花園小天地</h1>
+        <p class="intro">用收集到的星星照顧植物、開闢新花圃。今天想怎麼布置呢？</p>
+      </div>
+      <div class="garden-overview">
+        <div class="balance-card"><span class="summary-icon" aria-hidden="true">⭐</span><div><span>我的星星</span><strong><span id="garden-points">0</span> 顆</strong></div><p>完成健康任務就能收集；不看數值、步數或用藥量。</p></div>
+        <div class="garden-scene"><div class="garden-topline"><strong>🌷 花園地圖</strong><span id="garden-capacity">1 格</span></div><div id="garden-grid" class="garden-grid" aria-label="花園植物"></div></div>
+      </div>
+      <section class="garden-care" aria-labelledby="care-title">
+        <h2 id="care-title">花園小舖</h2>
+        <label class="select-label" for="plant-select">先選一株植物</label>
+        <select id="plant-select"></select>
+        <div class="care-grid">
+          <article class="care-card"><span aria-hidden="true">💧</span><h3>澆澆水</h3><p>讓選取的植物精神滿滿</p><button class="button button-secondary" type="button" data-garden-action="water">澆水・10 ⭐</button></article>
+          <article class="care-card"><span aria-hidden="true">🌱</span><h3>種新朋友</h3><p>在空花圃種下一株幼苗</p><button class="button button-secondary" type="button" data-garden-action="plant">種植・20 ⭐</button></article>
+          <article class="care-card"><span aria-hidden="true">🌿</span><h3>擴大花園</h3><p>多開一格，迎接新植物</p><button class="button button-secondary" type="button" data-garden-action="expand">擴建・30 ⭐</button></article>
+          <article class="care-card"><span aria-hidden="true">🌼</span><h3>植物升級</h3><p>讓選取的植物再長大一階</p><button class="button button-secondary" type="button" data-garden-action="upgrade">升級・40 ⭐</button></article>
+        </div>
+        <p id="garden-message" class="form-message" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <details class="data-settings">
+      <summary>資料與設定</summary>
+      <section class="data-tools" aria-label="資料管理">
+        <button id="clear-data" class="button button-text" type="button">清除這部裝置上的所有紀錄</button>
+        <p>紀錄只存在目前瀏覽器；清除後無法復原。</p>
+      </section>
+    </details>
+  </main>
+
+  <nav class="bottom-nav" aria-label="主要導覽">
+    <button class="nav-button is-active" type="button" data-view="today"><span aria-hidden="true">☀</span>每日冒險</button>
+    <button class="nav-button" type="button" data-view="safety"><span aria-hidden="true">🛟</span>安全關卡</button>
+    <button class="nav-button" type="button" data-view="garden"><span aria-hidden="true">🌷</span>我的花園</button>
+  </nav>
+  <script>
+(function () {
+  "use strict";
+
+  window.HEALTHGROW_SCENARIO_BANK = [
+    {
+      id: "fire",
+      title: "公共場所火災",
+      reviewStatus: "待專業審查",
+      approved: false,
+      videoId: "clE9j_XDnso",
+      videoTitle: "火災避難逃生要領 微學習影片",
+      videoUrl: "https://www.youtube.com/watch?v=clE9j_XDnso",
+      sourceTitle: "內政部消防署 NFA 官方影片",
+      sourceUrl: "https://www.youtube.com/watch?v=clE9j_XDnso",
+      animationSteps: [
+        { icon: "🚨", caption: "聽到警報，先看出口標示。" },
+        { icon: "🚶‍♀️ ➜ 🚪", caption: "依標示與現場指引前往安全出口。" },
+        { icon: "🙋‍♀️", caption: "需要協助時，告知現場人員。" }
+      ],
+      keyPoints: [
+        "先留意出口標示，遇到警報聽從現場人員指引。",
+        "不要搭電梯，也不要回頭取物。",
+        "不勉強進入濃煙；需要協助時告知工作人員或救援人員。"
+      ],
+      questions: [
+        {
+          id: "fire-1",
+          prompt: "在公共場所聽到火警警報，哪個做法較合適？",
+          options: ["先拍照傳給朋友", "聽從現場指示，前往安全出口", "搭電梯快速離開"],
+          correctIndex: 1,
+          explanation: "先注意現場指引與安全出口。"
+        },
+        {
+          id: "fire-2",
+          prompt: "火警時要離開樓層，應優先怎麼做？",
+          options: ["依標示與現場指引使用安全逃生路線", "使用電梯", "回座位等候，不理會警報"],
+          correctIndex: 0,
+          explanation: "依出口標示及現場人員指示選擇安全路線。"
+        },
+        {
+          id: "fire-3",
+          prompt: "平常走的出口已被濃煙擋住，怎麼辦？",
+          options: ["直接穿過濃煙", "改走安全替代路線並求助", "搭電梯離開"],
+          correctIndex: 1,
+          explanation: "不要勉強進入濃煙；改走安全路線並尋求協助。"
+        },
+        {
+          id: "fire-4",
+          prompt: "離開火場後才想到重要物品還在裡面，怎麼做？",
+          options: ["回去拿", "請救援人員協助，不自行折返", "趁沒人注意快速跑回去"],
+          correctIndex: 1,
+          explanation: "離開危險區後不要折返取物。"
+        },
+        {
+          id: "fire-5",
+          prompt: "長者行動較慢、需要協助疏散時，較合適的做法是？",
+          options: ["勉強自己跑下樓", "告知工作人員或救援人員需要協助", "躲起來不告訴任何人"],
+          correctIndex: 1,
+          explanation: "提早告知現場人員需求，依現場安全安排求助。"
+        }
+      ]
+    },
+    {
+      id: "quake",
+      title: "地震",
+      reviewStatus: "待專業審查",
+      approved: false,
+      videoId: "bWeoWObUAvA",
+      videoTitle: "地震避難趴下掩護穩住（常規版30秒）",
+      videoUrl: "https://www.youtube.com/watch?v=bWeoWObUAvA",
+      sourceTitle: "內政部消防署 NFA 官方影片",
+      sourceUrl: "https://www.youtube.com/watch?v=bWeoWObUAvA",
+      animationSteps: [
+        { icon: "🌎 〰️", caption: "地面開始搖晃，先保護自己。" },
+        { icon: "🧎‍♀️ 🛡️", caption: "就近趴下、掩護、穩住。" },
+        { icon: "🧍‍♀️ ✓", caption: "搖晃停止後，留意官方訊息。" }
+      ],
+      keyPoints: [
+        "室內搖晃時：趴下、掩護、穩住。",
+        "遠離玻璃與可能掉落的物品，保護頭部。",
+        "搖晃停止後，留意官方訊息與後續提醒。"
+      ],
+      questions: [
+        {
+          id: "quake-1",
+          prompt: "人在室內，地面開始搖晃，記得哪三個動作？",
+          options: ["趴下、掩護、穩住", "跑向電梯、按樓層、等門開", "站在窗邊觀察"],
+          correctIndex: 0,
+          explanation: "消防署宣導的抗震口訣是「趴下、掩護、穩住」。"
+        },
+        {
+          id: "quake-2",
+          prompt: "地震時人在窗戶旁，較合適的做法是？",
+          options: ["靠近玻璃看外面", "保護頭部，避開玻璃與可能掉落物", "立刻伸手打開窗戶"],
+          correctIndex: 1,
+          explanation: "留意周遭可能掉落或破裂的物品，先保護自己。"
+        },
+        {
+          id: "quake-3",
+          prompt: "室內搖晃還沒停止，應該先做什麼？",
+          options: ["跑去樓梯或電梯", "就近掩護並穩住", "衝到陽台"],
+          correctIndex: 1,
+          explanation: "搖晃時先就近保護自己，不急著移動。"
+        },
+        {
+          id: "quake-4",
+          prompt: "人在戶外遇到地震，哪個位置較適合暫避？",
+          options: ["建築物外牆旁", "遠離建築物與可能掉落物的空曠處", "招牌下方"],
+          correctIndex: 1,
+          explanation: "戶外應留意周遭掉落風險，選擇較開闊的位置。"
+        },
+        {
+          id: "quake-5",
+          prompt: "地震搖晃停止後，下一步較合適的是？",
+          options: ["搭電梯離開", "留意官方訊息，並注意後續搖晃", "立刻進入受損建築物"],
+          correctIndex: 1,
+          explanation: "依官方訊息行動，並留意後續提醒。"
+        }
+      ]
+    },
+    {
+      id: "fraud",
+      title: "疑似詐騙",
+      reviewStatus: "待專業審查",
+      approved: false,
+      videoId: "-RaNTJ5pabY",
+      videoTitle: "冷靜想想反詐系列 EP4：可疑電話先掛斷，165 系統馬上查",
+      videoUrl: "https://www.youtube.com/watch?v=-RaNTJ5pabY",
+      sourceTitle: "內政部警政署刑事警察局 CIB 官方影片",
+      sourceUrl: "https://www.youtube.com/watch?v=-RaNTJ5pabY",
+      animationSteps: [
+        { icon: "📞 ❓", caption: "陌生來電要求匯款或個人資料。" },
+        { icon: "📴", caption: "先掛斷，不提供密碼或驗證碼。" },
+        { icon: "☎️ 165", caption: "改用官方管道查證、求助。" }
+      ],
+      keyPoints: [
+        "接到可疑來電，先冷靜，不依電話指示轉帳。",
+        "掛斷後，透過官方管道查證；可撥165諮詢。",
+        "不要點陌生連結，也不要提供密碼或驗證碼。"
+      ],
+      questions: [
+        {
+          id: "fraud-1",
+          prompt: "陌生來電說親友出事，要求你立刻匯款，怎麼做？",
+          options: ["先匯款再說", "掛斷後用熟悉的電話聯絡親友查證", "照對方指示保密"],
+          correctIndex: 1,
+          explanation: "先掛斷並透過自己知道的聯絡方式查證，不依陌生來電匯款。"
+        },
+        {
+          id: "fraud-2",
+          prompt: "來電者說帳戶有問題，要求你提供密碼或簡訊驗證碼，怎麼做？",
+          options: ["先提供，避免帳戶被鎖", "不要提供，掛斷後找官方管道查證", "請對方替你輸入"],
+          correctIndex: 1,
+          explanation: "不要把密碼或驗證碼交給未查證的來電者。"
+        },
+        {
+          id: "fraud-3",
+          prompt: "收到陌生簡訊，附連結要你登入銀行帳戶，怎麼做？",
+          options: ["先不要點，改用銀行官方App或電話查證", "點開連結輸入資料", "把訊息轉給朋友幫忙點"],
+          correctIndex: 0,
+          explanation: "不要透過陌生連結輸入資料，改走官方管道查證。"
+        },
+        {
+          id: "fraud-4",
+          prompt: "陌生人要求安裝遠端操控App來「協助處理帳戶」，怎麼做？",
+          options: ["依指示安裝", "停止操作，找可信任的人或165查證", "把手機交給對方遠端操作"],
+          correctIndex: 1,
+          explanation: "不依陌生人的指示安裝或開放遠端操控。"
+        },
+        {
+          id: "fraud-5",
+          prompt: "如果已經匯款或提供帳戶資料，應該怎麼做？",
+          options: ["先等幾天看看", "儘快聯絡銀行官方客服與警方求助", "再匯一筆錢才能取消"],
+          correctIndex: 1,
+          explanation: "儘快透過官方管道求助；可撥165諮詢。"
+        }
+      ]
+    }
+  ];
+}());
+
+  </script>
+  <script>
+(function () {
+  "use strict";
+
+  const STORAGE_KEY = "healthgrow.v1";
+  const TASK_IDS = ["activity", "bp", "med", "diet"];
+  const MED_TIMES = ["morning", "noon", "evening", "bedtime"];
+  const MEAL_SLOTS = ["breakfast", "lunch", "dinner", "snack", "lateSnack"];
+  const MAX_PHOTO_SIZE = 12 * 1024 * 1024;
+  const MAX_PHOTO_DATA_URL_LENGTH = 160 * 1024;
+  const TASK_TITLES = {
+    activity: "活動一下",
+    bp: "血壓紀錄",
+    med: "照顧小提醒",
+    diet: "彩虹餐桌"
+  };
+  const SCENARIO_BANK = window.HEALTHGROW_SCENARIO_BANK;
+  const SCENARIOS = Array.isArray(SCENARIO_BANK)
+    ? Object.fromEntries(SCENARIO_BANK.map(function (scenario) { return [scenario.id, scenario]; }))
+    : {};
+  const POINT_COSTS = { water: 10, plant: 20, expand: 30, upgrade: 40 };
+  const ACTION_TITLES = { water: "澆水", plant: "種植", expand: "擴建", upgrade: "升級" };
+  let state = createInitialState();
+  let currentScenario = "fire";
+  let currentQuestionIndex = 0;
+  let currentScenarioStepIndex = 0;
+  let scenarioIsPlaying = false;
+  let scenarioTimer = null;
+  let storageIssue = "";
+  let invalidStoredData = false;
+  let dietPhotoDate = "";
+  let dietPhotos = {};
+  const processingMealPhotos = new Set();
+
+  function createInitialState() {
+    return {
+      version: 1,
+      records: [],
+      attempts: [],
+      rewards: [],
+      garden: { capacity: 1, plants: [{ id: "plant1", level: 1, waterCount: 0 }] },
+      spends: []
+    };
+  }
+
+  function isValidState(value) {
+    return value && value.version === 1 &&
+      Array.isArray(value.records) && Array.isArray(value.attempts) &&
+      Array.isArray(value.rewards) && Array.isArray(value.spends) &&
+      value.garden && Number.isInteger(value.garden.capacity) &&
+      value.garden.capacity >= 1 && Array.isArray(value.garden.plants) &&
+      value.garden.plants.length <= value.garden.capacity &&
+      value.garden.plants.every(function (plant) {
+        return plant && typeof plant.id === "string" &&
+          Number.isInteger(plant.level) && plant.level >= 1 &&
+          Number.isInteger(plant.waterCount) && plant.waterCount >= 0;
+      }) &&
+      value.records.every(function (record) {
+        return record && typeof record.date === "string" &&
+          TASK_IDS.includes(record.taskId) && typeof record.completed === "boolean";
+      }) &&
+      value.rewards.every(function (reward) {
+        return reward && typeof reward.key === "string" &&
+          typeof reward.date === "string" && Number.isInteger(reward.points) &&
+          reward.points === 10;
+      }) &&
+      value.spends.every(function (spend) {
+        return spend && Number.isInteger(spend.cost) && spend.cost > 0;
+      });
+  }
+
+  function loadState() {
+    try {
+      const saved = window.localStorage.getItem(STORAGE_KEY);
+      if (saved === null) return;
+      const parsed = JSON.parse(saved);
+      if (!isValidState(parsed)) {
+        invalidStoredData = true;
+        storageIssue = "找到無法辨識或版本不相容的資料。為避免覆蓋紀錄，操作已暫停；若確定不需要保留，請按下方按鈕並再次確認。";
+        return;
+      }
+      state = parsed;
+    } catch (error) {
+      invalidStoredData = true;
+      storageIssue = "讀取本機紀錄失敗，資料尚未被修改。請確認瀏覽器允許本機儲存；若資料損壞，請使用下方的重新開始按鈕。";
+    }
+  }
+
+  function today() {
+    const now = new Date();
+    return [now.getFullYear(), String(now.getMonth() + 1).padStart(2, "0"), String(now.getDate()).padStart(2, "0")].join("-");
+  }
+
+  function cloneState() {
+    return JSON.parse(JSON.stringify(state));
+  }
+
+  function recordsForToday() {
+    const date = today();
+    return state.records.filter(function (record) { return record.date === date; });
+  }
+
+  function todayRecord(taskId) {
+    return state.records.find(function (record) {
+      return record.date === today() && record.taskId === taskId;
+    });
+  }
+
+  function activeRecord(taskId) {
+    return state.records.find(function (record) {
+      return record.date === today() && record.taskId === taskId && record.completed;
+    });
+  }
+
+  function completedCount() {
+    return recordsForToday().filter(function (record) { return record.completed; }).length;
+  }
+
+  function balance() {
+    return state.rewards.reduce(function (sum, reward) { return sum + reward.points; }, 0) -
+      state.spends.reduce(function (sum, spend) { return sum + spend.cost; }, 0);
+  }
+
+  function pointsForDate(date) {
+    return state.rewards.filter(function (reward) { return reward.date === date; })
+      .reduce(function (sum, reward) { return sum + reward.points; }, 0);
+  }
+
+  function streakDays() {
+    const rewardedDays = new Set(state.rewards.map(function (reward) { return reward.date; }));
+    let cursor = today();
+    if (!rewardedDays.has(cursor)) cursor = addDays(cursor, -1);
+    let count = 0;
+    while (rewardedDays.has(cursor)) {
+      count += 1;
+      cursor = addDays(cursor, -1);
+    }
+    return count;
+  }
+
+  function addDays(date, amount) {
+    const parts = date.split("-").map(Number);
+    const value = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + amount));
+    return [value.getUTCFullYear(), String(value.getUTCMonth() + 1).padStart(2, "0"), String(value.getUTCDate()).padStart(2, "0")].join("-");
+  }
+
+  function addReward(next, key, date) {
+    if (next.rewards.some(function (reward) { return reward.key === key; })) return false;
+    const todayTotal = next.rewards.filter(function (reward) { return reward.date === date; })
+      .reduce(function (sum, reward) { return sum + reward.points; }, 0);
+    if (todayTotal >= 70) return false;
+    next.rewards.push({ key: key, date: date, points: 10 });
+    return true;
+  }
+
+  function commit(next, successMessage) {
+    if (invalidStoredData) {
+      announce(storageIssue);
+      return false;
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    } catch (error) {
+      announce("儲存失敗，畫面和原有紀錄都未更新。請檢查瀏覽器的本機儲存空間或權限後再試。", true);
+      return false;
+    }
+    state = next;
+    storageIssue = "";
+    renderAll();
+    if (successMessage) announce(successMessage);
+    return true;
+  }
+
+  function announce(message, isError) {
+    const target = document.getElementById("app-message");
+    target.textContent = message;
+    target.hidden = !message;
+    target.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function setFormMessage(taskId, message, isError) {
+    const target = document.querySelector('[data-message-for="' + taskId + '"]');
+    target.textContent = message || "";
+    target.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function setGardenMessage(message, isError) {
+    const target = document.getElementById("garden-message");
+    target.textContent = message || "";
+    target.classList.toggle("is-error", Boolean(isError));
+  }
+
+  function renderDate() {
+    const date = new Date();
+    document.getElementById("today-date").textContent = new Intl.DateTimeFormat("zh-TW", {
+      year: "numeric", month: "long", day: "numeric", weekday: "long"
+    }).format(date);
+  }
+
+  function renderTasks() {
+    const todayRecords = recordsForToday();
+    TASK_IDS.forEach(function (taskId) {
+      const record = todayRecords.find(function (item) { return item.taskId === taskId; });
+      const status = document.querySelector('[data-status-for="' + taskId + '"]');
+      const cancel = document.querySelector('[data-cancel-task="' + taskId + '"]');
+      const form = document.querySelector('[data-task-form="' + taskId + '"]');
+      const isComplete = Boolean(record && record.completed);
+      const isNotApplicable = Boolean(record && record.taskId === "med" &&
+        record.value && record.value.status === "notApplicable");
+      const legacyMedication = Boolean(record && record.taskId === "med" &&
+        record.value && record.value.status === "recorded" && !Array.isArray(record.value.times));
+      const hasDietPhotos = Boolean(taskId === "diet" && record && record.value &&
+        record.value.photos && Object.keys(record.value.photos).length);
+      status.textContent = isComplete
+        ? (legacyMedication ? "舊版已記錄" : "完成啦！")
+        : (isNotApplicable ? "今天不適用" : (hasDietPhotos ? "照片已記錄" : "待出發"));
+      status.classList.toggle("is-done", isComplete);
+      cancel.hidden = !isComplete;
+      form.querySelectorAll('input[type="radio"]').forEach(function (input) {
+        input.checked = Boolean(record && record.value && record.value.activityType === input.value);
+      });
+      if (taskId === "bp") {
+        form.elements.systolic.value = record && record.value ? record.value.systolic : "";
+        form.elements.diastolic.value = record && record.value ? record.value.diastolic : "";
+      }
+      if (taskId === "med") {
+        const times = record && record.value && Array.isArray(record.value.times)
+          ? record.value.times
+          : [];
+        form.querySelectorAll('input[name="medTimes"]').forEach(function (input) {
+          input.checked = times.includes(input.value);
+        });
+      }
+      if (taskId === "diet") {
+        form.elements.reviewed.checked = Boolean(record && record.value && record.value.reviewed);
+        renderDietPhotos(record);
+      }
+    });
+    const count = completedCount();
+    document.getElementById("progress-count").textContent = count + " / 4";
+    document.getElementById("progress-bar").value = count;
+  }
+
+  function renderGarden() {
+    const points = balance();
+    document.getElementById("garden-points").textContent = points;
+    document.getElementById("garden-capacity").textContent = state.garden.capacity + " 格";
+    const grid = document.getElementById("garden-grid");
+    grid.replaceChildren();
+    for (let index = 0; index < state.garden.capacity; index += 1) {
+      const plant = state.garden.plants[index];
+      const slot = document.createElement("div");
+      slot.className = "plant-slot" + (plant ? "" : " is-empty");
+      if (plant) {
+        const image = document.createElement("img");
+        image.src = ["data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciPg0KICA8ZWxsaXBzZSBjeD0iODAiIGN5PSIxNDAiIHJ4PSI0NiIgcnk9IjkiIGZpbGw9IiNEQ0VCQ0YiLz4NCiAgPHBhdGggZD0iTTQ4IDkxaDY0bC05IDUwSDU3WiIgZmlsbD0iI0U5QTc3RCIgc3Ryb2tlPSIjQTg2RjUwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHBhdGggZD0iTTgwIDk0VjU5bTAgMTRjLTIyLTEtMjktMTItMjctMjUgMTUgMCAyNyA4IDI3IDI1Wm0wLTljMi0xNyAxMy0yNSAyNy0yMyAwIDE0LTEwIDI0LTI3IDIzWiIgZmlsbD0iIzc3Qjc3OSIgc3Ryb2tlPSIjNEY4QjVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iNzEiIGN5PSIxMTMiIHI9IjMiIGZpbGw9IiM2OTRCM0IiLz4NCiAgPGNpcmNsZSBjeD0iODkiIGN5PSIxMTMiIHI9IjMiIGZpbGw9IiM2OTRCM0IiLz4NCiAgPHBhdGggZD0iTTczIDEyMnE3IDcgMTQgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOUU1RTUzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSIxMjAiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI0YxOEY4OSIvPg0KICA8ZWxsaXBzZSBjeD0iOTYiIGN5PSIxMjAiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI0YxOEY4OSIvPg0KICA8cGF0aCBkPSJNMzQgNzZoOW0tNC00djltODEtNDVoOW0tNC00djkiIHN0cm9rZT0iI0U3QjM0NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCjwvc3ZnPg0K","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciPg0KICA8ZWxsaXBzZSBjeD0iODAiIGN5PSIxNDIiIHJ4PSI1MCIgcnk9IjkiIGZpbGw9IiNEQ0VCQ0YiLz4NCiAgPHBhdGggZD0iTTQ3IDk0aDY2bC05IDQ4SDU2WiIgZmlsbD0iI0U5QTc3RCIgc3Ryb2tlPSIjQTg2RjUwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHBhdGggZD0iTTgwIDk4VjQ4bTAgMzFDNDkgNzkgNDIgNjEgNDcgNDVjMjEgMCAzNCAxMiAzMyAzNFptMC05YzQtMjYgMjEtMzUgNDAtMzAgMCAyMS0xNiAzMy00MCAzMFoiIGZpbGw9IiM2REFFNzMiIHN0cm9rZT0iIzRGOEI1QyIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+DQogIDxwYXRoIGQ9Ik04MCA2MmMtMTgtNC0yMS0xNy0xNy0yOCAxNCAyIDIxIDExIDE3IDI4Wm0wLTdjNS0xOCAxOC0yMyAyOS0xOS0yIDE0LTEyIDIxLTI5IDE5WiIgZmlsbD0iIzhCQzk4NSIgc3Ryb2tlPSIjNEY4QjVDIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPGNpcmNsZSBjeD0iNzEiIGN5PSIxMTUiIHI9IjMiIGZpbGw9IiM2OTRCM0IiLz4NCiAgPGNpcmNsZSBjeD0iODkiIGN5PSIxMTUiIHI9IjMiIGZpbGw9IiM2OTRCM0IiLz4NCiAgPHBhdGggZD0iTTcyIDEyNHE4IDggMTYgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOUU1RTUzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSIxMjIiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI0YxOEY4OSIvPg0KICA8ZWxsaXBzZSBjeD0iOTYiIGN5PSIxMjIiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI0YxOEY4OSIvPg0KICA8Y2lyY2xlIGN4PSIzMyIgY3k9IjUxIiByPSI1IiBmaWxsPSIjRjJDNzVEIi8+DQogIDxjaXJjbGUgY3g9IjEyOSIgY3k9Ijc2IiByPSI0IiBmaWxsPSIjRjJDNzVEIi8+DQo8L3N2Zz4NCg==","data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgMTYwIiByb2xlPSJpbWciPg0KICA8ZWxsaXBzZSBjeD0iODAiIGN5PSIxNDMiIHJ4PSI1MiIgcnk9IjkiIGZpbGw9IiNEQ0VCQ0YiLz4NCiAgPHBhdGggZD0iTTQ3IDk2aDY2bC05IDQ3SDU2WiIgZmlsbD0iI0U5QTc3RCIgc3Ryb2tlPSIjQTg2RjUwIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHBhdGggZD0iTTgwIDEwMVY2MG0wIDI4QzUwIDg4IDM5IDcxIDQ0IDU1YzIxIDAgMzUgMTMgMzYgMzNabTAtMTFjMy0yNyAyMC0zOCA0MC0zMyAwIDIyLTE2IDM1LTQwIDMzWiIgZmlsbD0iIzY3QTk2QyIgc3Ryb2tlPSIjNEY4QjVDIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4NCiAgPHBhdGggZD0iTTgwIDY4Yy0yMC00LTIzLTE4LTE4LTMxIDE1IDEgMjMgMTIgMTggMzFabTAtOGM2LTE5IDIwLTI0IDMyLTE5LTMgMTUtMTQgMjItMzIgMTlaIiBmaWxsPSIjOEJDOTg1IiBzdHJva2U9IiM0RjhCNUMiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPg0KICA8ZyBmaWxsPSIjRjNDNzVGIiBzdHJva2U9IiNENTlCMzgiIHN0cm9rZS13aWR0aD0iMiI+DQogICAgPGNpcmNsZSBjeD0iNDciIGN5PSI0MiIgcj0iMTAiLz48Y2lyY2xlIGN4PSI0NyIgY3k9IjI5IiByPSI2Ii8+PGNpcmNsZSBjeD0iNTkiIGN5PSI0MiIgcj0iNiIvPjxjaXJjbGUgY3g9IjQ3IiBjeT0iNTUiIHI9IjYiLz48Y2lyY2xlIGN4PSIzNSIgY3k9IjQyIiByPSI2Ii8+DQogICAgPGNpcmNsZSBjeD0iMTIwIiBjeT0iMzgiIHI9IjEwIi8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMjUiIHI9IjYiLz48Y2lyY2xlIGN4PSIxMzIiIGN5PSIzOCIgcj0iNiIvPjxjaXJjbGUgY3g9IjEyMCIgY3k9IjUxIiByPSI2Ii8+PGNpcmNsZSBjeD0iMTA4IiBjeT0iMzgiIHI9IjYiLz4NCiAgPC9nPg0KICA8Y2lyY2xlIGN4PSI0NyIgY3k9IjQyIiByPSIzIiBmaWxsPSIjOUM2QjNCIi8+PGNpcmNsZSBjeD0iMTIwIiBjeT0iMzgiIHI9IjMiIGZpbGw9IiM5QzZCM0IiLz4NCiAgPGNpcmNsZSBjeD0iNzEiIGN5PSIxMTciIHI9IjMiIGZpbGw9IiM2OTRCM0IiLz4NCiAgPGNpcmNsZSBjeD0iODkiIGN5PSIxMTciIHI9IjMiIGZpbGw9IiM2OTRCM0IiLz4NCiAgPHBhdGggZD0iTTcyIDEyNnE4IDggMTYgMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOUU1RTUzIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPg0KICA8ZWxsaXBzZSBjeD0iNjQiIGN5PSIxMjQiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI0YxOEY4OSIvPg0KICA8ZWxsaXBzZSBjeD0iOTYiIGN5PSIxMjQiIHJ4PSI1IiByeT0iMyIgZmlsbD0iI0YxOEY4OSIvPg0KICA8cGF0aCBkPSJNMjYgNzZoOG0tNC00djhtOTktMThoOG0tNC00djgiIHN0cm9rZT0iI0U3QjM0NyIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4NCjwvc3ZnPg0K"][Math.min(plant.level, 3) - 1];
+        image.alt = "第 " + plant.level + " 階植物，已澆水 " + plant.waterCount + " 次";
+        const label = document.createElement("span");
+        label.textContent = "Lv." + plant.level + " 花花・澆水 " + plant.waterCount + " 次";
+        slot.append(image, label);
+      } else {
+        slot.textContent = "空花圃";
+      }
+      grid.appendChild(slot);
+    }
+    const select = document.getElementById("plant-select");
+    const selected = select.value;
+    select.replaceChildren();
+    if (state.garden.plants.length === 0) {
+      const empty = document.createElement("option");
+      empty.value = "";
+      empty.textContent = "花園裡還沒有植物";
+      select.appendChild(empty);
+    } else {
+      state.garden.plants.forEach(function (plant, index) {
+        const option = document.createElement("option");
+        option.value = plant.id;
+        option.textContent = "植物 " + (index + 1) + "（第 " + plant.level + " 階）";
+        select.appendChild(option);
+      });
+      if (state.garden.plants.some(function (plant) { return plant.id === selected; })) select.value = selected;
+    }
+  }
+
+  function renderAttempts() {
+    const list = document.getElementById("attempt-list");
+    list.replaceChildren();
+    const attempts = state.attempts.slice().reverse().slice(0, 8);
+    document.getElementById("attempt-count").textContent = state.attempts.length
+      ? "已保存 " + state.attempts.length + " 次練習（最多顯示最近 8 次）。"
+      : "目前還沒有闖關紀錄。";
+    attempts.forEach(function (attempt) {
+      const scenario = SCENARIOS[attempt.scenarioId];
+      const question = scenario && Array.isArray(scenario.questions)
+        ? scenario.questions.find(function (item) { return item.id === attempt.questionId; })
+        : null;
+      const item = document.createElement("li");
+      const answer = question && question.options[attempt.optionIndex];
+      const result = attempt.draftOnly
+        ? (attempt.correct ? "符合草稿答案" : "與草稿答案不同")
+        : (attempt.correct ? "符合流程示範" : "再看看流程說明");
+      item.textContent = attempt.date + "・" + (scenario ? scenario.title : "安全情境") +
+        (question ? "・" + question.prompt : "") + "・" + result +
+        (answer ? "（" + answer + "）" : "") + "・不收星星";
+      list.appendChild(item);
+    });
+  }
+
+  function stopScenarioAnimation() {
+    if (scenarioTimer !== null) {
+      window.clearInterval(scenarioTimer);
+      scenarioTimer = null;
+    }
+    scenarioIsPlaying = false;
+  }
+
+  function renderScenarioAnimation(scenario) {
+    const step = scenario.animationSteps[currentScenarioStepIndex];
+    const video = document.getElementById("scenario-video");
+    const stage = document.createElement("div");
+    stage.className = "storyboard-stage";
+    stage.dataset.storyboardScenario = scenario.id;
+    stage.setAttribute("role", "img");
+    stage.setAttribute("aria-label", step.caption);
+    const icon = document.createElement("span");
+    icon.className = "storyboard-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = step.icon;
+    const caption = document.createElement("p");
+    caption.className = "storyboard-caption";
+    caption.textContent = step.caption;
+    stage.append(icon, caption);
+    video.replaceChildren(stage);
+    document.getElementById("scenario-step-status").textContent =
+      "第 " + (currentScenarioStepIndex + 1) + " / " + scenario.animationSteps.length + " 幕";
+    const play = document.getElementById("scenario-play");
+    play.textContent = scenarioIsPlaying ? "暫停動畫" : "播放情境";
+    play.setAttribute("aria-pressed", String(scenarioIsPlaying));
+  }
+
+  function startScenarioAnimation(scenario) {
+    if (currentScenarioStepIndex >= scenario.animationSteps.length - 1) {
+      currentScenarioStepIndex = 0;
+    }
+    scenarioIsPlaying = true;
+    renderScenarioAnimation(scenario);
+    scenarioTimer = window.setInterval(function () {
+      if (currentScenarioStepIndex >= scenario.animationSteps.length - 1) {
+        stopScenarioAnimation();
+      } else {
+        currentScenarioStepIndex += 1;
+      }
+      renderScenarioAnimation(scenario);
+    }, 3200);
+  }
+
+  function renderScenario() {
+    const scenario = SCENARIOS[currentScenario];
+    const video = document.getElementById("scenario-video");
+    const keyPoints = document.getElementById("scenario-key-points");
+    const source = document.getElementById("scenario-source");
+    const submit = document.getElementById("scenario-submit");
+    stopScenarioAnimation();
+    currentScenarioStepIndex = 0;
+    if (!scenario || !Array.isArray(scenario.questions) || scenario.questions.length !== 5 ||
+        !Array.isArray(scenario.animationSteps) || scenario.animationSteps.length !== 3 ||
+        scenario.animationSteps.some(function (step) {
+          return !step || typeof step.icon !== "string" || typeof step.caption !== "string";
+        })) {
+      document.getElementById("scenario-title").textContent = "安全題庫暫時無法載入";
+      document.getElementById("scenario-video-caption").textContent = "";
+      document.getElementById("scenario-prompt").textContent = "請重新整理頁面，或聯絡管理者檢查題庫。";
+      document.getElementById("scenario-question-count").textContent = "";
+      video.replaceChildren();
+      keyPoints.replaceChildren();
+      source.hidden = true;
+      submit.disabled = true;
+      document.getElementById("scenario-options").replaceChildren();
+      document.getElementById("scenario-feedback").hidden = true;
+      document.getElementById("scenario-previous").disabled = true;
+      document.getElementById("scenario-next").disabled = true;
+      document.getElementById("scenario-play").disabled = true;
+      document.getElementById("scenario-replay").disabled = true;
+      document.getElementById("scenario-step-status").textContent = "";
+      document.getElementById("scenario-message").textContent = "安全題庫載入失敗，練習已暫停。";
+      document.getElementById("scenario-message").classList.add("is-error");
+      return;
+    }
+
+    document.getElementById("scenario-title").textContent = scenario.title;
+    document.getElementById("scenario-review-status").textContent = scenario.reviewStatus;
+    document.getElementById("scenario-play").disabled = false;
+    document.getElementById("scenario-replay").disabled = false;
+    renderScenarioAnimation(scenario);
+    const videoCaption = document.getElementById("scenario-video-caption");
+    videoCaption.replaceChildren();
+    const videoLink = document.createElement("a");
+    videoLink.href = scenario.videoUrl;
+    videoLink.target = "_blank";
+    videoLink.rel = "noopener noreferrer";
+    videoLink.textContent = "另開官方原片（YouTube）";
+    videoCaption.append(videoLink, document.createTextNode("・" + scenario.videoTitle));
+    keyPoints.replaceChildren();
+    scenario.keyPoints.forEach(function (point) {
+      const item = document.createElement("li");
+      item.textContent = point;
+      keyPoints.appendChild(item);
+    });
+    source.href = scenario.sourceUrl;
+    source.textContent = scenario.sourceTitle;
+    source.hidden = false;
+    submit.disabled = false;
+    currentQuestionIndex = 0;
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const scenario = SCENARIOS[currentScenario];
+    if (!scenario || !Array.isArray(scenario.questions)) return;
+    const question = scenario.questions[currentQuestionIndex];
+    document.getElementById("scenario-question-count").textContent =
+      "第 " + (currentQuestionIndex + 1) + " 題 / " + scenario.questions.length;
+    document.getElementById("scenario-prompt").textContent = question.prompt;
+    const options = document.getElementById("scenario-options");
+    options.replaceChildren();
+    const legend = document.createElement("legend");
+    legend.textContent = "選擇你認為合適的答案";
+    options.appendChild(legend);
+    question.options.forEach(function (text, index) {
+      const label = document.createElement("label");
+      label.className = "scenario-option";
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = "scenarioAnswer";
+      input.value = String(index);
+      input.required = true;
+      const span = document.createElement("span");
+      span.textContent = text;
+      label.append(input, span);
+      options.appendChild(label);
+    });
+    const feedback = document.getElementById("scenario-feedback");
+    feedback.hidden = true;
+    feedback.classList.remove("is-wrong");
+    document.getElementById("scenario-previous").disabled = currentQuestionIndex === 0;
+    document.getElementById("scenario-next").disabled = currentQuestionIndex === scenario.questions.length - 1;
+    const message = document.getElementById("scenario-message");
+    message.textContent = "";
+    message.classList.remove("is-error");
+  }
+
+  function renderAll() {
+    renderDate();
+    renderTasks();
+    renderGarden();
+    renderAttempts();
+    document.getElementById("header-points").textContent = balance();
+    document.getElementById("today-earned").textContent = pointsForDate(today()) + " 顆星";
+    document.getElementById("streak-count").textContent = streakDays() + " 天";
+    const warning = document.getElementById("storage-warning");
+    warning.hidden = !storageIssue;
+    document.getElementById("storage-warning-text").textContent = storageIssue;
+  }
+
+  function readTaskValue(taskId, form) {
+    if (taskId === "activity") {
+      const chosen = form.querySelector('input[name="activityType"]:checked');
+      if (!chosen) return { error: "請選擇步行或替代活動；也可以先略過。" };
+      return { value: { activityType: chosen.value }, completed: true };
+    }
+    if (taskId === "bp") {
+      const systolic = form.elements.systolic.value.trim();
+      const diastolic = form.elements.diastolic.value.trim();
+      if (!/^[1-9]\d*$/.test(systolic) || !/^[1-9]\d*$/.test(diastolic)) {
+        return { error: "請輸入兩個正整數；需要時也可以略過。" };
+      }
+      if (Number(systolic) <= Number(diastolic)) {
+        return { error: "收縮壓需大於舒張壓，請檢查輸入；本欄位不會判讀健康狀況。" };
+      }
+      return { value: { systolic: Number(systolic), diastolic: Number(diastolic) }, completed: true };
+    }
+    if (taskId === "med") {
+      const times = Array.from(form.querySelectorAll('input[name="medTimes"]:checked'))
+        .map(function (input) { return input.value; });
+      if (!times.length || times.some(function (time) { return !MED_TIMES.includes(time); })) {
+        return { error: "請勾選今天已依個人安排完成的時段；沒有安排可略過。" };
+      }
+      return { value: { times: times }, completed: true };
+    }
+    if (taskId === "diet") {
+      if (processingMealPhotos.size) return { error: "照片正在整理中，請稍後再完成任務。" };
+      if (!form.elements.reviewed.checked) return { error: "勾選已檢視後才能儲存；也可以先略過。" };
+      return {
+        value: { reviewed: true, photos: Object.assign({}, dietPhotos) },
+        completed: true
+      };
+    }
+    return { error: "找不到這項任務，請重新整理頁面。" };
+  }
+
+  function saveTask(taskId, form) {
+    const result = readTaskValue(taskId, form);
+    if (result.error) {
+      setFormMessage(taskId, result.error, true);
+      return;
+    }
+    const date = today();
+    const next = cloneState();
+    const existing = next.records.find(function (record) {
+      return record.date === date && record.taskId === taskId;
+    });
+    const previousCompleted = Boolean(existing && existing.completed);
+    const record = {
+      date: date,
+      taskId: taskId,
+      value: result.value,
+      completed: result.completed
+    };
+    if (existing) Object.assign(existing, record);
+    else next.records.push(record);
+    const earned = result.completed && !previousCompleted
+      ? addReward(next, date + ":health:" + taskId, date)
+      : false;
+    const success = result.completed
+      ? "完成「" + TASK_TITLES[taskId] + "」！" + (earned ? "收下 10 顆星星！" : "這次沒有新增星星。")
+      : "已記下「" + TASK_TITLES[taskId] + "」今天不適用，不計入任務完成或星星獎勵。";
+    if (!commit(next, success)) {
+      setFormMessage(taskId, "本機儲存失敗，紀錄未更新。請檢查瀏覽器儲存空間或權限後再試。", true);
+      return;
+    }
+    if (taskId === "diet") {
+      renderDietPhotos(todayRecord("diet"));
+    }
+    if (earned) {
+      const card = document.querySelector('[data-task-card="' + taskId + '"]');
+      card.classList.remove("reward-pop");
+      void card.offsetWidth;
+      card.classList.add("reward-pop");
+      card.addEventListener("animationend", function () {
+        card.classList.remove("reward-pop");
+      }, { once: true });
+    }
+    setFormMessage(taskId, success, false);
+  }
+
+  function renderDietPhotos(record) {
+    const date = today();
+    if (dietPhotoDate !== date) {
+      dietPhotoDate = date;
+      const savedPhotos = record && record.value && record.value.photos;
+      dietPhotos = savedPhotos && typeof savedPhotos === "object" ? Object.assign({}, savedPhotos) : {};
+    }
+    MEAL_SLOTS.forEach(function (meal) {
+      const photo = dietPhotos[meal];
+      const preview = document.querySelector('[data-meal-preview="' + meal + '"]');
+      const status = document.querySelector('[data-meal-photo-status="' + meal + '"]');
+      const remove = document.querySelector('[data-remove-meal-photo="' + meal + '"]');
+      preview.hidden = !photo;
+      if (photo) preview.src = photo;
+      else preview.removeAttribute("src");
+      status.textContent = photo ? "已保存照片" : "尚未拍照";
+      remove.hidden = !photo;
+    });
+  }
+
+  function saveDietPhotos(photos) {
+    const date = today();
+    const next = cloneState();
+    let record = next.records.find(function (item) {
+      return item.date === date && item.taskId === "diet";
+    });
+    if (record) {
+      const value = record.value && typeof record.value === "object" ? record.value : {};
+      record.value = Object.assign({}, value, { photos: photos });
+    } else {
+      record = {
+        date: date,
+        taskId: "diet",
+        value: { reviewed: false, photos: photos },
+        completed: false
+      };
+      next.records.push(record);
+    }
+    if (!commit(next, "餐點照片已保存到本機。")) return false;
+    dietPhotoDate = date;
+    dietPhotos = Object.assign({}, photos);
+    renderDietPhotos(todayRecord("diet"));
+    return true;
+  }
+
+  function compressMealPhoto(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file.type.startsWith("image/")) {
+        reject(new Error("請選擇圖片檔案。"));
+        return;
+      }
+      if (file.size > MAX_PHOTO_SIZE) {
+        reject(new Error("照片原始檔超過 12 MB，請先選擇較小的照片。"));
+        return;
+      }
+      const imageUrl = window.URL.createObjectURL(file);
+      const image = new window.Image();
+      image.onload = function () {
+        try {
+          const longestSide = Math.max(image.naturalWidth, image.naturalHeight);
+          if (!longestSide) throw new Error("無法讀取照片尺寸。");
+          let scale = Math.min(1, 720 / longestSide);
+          let quality = 0.68;
+          const canvas = document.createElement("canvas");
+          const context = canvas.getContext("2d");
+          if (!context) throw new Error("瀏覽器無法整理照片。");
+          let dataUrl = "";
+          for (let attempt = 0; attempt < 5; attempt += 1) {
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            context.fillStyle = "#fff";
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+            dataUrl = canvas.toDataURL("image/jpeg", quality);
+            if (dataUrl.length <= MAX_PHOTO_DATA_URL_LENGTH) break;
+            scale *= 0.82;
+            quality = Math.max(0.5, quality - 0.04);
+          }
+          if (dataUrl.length > MAX_PHOTO_DATA_URL_LENGTH) {
+            throw new Error("照片仍太大，請改選較小的圖片。");
+          }
+          resolve(dataUrl);
+        } catch (error) {
+          reject(error);
+        } finally {
+          window.URL.revokeObjectURL(imageUrl);
+        }
+      };
+      image.onerror = function () {
+        window.URL.revokeObjectURL(imageUrl);
+        reject(new Error("照片無法讀取，請改選其他圖片。"));
+      };
+      image.src = imageUrl;
+    });
+  }
+
+  function cancelTask(taskId) {
+    if (!window.confirm("確定取消今天的「" + TASK_TITLES[taskId] + "」任務完成嗎？已收下的星星不會收回。")) return;
+    const next = cloneState();
+    const record = next.records.find(function (item) {
+      return item.date === today() && item.taskId === taskId;
+    });
+    if (!record) return;
+    record.completed = false;
+    if (commit(next, "已取消今天的任務完成；已收下的星星不會收回。")) {
+      setFormMessage(taskId, "已取消今天的任務完成；已收下的星星不會收回。", false);
+    }
+  }
+
+  function submitScenario(form) {
+    const scenario = SCENARIOS[currentScenario];
+    const question = scenario && scenario.questions[currentQuestionIndex];
+    if (!scenario || !question) {
+      announce("找不到這個安全情境，請重新選擇。");
+      return;
+    }
+    const chosen = form.querySelector('input[name="scenarioAnswer"]:checked');
+    if (!chosen) {
+      announce("請先選擇一個答案。", true);
+      return;
+    }
+    const optionIndex = Number(chosen.value);
+    if (!Number.isInteger(optionIndex) || optionIndex < 0 || optionIndex >= question.options.length) {
+      announce("答案選項無效，請重新選擇。", true);
+      return;
+    }
+    const correct = optionIndex === question.correctIndex;
+    const next = cloneState();
+    next.attempts.push({
+      date: today(),
+      scenarioId: currentScenario,
+      questionId: question.id,
+      optionIndex: optionIndex,
+      correct: correct,
+      submittedAt: new Date().toISOString(),
+      draftOnly: true
+    });
+    if (!commit(next, "草稿練習已保存，不計星星；題目與解析仍待專業審查。")) {
+      const message = document.getElementById("scenario-message");
+      message.textContent = "本機儲存失敗，練習紀錄未更新。";
+      message.classList.add("is-error");
+      return;
+    }
+    const feedback = document.getElementById("scenario-feedback");
+    feedback.hidden = false;
+    feedback.classList.toggle("is-wrong", !correct);
+    feedback.replaceChildren();
+    const heading = document.createElement("strong");
+    heading.textContent = correct ? "符合草稿設定的建議答案" : "與草稿設定的建議答案不同";
+    const explanation = document.createElement("p");
+    explanation.textContent = question.explanation + " 此草稿尚待專業審查，不是實際應變指引。";
+    feedback.append(heading, explanation);
+  }
+
+  function moveQuestion(amount) {
+    const scenario = SCENARIOS[currentScenario];
+    if (!scenario || !Array.isArray(scenario.questions)) return;
+    const nextIndex = currentQuestionIndex + amount;
+    if (nextIndex < 0 || nextIndex >= scenario.questions.length) return;
+    currentQuestionIndex = nextIndex;
+    renderQuestion();
+  }
+
+  function gardenAction(action) {
+    const cost = POINT_COSTS[action];
+    if (!cost) {
+      setGardenMessage("無法辨識這個花園操作。", true);
+      return;
+    }
+    const selectedId = document.getElementById("plant-select").value;
+    const selectedPlant = state.garden.plants.find(function (plant) { return plant.id === selectedId; });
+    if ((action === "water" || action === "upgrade") && !selectedPlant) {
+      setGardenMessage("請先選擇一株植物。", true);
+      return;
+    }
+    if (action === "plant" && state.garden.plants.length >= state.garden.capacity) {
+      setGardenMessage("花圃沒有空位囉！擴建後才能種新朋友，星星沒有減少。", true);
+      return;
+    }
+    if (balance() < cost) {
+      setGardenMessage("星星不夠，本次沒有花掉星星。完成適合自己的任務，就能慢慢收集！", true);
+      return;
+    }
+    if (!window.confirm("要" + ACTION_TITLES[action] + "嗎？需要花掉 " + cost + " 顆星星。")) return;
+    const next = cloneState();
+    const plant = next.garden.plants.find(function (item) { return item.id === selectedId; });
+    if (action === "water") plant.waterCount += 1;
+    if (action === "plant") {
+      const nextId = next.garden.plants.reduce(function (max, item) {
+        const match = /^plant(\d+)$/.exec(item.id);
+        return match ? Math.max(max, Number(match[1])) : max;
+      }, 0) + 1;
+      next.garden.plants.push({ id: "plant" + nextId, level: 1, waterCount: 0 });
+    }
+    if (action === "expand") next.garden.capacity += 1;
+    if (action === "upgrade") plant.level += 1;
+    next.spends.push({
+      id: "spend-" + Date.now() + "-" + next.spends.length,
+      action: action,
+      plantId: action === "water" || action === "upgrade" ? selectedId : null,
+      cost: cost,
+      at: new Date().toISOString()
+    });
+    if (commit(next, "")) setGardenMessage(action + "完成！花掉 " + cost + " 顆星星。", false);
+    else setGardenMessage("本機儲存失敗，花園沒有變更。", true);
+  }
+
+  function clearData() {
+    if (processingMealPhotos.size) {
+      announce("照片正在整理中，請稍後再清除資料。", true);
+      return;
+    }
+    if (!window.confirm("確定清除這部裝置上的所有健康紀錄、練習和花園資料？此操作無法復原。")) return;
+    try {
+      window.localStorage.removeItem(STORAGE_KEY);
+    } catch (error) {
+      announce("無法清除本機資料。請檢查瀏覽器儲存權限後再試。", true);
+      return;
+    }
+    state = createInitialState();
+    storageIssue = "";
+    invalidStoredData = false;
+    dietPhotoDate = "";
+    dietPhotos = {};
+    renderAll();
+    announce("本機紀錄已清除，花園已重新開始。");
+  }
+
+  function switchView(viewName) {
+    const validViews = ["today", "safety", "garden"];
+    if (!validViews.includes(viewName)) return;
+    document.querySelectorAll(".view").forEach(function (view) {
+      view.hidden = view.id !== "view-" + viewName;
+    });
+    document.querySelectorAll(".nav-button").forEach(function (button) {
+      const active = button.dataset.view === viewName;
+      button.classList.toggle("is-active", active);
+      if (active) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+    if (viewName === "safety") {
+      renderScenario();
+    } else {
+      stopScenarioAnimation();
+      if (SCENARIOS[currentScenario]) renderScenarioAnimation(SCENARIOS[currentScenario]);
+    }
+    renderDate();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function bindMealPhotoEvents() {
+    document.querySelectorAll("[data-meal-photo]").forEach(function (input) {
+      input.addEventListener("change", async function () {
+        const meal = input.dataset.mealPhoto;
+        const file = input.files && input.files[0];
+        if (!file) return;
+        let processed = false;
+        let failureMessage = "";
+        processingMealPhotos.add(meal);
+        input.disabled = true;
+        setFormMessage("diet", "正在整理" + meal + "照片……", false);
+        try {
+          const photos = Object.assign({}, dietPhotos);
+          photos[meal] = await compressMealPhoto(file);
+          processed = saveDietPhotos(photos);
+        } catch (error) {
+          failureMessage = error.message;
+        } finally {
+          processingMealPhotos.delete(meal);
+          input.disabled = false;
+          input.value = "";
+          renderDietPhotos(todayRecord("diet"));
+        }
+        if (processed) {
+          setFormMessage("diet", "照片已保存到本機。", false);
+        } else {
+          setFormMessage("diet", failureMessage || "照片未保存，請檢查本機儲存空間後再試。", true);
+        }
+      });
+    });
+    document.querySelectorAll("[data-remove-meal-photo]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const meal = button.dataset.removeMealPhoto;
+        if (processingMealPhotos.has(meal)) return;
+        const photos = Object.assign({}, dietPhotos);
+        delete photos[meal];
+        if (saveDietPhotos(photos)) {
+          setFormMessage("diet", "照片已移除並保存。", false);
+        } else {
+          setFormMessage("diet", "照片移除未保存，請檢查本機儲存空間後再試。", true);
+        }
+      });
+    });
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("[data-task-form]").forEach(function (form) {
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        saveTask(form.dataset.taskForm, form);
+      });
+    });
+    document.querySelectorAll("[data-cancel-task]").forEach(function (button) {
+      button.addEventListener("click", function () { cancelTask(button.dataset.cancelTask); });
+    });
+    bindMealPhotoEvents();
+    document.querySelectorAll(".nav-button").forEach(function (button) {
+      button.addEventListener("click", function () { switchView(button.dataset.view); });
+    });
+    document.querySelectorAll("[data-go-view]").forEach(function (button) {
+      button.addEventListener("click", function () { switchView(button.dataset.goView); });
+    });
+    document.querySelectorAll("[data-scenario]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        if (!SCENARIOS[button.dataset.scenario]) {
+          announce("找不到這個情境，請重新整理頁面。");
+          return;
+        }
+        currentScenario = button.dataset.scenario;
+        document.querySelectorAll("[data-scenario]").forEach(function (item) {
+          item.classList.toggle("is-selected", item === button);
+          item.setAttribute("aria-pressed", String(item === button));
+        });
+        renderScenario();
+      });
+    });
+    document.getElementById("scenario-play").addEventListener("click", function () {
+      const scenario = SCENARIOS[currentScenario];
+      if (!scenario) return;
+      if (scenarioIsPlaying) {
+        stopScenarioAnimation();
+        renderScenarioAnimation(scenario);
+      } else {
+        startScenarioAnimation(scenario);
+      }
+    });
+    document.getElementById("scenario-replay").addEventListener("click", function () {
+      const scenario = SCENARIOS[currentScenario];
+      if (!scenario) return;
+      stopScenarioAnimation();
+      currentScenarioStepIndex = 0;
+      startScenarioAnimation(scenario);
+    });
+    document.getElementById("scenario-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+      submitScenario(event.currentTarget);
+    });
+    document.getElementById("scenario-previous").addEventListener("click", function () { moveQuestion(-1); });
+    document.getElementById("scenario-next").addEventListener("click", function () { moveQuestion(1); });
+    document.querySelectorAll("[data-garden-action]").forEach(function (button) {
+      button.addEventListener("click", function () { gardenAction(button.dataset.gardenAction); });
+    });
+    document.getElementById("clear-data").addEventListener("click", clearData);
+    document.getElementById("reset-data").addEventListener("click", clearData);
+    window.addEventListener("focus", function () { renderAll(); });
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) renderAll();
+    });
+  }
+
+  loadState();
+  bindEvents();
+  renderAll();
+  renderScenario();
+}());
+
+  </script>
+</body>
+</html>
