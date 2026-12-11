@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>我的花園｜安心樂活 每日健康花園</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .stats-4 { margin-top: 16px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .stats-4 { grid-template-columns: repeat(4, 1fr); } }
+    .mini-stat {
+      background: #FFF; border: 1px solid var(--border-soft); border-radius: 18px;
+      padding: 14px; box-shadow: var(--shadow);
+    }
+    .mini-stat .lbl { font-size: 15px; color: var(--text-muted); margin-top: 2px; }
+    .mini-stat .val { font-size: 24px; font-weight: 700; margin-top: 2px; }
+
+    .time-pill {
+      margin-top: 12px; background: #F4F7EE; border-radius: 14px;
+      padding: 10px 14px; font-size: 16px;
+    }
+
+    /* 3D 花圃畫布容器 */
+    .canvas-3d-wrap {
+      margin-top: 14px; border-radius: 20px; height: 270px; width: 100%;
+      border: 1.5px solid var(--border-soft); position: relative; overflow: hidden;
+      background: #E2E6D7; cursor: pointer;
+    }
+    #garden-canvas { width: 100%; height: 100%; display: block; }
+
+    .plant-tag {
+      margin-top: 14px; display: inline-block; background: #FFF; color: var(--text-deep);
+      border: 1.5px solid var(--leaf-green); border-radius: 99px; padding: 5px 16px;
+      font-size: 16px; font-weight: 700;
+    }
+
+    .ops-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .op-btn {
+      background: #F7F5F0; border: 1.5px solid var(--border-soft); border-radius: 16px;
+      padding: 14px 10px; text-align: center; cursor: pointer; transition: all 0.15s;
+    }
+    .op-btn.can-afford { background: #FFF; border-color: var(--leaf-green); }
+    .op-btn.can-afford:hover { background: #EEF5F0; }
+    .op-btn strong { display: block; font-size: 17px; color: var(--text-deep); }
+    .op-btn span { font-size: 14px; color: var(--text-muted); }
+
+    .reset-btn {
+      margin-top: 14px; border: 1.5px solid #D98276; background: #FFF; color: #A6392A;
+      border-radius: 12px; padding: 8px 16px; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+  <script src="https://cloudflare.com"></script>
+</head>
+<body>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="index.html" class="brand-box">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <div class="brand-title">安心樂活</div>
+          <div class="brand-sub">每日健康花園</div>
+        </div>
+      </a>
+      <div class="top-star-pill">⭐ <span id="header-stars">0</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>我的花園</h1>
+    <p class="subtitle">用每天記錄得到的星星，慢慢把花圃種起來。</p>
+
+    <div class="stats-4">
+      <div class="mini-stat"><div>⭐</div><div class="lbl">星星</div><div class="val" id="st-stars">0</div></div>
+      <div class="mini-stat"><div>🌱</div><div class="lbl">植物</div><div class="val" id="st-plants">1</div></div>
+      <div class="mini-stat"><div>🪴</div><div class="lbl">花圃格數</div><div class="val" id="st-plots">1</div></div>
+      <div class="mini-stat"><div>☀️</div><div class="lbl">連續參與</div><div class="val" id="st-days">0 天</div></div>
+    </div>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:20px; font-weight:700;">花圃</h2>
+        <span style="font-size:15px; color:var(--text-muted);" id="sel-label">已選擇：小樹苗</span>
+      </div>
+
+      <div class="time-pill" id="tw-clock">☀️ 台灣時間 --:--・白天 太陽高掛，蝴蝶在花圃間飛來飛去。</div>
+
+      <div class="canvas-3d-wrap" id="canvas-wrap">
+        <canvas id="garden-canvas"></canvas>
+      </div>
+
+      <div><span class="plant-tag" id="plant-tag">小樹苗・等級 1</span></div>
+
+      <p style="margin-top:12px; font-size:16px; color:var(--text-muted); line-height:1.6;">
+        點一下花圃裡的植物（或下方按鈕）就能選取；澆水、種植、擴建與升級都會在花圃裡示範動作。花圃的天色跟著台灣時間走，白天有太陽，晚上會出現月亮與星星。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px; font-weight:700;">花園操作</h2>
+      <p style="margin-top:4px; font-size:16px; color:var(--text-muted);" id="stars-msg">目前有 0 顆星可以使用。</p>
+
+      <div class="ops-grid">
+        <button type="button" class="op-btn" id="op-water" onclick="doOp('water')"><strong>💧 澆水</strong><span>10 顆星</span></button>
+        <button type="button" class="op-btn" id="op-plant" onclick="doOp('plant')"><strong>🌱 種植</strong><span>20 顆星</span></button>
+        <button type="button" class="op-btn" id="op-expand" onclick="doOp('expand')"><strong>🧱 擴建</strong><span>30 顆星</span></button>
+        <button type="button" class="op-btn" id="op-upgrade" onclick="doOp('upgrade')"><strong>✨ 升級</strong><span>40 顆星</span></button>
+      </div>
+
+      <p id="op-feedback" style="margin-top:12px; font-size:15px; color:var(--text-muted);">
+        星星不足時按鈕會停用，不會扣到任何點數。連續參與日數只是記錄，中斷不會扣星星。
+      </p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px; font-weight:700;">🔒 資料與隱私</h2>
+      <p style="margin-top:8px; font-size:16px; color:var(--text-muted); line-height:1.6;">
+        健康紀錄、照片與練習紀錄只保存在這台裝置的瀏覽器（本機儲存），不建立帳號、不上傳照片、不做影像辨識，也不使用雲端資料庫。更換裝置或清除瀏覽器資料後，這些內容會消失。
+      </p>
+      <button type="button" class="reset-btn" onclick="resetAll()">🗑️ 清除全部資料</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="nav-ico">☀️</span><span>每日冒險</span></a>
+    <a href="outdoor.html" class="bottom-nav-item"><span class="nav-ico">🧭</span><span>戶外探險</span></a>
+    <a href="safety.html" class="bottom-nav-item"><span class="nav-ico">🛡️</span><span>安全關卡</span></a>
+    <a href="garden.html" class="bottom-nav-item active"><span class="nav-ico">🌱</span><span>我的花園</span></a>
+  </nav>
+
+    <script>
+    const STORAGE_KEY = "health_garden_data_v1";
+    const NAMES = new Array("小樹苗", "向日葵", "鬱金香", "幸運草");
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const d = raw ? JSON.parse(raw) : { stars: 0, days: {} };
+      if (!d.garden) d.garden = { plots: 1, selId: 1, plants: new Array({ id: 1, name: "小樹苗", lv: 1 }) };
+      return d;
+    }
+    function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+
+    function isTaiwanNight() {
+      const tw = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+      return tw.getHours() >= 18 || tw.getHours() < 6;
+    }
+
+    function updateClock() {
+      const tw = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+      const h = String(tw.getHours()).padStart(2, "0");
+      const m = String(tw.getMinutes()).padStart(2, "0");
+      const night = isTaiwanNight();
+      document.getElementById("tw-clock").textContent = night
+        ? `🌙 台灣時間 ${h}:${m}・夜晚 月亮高掛，螢火蟲在花圃間飛舞。`
+        : `☀️ 台灣時間 ${h}:${m}・白天 太陽高掛，蝴蝶在花圃間飛來飛去。`;
+    }
+
+    // --- 互動式 3D 透視畫布與專屬動作特效引擎 ---
+    const canvas = document.getElementById("garden-canvas");
+    const ctx = canvas.getContext("2d");
+    let hitBoxes = new Array();
+
+    // 動作特效狀態：type ('water' | 'plant' | 'expand' | 'upgrade'), targetIdx, progress (1 -> 0)
+    let actionFx = null;
+    let particles = new Array();
+
+    // 滑鼠/觸控左右拖曳 3D 視角微調
+    let viewYaw = 0;
+    let isDragging = false;
+    let dragStartX = 0;
+    let movedDist = 0;
+
+    canvas.addEventListener("pointerdown", (e) => {
+      isDragging = true;
+      dragStartX = e.clientX;
+      movedDist = 0;
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!isDragging) return;
+      const dx = e.clientX - dragStartX;
+      movedDist += Math.abs(dx);
+      viewYaw = Math.max(-0.55, Math.min(0.55, viewYaw + dx * 0.005));
+      dragStartX = e.clientX;
+    });
+    window.addEventListener("pointerup", (e) => {
+      if (!isDragging) return;
+      isDragging = false;
+      if (movedDist < 6) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        for (const box of hitBoxes) {
+          if (x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h) {
+            const d = loadData();
+            d.garden.selId = box.id;
+            saveData(d);
+            triggerEffect("select", box.idx);
+            render();
+            break;
+          }
+        }
+      }
+    });
+
+    const grassTufts = new Array(
+      { rx: 0.12, ry: 0.56 }, { rx: 0.24, ry: 0.48 }, { rx: 0.38, ry: 0.44 },
+      { rx: 0.52, ry: 0.43 }, { rx: 0.67, ry: 0.45 }, { rx: 0.82, ry: 0.50 },
+      { rx: 0.91, ry: 0.58 }, { rx: 0.16, ry: 0.78 }, { rx: 0.85, ry: 0.76 }
+    );
+
+    const butterflies = new Array(
+      { color: "#D97736", speed: 1.4, cx: 0.22, cy: 0.32, rx: 68, ry: 22, phase: 0 },
+      { color: "#334155", speed: 1.8, cx: 0.78, cy: 0.26, rx: 58, ry: 18, phase: 2.1 },
+      { color: "#EAB308", speed: 1.2, cx: 0.86, cy: 0.36, rx: 50, ry: 20, phase: 4.2 }
+    );
+
+    function triggerEffect(type, targetIdx) {
+      actionFx = { type, targetIdx, progress: 1.0 };
+      particles = new Array();
+      const count = type === "upgrade" ? 22 : 16;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + Math.random() * 0.4;
+        const spd = 1.2 + Math.random() * 2.4;
+        particles.push({
+          ox: (Math.random() - 0.5) * 26,
+          oy: type === "water" ? -55 - Math.random() * 25 : -10,
+          vx: Math.cos(angle) * spd * (type === "water" ? 0.35 : 1),
+          vy: type === "water" ? 2.8 + Math.random() * 1.5 : -2.2 - Math.random() * 2.5,
+          size: 3 + Math.random() * 3.5,
+          phase: Math.random() * 6
+        });
+      }
+    }
+
+    function draw3DBox(cx, cy, w, d, h, topCol, frontCol, sideCol, isDashed) {
+      const skew = viewYaw * 28;
+      const hw = w / 2;
+      const hd = d / 2;
+
+      // 頂面四點
+      const p1 = { x: cx - hw + skew, y: cy - hd };
+      const p2 = { x: cx + hw + skew, y: cy - hd };
+      const p3 = { x: cx + hw - skew, y: cy + hd };
+      const p4 = { x: cx - hw - skew, y: cy + hd };
+
+      if (isDashed) {
+        ctx.save();
+        ctx.setLineDash(new Array(5, 4));
+        ctx.strokeStyle = "rgba(84, 57, 36, 0.55)";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+        ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+        return;
+      }
+
+      // 落地陰影
+      ctx.fillStyle = "rgba(0, 0, 0, 0.14)";
+      ctx.beginPath();
+      ctx.ellipse(cx, cy + h + 4, hw * 1.08, hd * 0.85, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 正面立體厚度
+      ctx.fillStyle = frontCol;
+      ctx.beginPath();
+      ctx.moveTo(p4.x, p4.y);
+      ctx.lineTo(p3.x, p3.y);
+      ctx.lineTo(p3.x, p3.y + h);
+      ctx.lineTo(p4.x, p4.y + h);
+      ctx.closePath();
+      ctx.fill();
+
+      // 側面立體厚度（隨拖曳視角自動顯示左側或右側）
+      ctx.fillStyle = sideCol;
+      ctx.beginPath();
+      if (skew >= 0) {
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p4.x, p4.y);
+        ctx.lineTo(p4.x, p4.y + h); ctx.lineTo(p1.x, p1.y + h);
+      } else {
+        ctx.moveTo(p2.x, p2.y); ctx.lineTo(p3.x, p3.y);
+        ctx.lineTo(p3.x, p3.y + h); ctx.lineTo(p2.x, p2.y + h);
+      }
+      ctx.closePath();
+      ctx.fill();
+
+      // 泥土頂面
+      ctx.fillStyle = topCol;
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      ctx.lineTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    function drawWateringCan(x, y, tilt) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(tilt);
+      // 壺身
+      ctx.fillStyle = "#3B82F6";
+      ctx.beginPath();
+      ctx.roundRect(-16, -12, 26, 22, 6);
+      ctx.fill();
+      // 壺嘴
+      ctx.strokeStyle = "#2563EB";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(-14, 2);
+      ctx.lineTo(-28, -10);
+      ctx.stroke();
+      // 提把
+      ctx.beginPath();
+      ctx.arc(10, -2, 8, -Math.PI / 2, Math.PI / 2);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+        function getTaipeiSkyState() {
+      const tw = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" }));
+      const totalHours = tw.getHours() + tw.getMinutes() / 60;
+      const isNight = totalHours >= 18 || totalHours < 6;
+
+      // 計算太陽或月亮在天空弧線上的進度 (0 = 左側升起, 0.5 = 正上方最高點, 1 = 右側落下)
+      let progress = 0;
+      if (!isNight) {
+        progress = (totalHours - 6) / 12; // 06:00 -> 0, 12:00 -> 0.5, 18:00 -> 1
+      } else {
+        const nightHours = totalHours >= 18 ? totalHours - 18 : totalHours + 6;
+        progress = nightHours / 12; // 18:00 -> 0, 00:00 -> 0.5, 06:00 -> 1
+      }
+      return { isNight, progress, totalHours };
+    }
+
+    function drawScene(t) {
+      const wrap = document.getElementById("canvas-wrap");
+      const w = wrap.clientWidth;
+      const h = wrap.clientHeight;
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      const sky = getTaipeiSkyState();
+      const night = sky.isNight;
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. 隨台灣時間漸變的天空色彩
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, h * 0.75);
+      if (night) {
+        skyGrad.addColorStop(0, "#141E30");
+        skyGrad.addColorStop(1, "#243B55");
+      } else if (sky.totalHours >= 16.5) {
+        // 傍晚黃昏暖色
+        skyGrad.addColorStop(0, "#D9E4EC");
+        skyGrad.addColorStop(1, "#F6D5B0");
+      } else {
+        // 白天晴朗柔和色
+        skyGrad.addColorStop(0, "#DCE6D5");
+        skyGrad.addColorStop(1, "#EEF2E6");
+      }
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      // 2. 隨台灣時間沿著天空弧線移動的「太陽」或「月亮與星星」
+      const arcAngle = Math.PI * (1 - sky.progress); // 從左 (PI) 畫弧到右 (0)
+      const celestialX = w * 0.5 + Math.cos(arcAngle) * (w * 0.38) - viewYaw * 30;
+      const celestialY = h * 0.46 - Math.sin(arcAngle) * (h * 0.34);
+
+      if (night) {
+        // 夜晚閃爍星星
+        ctx.fillStyle = "#FFFBEB";
+        for (let s = 0; s < 14; s++) {
+          const sx = ((s * 73) % 92 + 4) * 0.01 * w;
+          const sy = ((s * 37) % 36 + 6) * 0.01 * h;
+          const blink = 0.35 + Math.abs(Math.sin(t * 2.5 + s)) * 0.65;
+          ctx.globalAlpha = blink;
+          ctx.beginPath();
+          ctx.arc(sx, sy, (s % 2 === 0 ? 1.8 : 1.2), 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // 發光月亮
+        const moonGlow = ctx.createRadialGradient(celestialX, celestialY, 4, celestialX, celestialY, 32);
+        moonGlow.addColorStop(0, "rgba(254, 240, 138, 0.95)");
+        moonGlow.addColorStop(0.5, "rgba(254, 240, 138, 0.25)");
+        moonGlow.addColorStop(1, "transparent");
+        ctx.fillStyle = moonGlow;
+        ctx.beginPath();
+        ctx.arc(celestialX, celestialY, 32, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#FEF08A";
+        ctx.beginPath();
+        ctx.arc(celestialX, celestialY, 13, 0, Math.PI * 2);
+        ctx.fill();
+        // 彎月陰影遮罩
+        ctx.fillStyle = "#1B2A41";
+        ctx.beginPath();
+        ctx.arc(celestialX + 5, celestialY - 3, 11, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        // 發光太陽與光芒
+        const sunPulse = 1 + Math.sin(t * 3) * 0.06;
+        const sunGlow = ctx.createRadialGradient(celestialX, celestialY, 6, celestialX, celestialY, 40 * sunPulse);
+        sunGlow.addColorStop(0, "rgba(251, 191, 36, 0.95)");
+        sunGlow.addColorStop(0.45, "rgba(251, 191, 36, 0.3)");
+        sunGlow.addColorStop(1, "transparent");
+        ctx.fillStyle = sunGlow;
+        ctx.beginPath();
+        ctx.arc(celestialX, celestialY, 40 * sunPulse, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#F59E0B";
+        ctx.beginPath();
+        ctx.arc(celestialX, celestialY, 15, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 3. 3D 山丘草地
+      ctx.beginPath();
+      ctx.ellipse(w * 0.5 - viewYaw * 45, h * 1.18, w * 0.8, h * 0.78, 0, Math.PI, 0);
+      ctx.fillStyle = night ? "#2D3E30" : "#B8C0A2";
+      ctx.fill();
+
+      // 4. 隨風微晃的 3D 立體草叢
+      ctx.strokeStyle = night ? "#4E7A3E" : "#557A42";
+      ctx.lineWidth = 2.5;
+      ctx.lineCap = "round";
+      grassTufts.forEach((g) => {
+        const gx = w * g.rx - viewYaw * 35;
+        const gy = h * g.ry;
+        const sway = Math.sin(t * 2.2 + gx * 0.05) * 3.5;
+        for (let b = -1; b <= 1; b++) {
+          ctx.beginPath();
+          ctx.moveTo(gx + b * 4, gy);
+          ctx.quadraticCurveTo(gx + b * 6 + sway, gy - 12, gx + b * 10 + sway, gy - 22);
+          ctx.stroke();
+        }
+      });
+
+      // 5. 3D 花圃土塊與植物
+      const d = loadData();
+      const g = d.garden;
+      const cur = g.plants.find((p) => p.id === g.selId) || g.plants.at(0);
+      const count = g.plots;
+      const tileW = Math.min(126, (w - 44) / count - 14);
+      const totalW = count * tileW + (count - 1) * 16;
+      const startX = (w - totalW) / 2 + tileW / 2;
+      const baseY = h * 0.61;
+      hitBoxes = new Array();
+
+      for (let i = 0; i < count; i++) {
+        const cx = startX + i * (tileW + 16);
+        let cy = baseY;
+        const plant = g.plants.at(i);
+
+        if (actionFx && actionFx.type === "expand" && actionFx.targetIdx === i) {
+          cy -= Math.pow(actionFx.progress, 2) * 85;
+        }
+
+        draw3DBox(cx, cy, tileW, 24, 16, "#6E4D34", "#543924", "#3E2919",  false);
+
+        if (plant) {
+          hitBoxes.push({ id: plant.id, idx: i, x: cx - tileW / 2, y: cy - 55, w: tileW, h: 80 });
+
+          if (plant.id === cur.id) {
+            const pulse = 1 + Math.sin(t * 4) * 0.05;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, tileW * 0.34 * pulse, 8 * pulse, 0, 0, Math.PI * 2);
+            ctx.strokeStyle = "#FFFDF5";
+            ctx.lineWidth = 3.2;
+            ctx.stroke();
+          }
+
+          let py = cy;
+          let swayAngle = Math.sin(t * 1.8 + i) * 0.04;
+          let growScale = 1;
+
+          if (actionFx && actionFx.targetIdx === i) {
+            const p = actionFx.progress;
+            if (actionFx.type === "water") {
+              swayAngle = Math.sin(p * Math.PI * 5) * 0.24;
+              py -= Math.sin(p * Math.PI) * 6;
+            } else if (actionFx.type === "plant") {
+              growScale = 1 - p * 0.75;
+              py -= Math.sin(p * Math.PI) * 14;
+            } else if (actionFx.type === "upgrade") {
+              py -= Math.sin(p * Math.PI) * 22;
+              growScale = 1 + Math.sin(p * Math.PI) * 0.25;
+            } else if (actionFx.type === "select") {
+              py -= Math.sin(p * Math.PI) * 10;
+            }
+          }
+
+          const sc = (0.92 + (plant.lv - 1) * 0.28) * growScale;
+          ctx.save();
+          ctx.translate(cx, py);
+          ctx.rotate(swayAngle);
+
+          ctx.fillStyle = "#3E6B36";
+          ctx.fillRect(-3.5 * sc, -36 * sc, 7 * sc, 36 * sc);
+
+          ctx.fillStyle = "#4D8A42";
+          ctx.beginPath();
+          ctx.moveTo(0, -40 * sc);
+          ctx.lineTo(-20 * sc, -16 * sc);
+          ctx.lineTo(0, -20 * sc);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.fillStyle = "#63AB55";
+          ctx.beginPath();
+          ctx.moveTo(0, -34 * sc);
+          ctx.lineTo(20 * sc, -12 * sc);
+          ctx.lineTo(0, -16 * sc);
+          ctx.closePath();
+          ctx.fill();
+
+          if (plant.lv >= 2) {
+            ctx.beginPath();
+            ctx.arc(0, -42 * sc, 8.5 * sc, 0, Math.PI * 2);
+            ctx.fillStyle = plant.lv >= 3 ? "#F59E0B" : "#F472B6";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(0, -42 * sc, 3.5 * sc, 0, Math.PI * 2);
+            ctx.fillStyle = "#FEF08A";
+            ctx.fill();
+          }
+          ctx.restore();
+
+          if (actionFx && actionFx.targetIdx === i) {
+            if (actionFx.type === "water") {
+              const tilt = -0.45 * Math.sin(actionFx.progress * Math.PI);
+              drawWateringCan(cx + 38, cy - 68, tilt);
+            }
+            particles.forEach((pt) => {
+              pt.ox += pt.vx;
+              pt.oy += pt.vy;
+              if (actionFx.type !== "water") pt.vy += 0.12;
+              ctx.globalAlpha = Math.max(0, actionFx.progress);
+              ctx.beginPath();
+              if (actionFx.type === "water") {
+                ctx.fillStyle = "#38BDF8";
+                ctx.arc(cx + pt.ox, cy + pt.oy, pt.size * 0.75, 0, Math.PI * 2);
+              } else if (actionFx.type === "upgrade") {
+                ctx.fillStyle = "#FACC15";
+                ctx.arc(cx + pt.ox, cy + pt.oy - 25, pt.size, 0, Math.PI * 2);
+              } else {
+                ctx.fillStyle = "#8C6239";
+                ctx.arc(cx + pt.ox, cy + pt.oy, pt.size * 0.85, 0, Math.PI * 2);
+              }
+              ctx.fill();
+              ctx.globalAlpha = 1;
+            });
+          }
+        }
+      }
+
+      if (actionFx) {
+        actionFx.progress -= 0.022;
+        if (actionFx.progress <= 0) actionFx = null;
+      }
+
+      // 6. 拍翅膀飛舞的 3D 蝴蝶（晚上變發光螢火蟲）
+      butterflies.forEach((bf) => {
+        const bx = w * bf.cx + Math.cos(t * bf.speed + bf.phase) * bf.rx - viewYaw * 20;
+        const by = h * bf.cy + Math.sin(t * bf.speed * 1.6 + bf.phase) * bf.ry;
+        const flap = Math.abs(Math.sin(t * 11 + bf.phase));
+
+        if (night) {
+          ctx.beginPath();
+          ctx.arc(bx, by, 4 + flap * 2.5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(253, 224, 71, 0.92)";
+          ctx.fill();
+        } else {
+          ctx.fillStyle = bf.color;
+          ctx.beginPath();
+          ctx.ellipse(bx - 5 * flap, by, 6.5 * flap + 2, 4.2, -0.35, 0, Math.PI * 2);
+          ctx.ellipse(bx + 5 * flap, by, 6.5 * flap + 2, 4.2, 0.35, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+    }
+
+
+    function doOp(type) {
+      const d = loadData();
+      const g = d.garden;
+      let curIdx = g.plants.findIndex((p) => p.id === g.selId);
+      if (curIdx < 0) curIdx = 0;
+      const cur = g.plants.at(curIdx);
+
+      if (type === "water") {
+        if (d.stars < 10) return;
+        d.stars -= 10;
+        triggerEffect("water", curIdx);
+        document.getElementById("op-feedback").textContent = `💧 澆水壺灑下清水，「${cur.name}」開心地晃了晃葉子！`;
+      } else if (type === "plant") {
+        if (d.stars < 20 || g.plants.length >= g.plots) {
+          document.getElementById("op-feedback").textContent = "⚠️ 星星不足 20 顆，或花圃已種滿（請先擴建）！";
+          return;
+        }
+        d.stars -= 20;
+        const nm = NAMES.at(g.plants.length % NAMES.length);
+        const np = { id: Date.now(), name: nm, lv: 1 };
+        g.plants.push(np);
+        g.selId = np.id;
+        triggerEffect("plant", g.plants.length - 1);
+        document.getElementById("op-feedback").textContent = `🌱 泥土翻開，「${nm}」從花圃裡冒出頭來了！`;
+      } else if (type === "expand") {
+        if (d.stars < 30) return;
+        d.stars -= 30;
+        g.plots += 1;
+        triggerEffect("expand", g.plots - 1);
+        document.getElementById("op-feedback").textContent = `🧱 新的立體花圃方塊落下，現在共有 ${g.plots} 格！`;
+      } else if (type === "upgrade") {
+        if (d.stars < 40) return;
+        d.stars -= 40;
+        cur.lv += 1;
+        triggerEffect("upgrade", curIdx);
+        document.getElementById("op-feedback").textContent = `✨ 金色星光環繞，「${cur.name}」升級到等級 ${cur.lv}！`;
+      }
+      saveData(d);
+      render();
+    }
+
+    function resetAll() {
+      localStorage.removeItem(STORAGE_KEY);
+      render();
+    }
+
+    function render() {
+      const d = loadData();
+      const g = d.garden;
+      const dayCount = Object.keys(d.days || {}).length;
+      const cur = g.plants.find((p) => p.id === g.selId) || g.plants.at(0);
+
+      document.getElementById("header-stars").textContent = d.stars;
+      document.getElementById("st-stars").textContent = d.stars;
+      document.getElementById("st-plants").textContent = g.plants.length;
+      document.getElementById("st-plots").textContent = g.plots;
+      document.getElementById("st-days").textContent = `${dayCount} 天`;
+      document.getElementById("stars-msg").textContent = `目前有 ${d.stars} 顆星可以使用（可左右拖曳花圃旋轉 3D 視角）。`;
+      document.getElementById("sel-label").textContent = `已選擇：${cur.name}`;
+      document.getElementById("plant-tag").textContent = `${cur.name}・等級 ${cur.lv}`;
+
+      document.getElementById("op-water").classList.toggle("can-afford", d.stars >= 10);
+      document.getElementById("op-plant").classList.toggle("can-afford", d.stars >= 20);
+      document.getElementById("op-expand").classList.toggle("can-afford", d.stars >= 30);
+      document.getElementById("op-upgrade").classList.toggle("can-afford", d.stars >= 40);
+    }
+
+    let animTime = 0;
+    function loop() {
+      animTime += 0.02;
+      drawScene(animTime);
+      requestAnimationFrame(loop);
+    }
+
+    updateClock();
+    setInterval(updateClock, 30000);
+    render();
+    loop();
+  </script>
+</body>
+</html>

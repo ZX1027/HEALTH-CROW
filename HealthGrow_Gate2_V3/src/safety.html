@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安全關卡｜安心樂活 每日健康花園</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .warn-card { margin-top: 16px; border-radius: 22px; border: 1.5px solid #E6C36A; background: #FDF6DF; padding: 18px; }
+    .warn-pill { display: inline-block; border-radius: 99px; background: #E9A93B; padding: 3px 12px; font-size: 15px; font-weight: 700; color: #4A3406; }
+    .tabs-row { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .tab-btn { min-height: 48px; border-radius: 14px; border: 1.5px solid var(--border-soft); background: #FFF; color: var(--text-deep); font-size: 16px; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: var(--leaf-green); color: #FFF; border-color: var(--leaf-green); }
+
+    .sim-screen { margin-top: 14px; border-radius: 18px; height: 230px; background: #14191F; color: #FFF; position: relative; overflow: hidden; border: 1.5px solid var(--border-soft); display: flex; align-items: center; justify-content: center; }
+    .sim-badge { position: absolute; bottom: 10px; left: 10px; background: rgba(15, 23, 42, 0.82); backdrop-filter: blur(4px); padding: 5px 12px; border-radius: 8px; font-size: 13px; font-weight: 600; z-index: 10; border: 1px solid rgba(255,255,255,0.15); }
+
+    .scene-fire { width: 100%; height: 100%; position: relative; background: linear-gradient(180deg, #2A2421 0%, #3D332E 55%, #26201D 55%, #1A1614 100%); }
+    .corridor-wall-l { position: absolute; left: 0; top: 0; bottom: 0; width: 28%; background: linear-gradient(90deg, #4A3F39, #2E2723); clip-path: polygon(0 0, 100% 22%, 100% 78%, 0 100%); }
+    .corridor-wall-r { position: absolute; right: 0; top: 0; bottom: 0; width: 28%; background: linear-gradient(270deg, #4A3F39, #2E2723); clip-path: polygon(100% 0, 0 22%, 0 78%, 100% 100%); }
+    .exit-sign { position: absolute; top: 26px; left: 50%; transform: translateX(-50%); background: #0F8A44; color: #FFFFFF; font-weight: 900; font-size: 14px; padding: 4px 12px; border-radius: 4px; letter-spacing: 1px; box-shadow: 0 0 18px #10B981, 0 0 32px rgba(16, 185, 129, 0.6); border: 1.5px solid #A7F3D0; z-index: 5; }
+    .fire-glow { position: absolute; bottom: 38px; left: 52%; width: 90px; height: 90px; background: radial-gradient(circle, rgba(255,140,0,0.85) 0%, rgba(220,38,38,0.4) 50%, transparent 75%); animation: flicker 1.2s infinite alternate; z-index: 3; }
+    .smoke-cloud { position: absolute; top: 15px; left: 20%; width: 260px; height: 110px; background: radial-gradient(ellipse, rgba(180,185,190,0.55) 0%, rgba(100,105,110,0.25) 55%, transparent 75%); filter: blur(8px); animation: smokeDrift 4s infinite ease-in-out; z-index: 4; }
+    @keyframes flicker { 0% { transform: scale(0.92); opacity: 0.75; } 100% { transform: scale(1.12); opacity: 1; } }
+    @keyframes smokeDrift { 0%, 100% { transform: translateX(-15px) scale(1); } 50% { transform: translateX(25px) scale(1.1); } }
+
+    .scene-quake { width: 100%; height: 100%; position: relative; background: linear-gradient(180deg, #E8DFD1 0%, #DFD3C3 68%, #A68A6D 68%, #8C7055 100%); animation: roomShake 0.35s infinite ease-in-out; }
+    .quake-window { position: absolute; top: 24px; left: 22%; width: 96px; height: 76px; background: #BAE6FD; border: 5px solid #6B4E35; box-shadow: inset 0 0 10px rgba(0,0,0,0.15); }
+    .quake-lamp { position: absolute; top: 0; left: 54%; width: 4px; height: 42px; background: #333; transform-origin: top center; animation: lampSwing 0.9s infinite alternate ease-in-out; }
+    .quake-lamp::after { content: ""; position: absolute; bottom: -16px; left: -18px; width: 40px; height: 18px; background: #F59E0B; border-radius: 20px 20px 4px 4px; }
+    .quake-table { position: absolute; bottom: 32px; left: 46%; width: 120px; height: 54px; border-top: 8px solid #5C4028; border-left: 8px solid #5C4028; border-right: 8px solid #5C4028; }
+    @keyframes roomShake { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-3px, 1px); } 75% { transform: translate(3px, -1px); } }
+    @keyframes lampSwing { 0% { transform: rotate(-18deg); } 100% { transform: rotate(18deg); } }
+
+    .scene-scam { width: 100%; height: 100%; background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%); display: flex; align-items: center; justify-content: center; }
+    .phone-mockup { width: 220px; background: #111827; border: 3px solid #475569; border-radius: 22px; padding: 14px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.5); }
+    .caller-tag { font-size: 12px; color: #F87171; font-weight: 700; letter-spacing: 0.5px; }
+    .caller-num { font-size: 18px; font-weight: 700; color: #FFF; margin-top: 2px; }
+    .caller-sub { font-size: 12px; color: #94A3B8; margin-top: 2px; }
+    .call-btns { margin-top: 12px; display: flex; justify-content: space-around; }
+    .call-end { width: 38px; height: 38px; border-radius: 50%; background: #DC2626; display: flex; align-items: center; justify-content: center; font-size: 16px; animation: ringPulse 1.2s infinite; }
+    .call-ans { width: 38px; height: 38px; border-radius: 50%; background: #16A34A; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    @keyframes ringPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+    .sim-paused * { animation-play-state: paused !important; }
+    .pause-row { margin-top: 10px; display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--text-muted); }
+    .pause-btn { border: 1.5px solid var(--border-soft); background: #FFF; border-radius: 10px; padding: 6px 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .help-pink { margin-top: 14px; border-radius: 16px; background: #FDF2EF; padding: 14px; }
+    .opt-row { margin-top: 8px; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1.5px solid var(--border-soft); background: #FFF; font-size: 16px; cursor: pointer; }
+    .opt-row.selected { border-color: var(--leaf-green); background: #EEF5F0; font-weight: 700; }
+    .submit-quiz-btn { margin-top: 12px; width: 100%; min-height: 48px; border-radius: 14px; border: none; background: #B8C0B9; color: #FFF; font-size: 17px; font-weight: 700; cursor: pointer; }
+    .submit-quiz-btn.ready { background: var(--leaf-green); }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="index.html" class="brand-box">
+        <div class="brand-icon">🌱</div>
+        <div><div class="brand-title">安心樂活</div><div class="brand-sub">每日健康花園</div></div>
+      </a>
+      <div class="top-star-pill">⭐ <span id="header-stars">0</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>安全關卡</h1>
+    <p class="subtitle">用三個生活情境，練習遇到狀況時可以先做什麼。</p>
+
+    <div class="warn-card">
+      <span class="warn-pill">⚠️ 草稿練習・待專業審查</span>
+      <p style="margin-top:10px; font-size:17px; color:#5C4718; line-height:1.6;">以下題目、情境動畫與解析都還沒經過專業審查，只能當作練習草稿，不是正式的安全指引，也不會發放任何學習點數。實際遇到狀況時，請依現場人員指示，並撥打 110、119 或 165。</p>
+    </div>
+
+    <div class="tabs-row" id="tabs-row"></div>
+
+    <section class="card">
+      <h2 style="font-size:21px; font-weight:700;" id="sc-title"></h2>
+      <p style="margin-top:4px; font-size:16px; color:var(--text-muted);" id="sc-desc"></p>
+      <div class="sim-screen" id="sim-screen"><span class="sim-badge" id="sim-badge"></span></div>
+      <div class="pause-row">
+        <button type="button" class="pause-btn" id="pause-btn" onclick="togglePause()">⏸ 暫停畫面</button>
+        <span id="sim-note"></span>
+      </div>
+      <div class="help-pink">
+        <strong style="color:#8A2C1D; font-size:16px;">求助提醒</strong>
+        <p style="margin-top:4px; color:#7A4438; font-size:16px;" id="sc-help"></p>
+      </div>
+      <p style="margin-top:12px; font-size:15px;"><strong>官方資源：</strong><a id="sc-link" href="#" target="_blank" style="color:var(--leaf-green); font-weight:700;"></a><span style="color:var(--text-muted);">（另開新頁・會連線至外部網站）</span></p>
+    </section>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:20px; font-weight:700;">情境練習</h2>
+        <span style="font-size:14px; color:var(--text-muted);">草稿練習題</span>
+      </div>
+      <p style="margin-top:10px; font-size:18px; font-weight:700;" id="q-text"></p>
+      <div id="q-opts"></div>
+      <button type="button" class="submit-quiz-btn" id="btn-check" onclick="checkAnswer()">請先選擇一個答案</button>
+      <p style="margin-top:8px; font-size:14px; color:var(--text-muted);" id="q-feedback">答錯不扣星星，可以再試一次。</p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px; font-weight:700;">本機練習紀錄</h2>
+      <div id="log-box" style="margin-top:8px; font-size:15px; color:var(--text-muted);">還沒有練習紀錄。每次送出答案後，紀錄會存在這台裝置的瀏覽器。</div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="nav-ico">☀️</span><span>每日冒險</span></a>
+    <a href="outdoor.html" class="bottom-nav-item"><span class="nav-ico">🧭</span><span>戶外探險</span></a>
+    <a href="safety.html" class="bottom-nav-item active"><span class="nav-ico">🛡️</span><span>安全關卡</span></a>
+    <a href="garden.html" class="bottom-nav-item"><span class="nav-ico">🌱</span><span>我的花園</span></a>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "health_garden_data_v1";
+    const DATA = new Array(
+      {
+        id: "fire", title: "公共場所火災", desc: "在商場、車站或餐廳遇到火災時的草稿練習。",
+        sceneHtml: `<div class="scene-fire"><div class="corridor-wall-l"></div><div class="corridor-wall-r"></div><div class="exit-sign">🏃 EXIT 逃生出口</div><div class="smoke-cloud"></div><div class="fire-glow"></div></div>`,
+        badge: "情境示意畫面：公共場所走廊出現煙霧", note: "動態示意：前方冒出煙霧與火光，安全出口指示燈亮起。",
+        help: "聞到煙味或看到火光時，先確認安全出口的方向，不要搭乘電梯；有立即危險請撥 119。",
+        linkText: "內政部消防署 ↗", linkUrl: "https://nfa.gov.tw",
+        quiz: new Array(
+          { q: "1. 在百貨公司聞到燒焦味，並看到遠處有煙，第一步可以做什麼？", opts: new Array("保持冷靜，先看清楚安全出口與逃生方向", "立刻搭乘電梯下樓", "留在原地等人來通知"), ans: 0, exp: "先確認安全出口位置並採低姿勢沿牆逃生，切勿搭乘電梯。" },
+          { q: "2. 逃生走廊開始出現濃煙時，身體姿勢應該怎麼保持？", opts: new Array("站直快速奔跑", "採低姿勢貼近地面沿牆壁移動", "蹲在牆角不動"), ans: 1, exp: "濃煙與高溫會往上飄，靠近地面空氣較清澈且視線較好。" },
+          { q: "3. 若安全梯已被濃煙阻斷無法下樓，應該怎麼辦？", opts: new Array("硬衝穿過濃煙", "退回無煙房間關門並用衣物塞住門縫，撥打 119 求救", "躲進廁所反鎖"), ans: 1, exp: "關門阻隔濃煙並至窗邊揮手或打 119 告知受困位置最安全。" }
+        )
+      },
+      {
+        id: "quake", title: "地震", desc: "在室內突然感受到地面劇烈搖晃時的草稿練習。",
+        sceneHtml: `<div class="scene-quake"><div class="quake-window"></div><div class="quake-lamp"></div><div class="quake-table"></div></div>`,
+        badge: "情境示意畫面：室內客廳劇烈搖晃", note: "動態示意：吊燈劇烈擺盪、地面震動，尋找堅固桌下掩護。",
+        help: "先「趴下、掩護、穩住」保護頭頸部，遠離玻璃窗；災情通報請撥 119。",
+        linkText: "消防防災館 ↗", linkUrl: "https://tfdp.com.tw",
+        quiz: new Array(
+          { q: "1. 在家中客廳突然遇到強烈地震，第一時間應該怎麼做？", opts: new Array("馬上衝出大門往樓下跑", "就地趴下、躲在堅固桌下並保護頭頸部", "先跑去關瓦斯爐"), ans: 1, exp: "搖晃劇烈時移動容易跌倒或被掉落物砸傷，應先就地掩護。" },
+          { q: "2. 躲在桌子底下時，雙手應該握住哪裡比較穩當？", opts: new Array("雙手抓緊桌腳穩住身體", "雙手抱胸閉眼睛", "拿手機錄影"), ans: 0, exp: "抓住桌腳可避免桌子隨地震滑開，確保頭部持續受保護。" },
+          { q: "3. 等地震搖晃停止後，離開室內前要注意什麼？", opts: new Array("立刻搭電梯下樓", "先確認瓦斯與電源關閉，穿好鞋子防碎玻璃再走樓梯", "直接赤腳衝出門"), ans: 1, exp: "地上常有震碎的玻璃或物品，穿鞋防割傷且切勿搭電梯。" }
+        )
+      },
+      {
+        id: "scam", title: "疑似詐騙", desc: "接到自稱檢警或親友急需匯款電話時的草稿練習。",
+        sceneHtml: `<div class="scene-scam"><div class="phone-mockup"><div class="caller-tag">⚠️ 境外來電警示</div><div class="caller-num">+886 2-2345-6789</div><div class="caller-sub">自稱：台北地檢署書記官</div><div class="call-btns"><div class="call-end">📵</div><div class="call-ans">📞</div></div></div></div>`,
+        badge: "情境示意畫面：陌生境外來電要求保密轉帳", note: "動態示意：手機響起陌生境外來電，自稱檢警要求保密轉帳。",
+        help: "凡是要求操作 ATM 或交付存摺印章都是詐騙！請直接掛斷並撥打 165 反詐騙專線。",
+        linkText: "165 全民防騙網 ↗", linkUrl: "https://npa.gov.tw",
+        quiz: new Array(
+          { q: "1. 接到電話說健保卡被盜用、要你領錢交給檢察官保管，該怎麼辦？", opts: new Array("照指示去領錢免得被抓", "直接掛斷電話，向家人確認並撥打 165 查證", "在電話中報出銀行帳號"), ans: 1, exp: "政府與檢警絕不會在電話中要求監管帳戶或交付現金。" },
+          { q: "2. 網購客服來電說『誤設分期扣款』，請你去操作 ATM 解除設定，這是真的嗎？", opts: new Array("是真的，趕快去操作", "這是典型詐騙，ATM 沒有任何解除分期功能", "把提款卡密碼告訴對方請他幫忙"), ans: 1, exp: "ATM 只能轉帳與提款，絕無解除分期設定的功能。" },
+          { q: "3. 接到顯示「+886」開頭的陌生來電，自稱親友換電話急需借錢，該怎麼做？", opts: new Array("先匯款過去救急", "掛斷後改撥親友原本舊電話號碼或向其他家人查證", "用LINE轉帳給對方"), ans: 1, exp: "來電顯示有「+」號多為境外篡改號碼，務必用舊電話親自查證。" }
+        )
+      }
+    );
+
+    let curIdx = 0; let qIdx = 0; let pickedOpt = null; let paused = false;
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const d = raw ? JSON.parse(raw) : { stars: 0, days: {} };
+      if (!d.safety) d.safety = new Array();
+      return d;
+    }
+    function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+    function togglePause() {
+      paused = !paused;
+      document.getElementById("sim-screen").classList.toggle("sim-paused", paused);
+      document.getElementById("pause-btn").textContent = paused ? "▶️ 繼續畫面" : "⏸ 暫停畫面";
+    }
+    function pickOption(idx) {
+      pickedOpt = idx;
+      document.querySelectorAll(".opt-row").forEach((el, i) => {
+        el.classList.toggle("selected", i === idx);
+        el.firstChild.textContent = i === idx ? "◉ " : "○ ";
+      });
+      const btn = document.getElementById("btn-check");
+      btn.classList.add("ready");
+      btn.textContent = "送出答案";
+    }
+        function checkAnswer() {
+      if (pickedOpt === null) return;
+      const sc = DATA.at(curIdx);
+      const item = sc.quiz.at(qIdx);
+      const ok = pickedOpt === item.ans;
+      const d = loadData();
+      const fb = document.getElementById("q-feedback");
+
+      if (ok) {
+        d.safety.unshift(`✅ ${sc.title}（第${qIdx + 1}題・答對）`);
+        saveData(d);
+        const nextBtn = qIdx < sc.quiz.length - 1
+          ? `<button type="button" onclick="nextQuestion()" style="margin-left:10px;padding:6px 14px;border-radius:10px;border:none;background:var(--leaf-green);color:#FFF;font-size:15px;font-weight:700;cursor:pointer;">下一題 ➔</button>`
+          : `<span style="display:inline-block;margin-left:8px;font-weight:700;color:var(--leaf-green);">🎉 本情境 3 題全部答對囉！</span>`;
+        fb.style.cssText = "margin-top:12px; padding:14px; border-radius:14px; background:#E6F4EA; color:#1E6F3D; font-size:17px; line-height:1.5;";
+        fb.innerHTML = `<strong>✅ 答對了！真棒！</strong><br>${item.exp} ${nextBtn}`;
+      } else {
+        d.safety.unshift(`❌ ${sc.title}（第${qIdx + 1}題・再想想）`);
+        saveData(d);
+        fb.style.cssText = "margin-top:12px; padding:14px; border-radius:14px; background:#FCE8E6; color:#B71C1C; font-size:17px; line-height:1.5;";
+        fb.innerHTML = `<strong>❌ 這個選項不太安全喔，請再想想看！</strong><br>沒關係、不會扣星星，請重新點選上面其他選項再試一次。`;
+      }
+      renderLogs();
+    }
+
+    function nextQuestion() {
+      const sc = DATA.at(curIdx);
+      qIdx = (qIdx + 1) % sc.quiz.length;
+      pickedOpt = null;
+      render();
+    }
+    function renderLogs() {
+      const d = loadData();
+      document.getElementById("header-stars").textContent = d.stars;
+      const box = document.getElementById("log-box");
+      box.innerHTML = d.safety.length === 0 ? "還沒有練習紀錄。每次送出答案後，紀錄會存在這台裝置的瀏覽器。" : d.safety.slice(0, 8).join("<br>");
+    }
+    function render() {
+      const sc = DATA.at(curIdx);
+      const item = sc.quiz.at(qIdx);
+      const tabs = document.getElementById("tabs-row");
+      tabs.innerHTML = "";
+      DATA.forEach((s, i) => {
+        const b = document.createElement("button");
+        b.className = `tab-btn ${i === curIdx ? "active" : ""}`;
+        b.textContent = s.title;
+        b.onclick = () => { curIdx = i; qIdx = 0; pickedOpt = null; render(); };
+        tabs.appendChild(b);
+      });
+      document.getElementById("sc-title").textContent = sc.title;
+      document.getElementById("sc-desc").textContent = sc.desc;
+      document.getElementById("sim-screen").innerHTML = `${sc.sceneHtml}<span class="sim-badge">${sc.badge}</span>`;
+      document.getElementById("sim-note").textContent = sc.note;
+      document.getElementById("sc-help").textContent = sc.help;
+      const lk = document.getElementById("sc-link");
+      lk.textContent = sc.linkText; lk.href = sc.linkUrl;
+
+      const badgeSpan = document.querySelector("#q-text").previousElementSibling.querySelector("span");
+      if (badgeSpan) badgeSpan.textContent = `第 ${qIdx + 1} / ${sc.quiz.length} 題`;
+      document.getElementById("q-text").textContent = item.q;
+      const optsBox = document.getElementById("q-opts");
+      optsBox.innerHTML = "";
+      item.opts.forEach((txt, i) => {
+        const row = document.createElement("div");
+        row.className = "opt-row";
+        row.innerHTML = `<span>○ </span><span>${txt}</span>`;
+        row.onclick = () => pickOption(i);
+        optsBox.appendChild(row);
+      });
+      const btn = document.getElementById("btn-check");
+      btn.classList.remove("ready"); btn.textContent = "請先選擇一個答案";
+      document.getElementById("q-feedback").textContent = "答錯不扣星星，可以再試一次。";
+      renderLogs();
+    }
+    render();
+  </script>
+</body>
+</html>
