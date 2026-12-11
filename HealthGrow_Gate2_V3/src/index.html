@@ -1,289 +1,406 @@
-<!doctype html>
-<html lang="zh-Hant">
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#fff9ef">
-  <title>安心樂活｜每日健康花園</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="../data/scenario-bank.js" defer></script>
-  <script src="app.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日冒險｜安心樂活 每日健康花園</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .hero-card { border-radius: 24px; border: 1.5px solid var(--border-soft); background: var(--bg-hero); padding: 22px; }
+    .date-label { font-size: 17px; font-weight: 600; color: var(--text-muted); }
+    .stats-row { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 28px; }
+    .star-count { margin-top: 4px; display: flex; align-items: center; gap: 8px; font-size: 36px; font-weight: 700; line-height: 1; }
+    .progress-wrap { min-width: 190px; flex: 1; }
+    .progress-header { display: flex; justify-content: space-between; font-size: 17px; color: var(--text-muted); }
+    .progress-header strong { color: var(--leaf-green); }
+    .progress-track { margin-top: 8px; height: 14px; width: 100%; border-radius: 99px; background: rgba(255, 255, 255, 0.85); overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; border-radius: 99px; background: var(--leaf-green); transition: width 0.5s ease; }
+    .hero-desc { margin-top: 18px; font-size: 18px; line-height: 1.6; }
+
+    .countdown-banner {
+      margin-top: 16px; background: #FFF; border: 1px solid var(--border-soft);
+      border-radius: 18px; padding: 14px 18px; font-size: 17px; display: flex; align-items: flex-start; gap: 10px;
+    }
+
+    .section-heading { margin: 24px 4px 12px; font-size: 22px; font-weight: 700; }
+    .tasks-grid { display: grid; gap: 16px; }
+    .task-card { background: #FFF; border: 1.5px solid var(--border-soft); border-radius: 22px; padding: 20px; box-shadow: var(--shadow); }
+    .task-card.completed { border-color: var(--leaf-green); background: #FAFDFB; }
+
+    .task-header { display: flex; align-items: center; gap: 10px; }
+    .task-ico-box {
+      width: 36px; height: 36px; border-radius: 10px; background: #F4EFE6;
+      display: flex; align-items: center; justify-content: center; font-size: 18px;
+    }
+    .task-title { font-size: 21px; font-weight: 700; }
+    .badge { font-size: 14px; font-weight: 700; padding: 3px 12px; border-radius: 99px; background: #F3EFE6; color: var(--text-muted); }
+    .badge.done { background: #DCFCE7; color: #15803D; }
+    .task-sub { margin-top: 6px; font-size: 16px; color: var(--text-muted); }
+    .field-label { margin-top: 14px; font-size: 16px; font-weight: 700; }
+
+    /* 7 格活動單選 & 4 格用藥複選 */
+    .choice-grid-2 { margin-top: 10px; display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 560px) { .choice-grid-2 { grid-template-columns: repeat(2, 1fr); } }
+    .pill-choice {
+      border: 1.5px solid var(--border-soft); border-radius: 14px; padding: 13px 14px;
+      background: #FFF; font-size: 17px; font-weight: 600; color: var(--text-deep);
+      text-align: left; cursor: pointer; display: flex; align-items: center; gap: 8px;
+    }
+    .pill-choice.active { border-color: var(--leaf-green); background: #EEF5F0; color: var(--leaf-green); }
+
+    /* 血壓雙欄輸入 */
+    .bp-grid { margin-top: 10px; display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 560px) { .bp-grid { grid-template-columns: repeat(2, 1fr); } }
+    .bp-input {
+      margin-top: 6px; width: 100%; padding: 13px 14px; border: 1.5px solid var(--border-soft);
+      border-radius: 14px; background: #F8F6F1; font-size: 19px; color: var(--text-deep);
+    }
+
+    /* 飲食 5 格拍照上傳框 */
+    .meal-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 560px) { .meal-grid { grid-template-columns: repeat(3, 1fr); } }
+    .meal-box {
+      border: 1.5px solid var(--border-soft); border-radius: 16px; padding: 12px; background: #FFF;
+    }
+    .meal-name { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .photo-drop {
+      border: 1.5px dashed #C7C1B2; border-radius: 12px; height: 106px; background: #FAF8F4;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--text-muted); font-size: 15px; overflow: hidden; position: relative;
+    }
+    .photo-drop img { width: 100%; height: 100%; object-fit: cover; }
+
+    .save-record-btn {
+      margin-top: 16px; background: var(--leaf-green); color: #FFF; border: none;
+      border-radius: 14px; padding: 12px 22px; font-size: 17px; font-weight: 700; cursor: pointer;
+    }
+    .save-record-btn:hover { background: var(--leaf-hover); }
+
+    .history-item {
+      margin-top: 10px; background: #F6F3EC; border-radius: 12px; padding: 12px 16px;
+      font-size: 16px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;
+    }
+    .toast {
+      position: fixed; top: 80px; left: 50%; transform: translateX(-50%);
+      background: var(--text-deep); color: #FFF; padding: 10px 22px; border-radius: 99px;
+      font-size: 16px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.3s; z-index: 99;
+    }
+    .toast.show { opacity: 1; }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">跳到主要內容</a>
-  <header class="site-header">
-    <a class="brand" href="#main-content" aria-label="安心樂活首頁">
-      <img src="../assets/images/logo-icon.svg" alt="">
-      <span>安心樂活<small>完成每日任務，一起點亮花園！</small></span>
-    </a>
-    <div class="header-summary">
-      <span id="today-date" class="date-label"></span>
-      <span class="points-pill"><span aria-hidden="true">⭐</span> <span id="header-points">0</span> 顆星</span>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="index.html" class="brand-box">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <div class="brand-title">安心樂活</div>
+          <div class="brand-sub">每日健康花園</div>
+        </div>
+      </a>
+      <div class="top-star-pill">⭐ <span id="header-stars">0</span></div>
     </div>
   </header>
 
-  <main id="main-content">
-    <div id="storage-warning" class="notice notice-error" role="alert" hidden>
-      <strong>本機資料目前無法使用</strong>
-      <p id="storage-warning-text"></p>
-      <button id="reset-data" class="button button-secondary" type="button">確認清除本機資料並重新開始</button>
+  <main class="container">
+    <section class="hero-card">
+      <p class="date-label" id="today-label">載入日期中...</p>
+      <h1 style="margin-top:4px;">今天的健康花園</h1>
+      <div class="stats-row">
+        <div>
+          <p style="font-size:17px; color:var(--text-muted);">星星餘額</p>
+          <p class="star-count">⭐ <span id="star-balance">0</span></p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>今日進度</span>
+            <strong id="progress-text">0 / 4 類</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-bar"></div>
+          </div>
+        </div>
+      </div>
+      <p class="hero-desc">每類紀錄每天第一次儲存可以得到 10 顆星。任務可以略過，中斷也不會扣星星。</p>
+    </section>
+
+    <div class="countdown-banner">
+      <span>🕒</span>
+      <span id="countdown-text">今天的紀錄隨時可以修改或取消。計算剩餘時間中...</span>
     </div>
-    <div id="app-message" class="app-message" role="status" aria-live="polite" hidden></div>
 
-    <section id="view-today" class="view" aria-labelledby="today-title">
-      <div class="game-hero">
-        <div class="hero-copy">
-          <p class="game-level"><span aria-hidden="true">🌼</span> 每日委託・花園探險隊</p>
-          <h1 id="today-title">今天的花園冒險！</h1>
-          <p class="intro">完成適合自己的小任務，收集星星，讓花園一天天長大。</p>
+    <h2 class="section-heading">今日任務</h2>
+    <div class="tasks-grid">
+      <!-- 1. 活動 -->
+      <section class="task-card" id="card-activity">
+        <div class="task-header">
+          <div class="task-ico-box">👣</div>
+          <h3 class="task-title">活動</h3>
+          <span class="badge" id="badge-activity">○ 未記錄</span>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <img src="../assets/images/chibi-gardener.svg" alt="">
-          <span class="hero-sparkle sparkle-one">✦</span>
-          <span class="hero-sparkle sparkle-two">✧</span>
-          <span class="hero-mascot">🌱</span>
-        </div>
-        <div class="daily-progress" aria-label="今日冒險進度">
-          <div class="progress-title"><span>今日冒險進度</span><strong id="progress-count">0 / 4</strong></div>
-          <progress id="progress-bar" value="0" max="4">0 / 4</progress>
-          <span class="progress-caption">完成小任務，一起收集星星！</span>
-        </div>
-      </div>
-
-      <div class="notice notice-info">
-        <strong>安心提醒</strong>
-        <p>紀錄與壓縮後的餐點照片只保存在這部裝置，不會上傳或辨識。血壓欄位僅檢查輸入格式，不提供判讀或診斷；拍照時避免拍到人臉或個人資料。</p>
-      </div>
-
-      <div class="task-grid">
-        <article class="task-card" data-task-card="activity">
-          <div class="quest-ribbon"><span class="quest-label">每日任務 01</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
-          <div class="task-heading">
-            <img src="../assets/images/chibi-walk.svg" alt="">
-            <div><h2>活力充電</h2><p>步行或做適合自己的替代活動</p></div>
-            <span class="task-status" data-status-for="activity">尚未完成</span>
-          </div>
-          <form data-task-form="activity">
-            <fieldset>
-              <legend>選一個今天做過的活動</legend>
-              <label class="choice"><input type="radio" name="activityType" value="walk" required> 步行</label>
-              <label class="choice"><input type="radio" name="activityType" value="alternative" required> 替代活動</label>
-            </fieldset>
-            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="activity" type="button" hidden>取消今日完成</button></div>
-            <p class="form-message" data-message-for="activity" aria-live="polite"></p>
-          </form>
-        </article>
-
-        <article class="task-card" data-task-card="bp">
-          <div class="quest-ribbon"><span class="quest-label">每日任務 02</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
-          <div class="task-heading">
-            <img src="../assets/images/chibi-heart.svg" alt="">
-            <div><h2>健康觀察站</h2><p>記下量測數字，不判讀、可略過</p></div>
-            <span class="task-status" data-status-for="bp">尚未完成</span>
-          </div>
-          <form data-task-form="bp">
-            <fieldset>
-              <legend>輸入整數（mmHg）</legend>
-              <div class="bp-fields">
-                <label>收縮壓<input name="systolic" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 120" required><span>mmHg</span></label>
-                <span class="bp-divider" aria-hidden="true">／</span>
-                <label>舒張壓<input name="diastolic" type="number" inputmode="numeric" min="1" step="1" placeholder="例如 80" required><span>mmHg</span></label>
-              </div>
-            </fieldset>
-            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="bp" type="button" hidden>取消今日完成</button></div>
-            <p class="form-message" data-message-for="bp" aria-live="polite"></p>
-          </form>
-        </article>
-
-        <article class="task-card" data-task-card="med">
-          <div class="quest-ribbon"><span class="quest-label">每日任務 03</span><span class="reward-badge">完成後 +10 ⭐</span></div>
-          <div class="task-heading">
-            <img src="../assets/images/chibi-medicine.svg" alt="">
-            <div><h2>照顧小提醒</h2><p>依個人安排記錄，不用填藥名或劑量</p></div>
-            <span class="task-status" data-status-for="med">尚未完成</span>
-          </div>
-          <form data-task-form="med">
-            <fieldset>
-              <legend>今天已依個人安排完成的用藥時段</legend>
-              <div class="med-time-grid">
-                <label class="choice"><input type="checkbox" name="medTimes" value="morning"> 早上</label>
-                <label class="choice"><input type="checkbox" name="medTimes" value="noon"> 中午</label>
-                <label class="choice"><input type="checkbox" name="medTimes" value="evening"> 晚上</label>
-                <label class="choice"><input type="checkbox" name="medTimes" value="bedtime"> 睡前</label>
-              </div>
-              <p class="task-hint">只勾選依個人處方／安排的時段；沒有安排可略過。本功能只做紀錄，不提供用藥建議。</p>
-            </fieldset>
-            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="med" type="button" hidden>取消今日完成</button></div>
-            <p class="form-message" data-message-for="med" aria-live="polite"></p>
-          </form>
-        </article>
-
-        <article class="task-card" data-task-card="diet">
-          <div class="quest-ribbon"><span class="quest-label">每日任務 04</span><span class="reward-badge">首次完成 +10 ⭐</span></div>
-          <div class="task-heading">
-            <img src="../assets/images/chibi-bento.svg" alt="">
-            <div><h2>彩虹餐桌</h2><p>花一點時間觀察今天的飲食</p></div>
-            <span class="task-status" data-status-for="diet">尚未完成</span>
-          </div>
-          <form data-task-form="diet">
-            <fieldset>
-              <legend>把今天的餐點拍下來</legend>
-              <p class="task-hint">每個時段可拍照或選一張；選取後會縮小並立即保存在本機，可替換或移除，不會上傳或辨識。</p>
-              <div class="meal-photo-grid">
-                <div class="meal-photo-card">
-                  <h3>早餐</h3>
-                  <label for="meal-photo-breakfast">拍照或選照片</label>
-                  <input id="meal-photo-breakfast" class="meal-photo-input" data-meal-photo="breakfast" type="file" accept="image/*" capture="environment" aria-label="早餐照片，拍照或從相簿選取">
-                  <img data-meal-preview="breakfast" alt="早餐照片預覽" hidden>
-                  <p data-meal-photo-status="breakfast" aria-live="polite">尚未拍照</p>
-                  <button class="button button-text" data-remove-meal-photo="breakfast" type="button" hidden>移除照片</button>
-                </div>
-                <div class="meal-photo-card">
-                  <h3>午餐</h3>
-                  <label for="meal-photo-lunch">拍照或選照片</label>
-                  <input id="meal-photo-lunch" class="meal-photo-input" data-meal-photo="lunch" type="file" accept="image/*" capture="environment" aria-label="午餐照片，拍照或從相簿選取">
-                  <img data-meal-preview="lunch" alt="午餐照片預覽" hidden>
-                  <p data-meal-photo-status="lunch" aria-live="polite">尚未拍照</p>
-                  <button class="button button-text" data-remove-meal-photo="lunch" type="button" hidden>移除照片</button>
-                </div>
-                <div class="meal-photo-card">
-                  <h3>晚餐</h3>
-                  <label for="meal-photo-dinner">拍照或選照片</label>
-                  <input id="meal-photo-dinner" class="meal-photo-input" data-meal-photo="dinner" type="file" accept="image/*" capture="environment" aria-label="晚餐照片，拍照或從相簿選取">
-                  <img data-meal-preview="dinner" alt="晚餐照片預覽" hidden>
-                  <p data-meal-photo-status="dinner" aria-live="polite">尚未拍照</p>
-                  <button class="button button-text" data-remove-meal-photo="dinner" type="button" hidden>移除照片</button>
-                </div>
-                <div class="meal-photo-card">
-                  <h3>點心</h3>
-                  <label for="meal-photo-snack">拍照或選照片</label>
-                  <input id="meal-photo-snack" class="meal-photo-input" data-meal-photo="snack" type="file" accept="image/*" capture="environment" aria-label="點心照片，拍照或從相簿選取">
-                  <img data-meal-preview="snack" alt="點心照片預覽" hidden>
-                  <p data-meal-photo-status="snack" aria-live="polite">尚未拍照</p>
-                  <button class="button button-text" data-remove-meal-photo="snack" type="button" hidden>移除照片</button>
-                </div>
-                <div class="meal-photo-card">
-                  <h3>消夜</h3>
-                  <label for="meal-photo-late-snack">拍照或選照片</label>
-                  <input id="meal-photo-late-snack" class="meal-photo-input" data-meal-photo="lateSnack" type="file" accept="image/*" capture="environment" aria-label="消夜照片，拍照或從相簿選取">
-                  <img data-meal-preview="lateSnack" alt="消夜照片預覽" hidden>
-                  <p data-meal-photo-status="lateSnack" aria-live="polite">尚未拍照</p>
-                  <button class="button button-text" data-remove-meal-photo="lateSnack" type="button" hidden>移除照片</button>
-                </div>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>今天有留意自己的飲食嗎？</legend>
-              <label class="choice"><input type="checkbox" name="reviewed" value="yes"> 有，我完成觀察了</label>
-            </fieldset>
-            <div class="task-actions"><button class="button button-primary" type="submit">完成任務</button><button class="button button-text" data-cancel-task="diet" type="button" hidden>取消今日完成</button></div>
-            <p class="form-message" data-message-for="diet" aria-live="polite"></p>
-          </form>
-        </article>
-      </div>
-
-      <section class="summary-strip" aria-label="今日養成摘要">
-        <div><span class="summary-icon" aria-hidden="true">⭐</span><p><strong id="today-earned">0 顆星</strong><span>今日收集</span></p></div>
-        <div><span class="summary-icon" aria-hidden="true">🌱</span><p><strong id="streak-count">0 天</strong><span>連續冒險</span></p></div>
-        <button id="go-garden" class="button button-secondary" type="button" data-go-view="garden">前往我的花園 →</button>
+        <p class="task-sub">選一種今天最主要的活動，只做紀錄，不計算運動效果。</p>
+        <p class="field-label">今天的活動方式</p>
+        <div class="choice-grid-2" id="activity-grid"></div>
+        <button type="button" class="save-record-btn" onclick="saveActivity()">儲存紀錄</button>
       </section>
+
+      <!-- 2. 血壓 -->
+      <section class="task-card" id="card-bp">
+        <div class="task-header">
+          <div class="task-ico-box">💗</div>
+          <h3 class="task-title">血壓</h3>
+          <span class="badge" id="badge-bp">○ 未記錄</span>
+        </div>
+        <p class="task-sub">只做數字紀錄，不提供任何健康判讀或建議。</p>
+        <div class="bp-grid">
+          <div>
+            <label class="field-label" style="display:block; margin-top:0;">收縮壓（高）</label>
+            <input type="number" class="bp-input" id="bp-sys" placeholder="例如 120" />
+          </div>
+          <div>
+            <label class="field-label" style="display:block; margin-top:0;">舒張壓（低）</label>
+            <input type="number" class="bp-input" id="bp-dia" placeholder="例如 80" />
+          </div>
+        </div>
+        <p style="margin-top:8px; font-size:15px; color:var(--text-muted);">只檢查是否為正整數，以及收縮壓是否大於舒張壓。</p>
+                <button type="button" class="save-record-btn" onclick="saveBP()">儲存紀錄</button>
+        <div id="bp-alert" style="display:none; margin-top:12px; padding:14px 16px; border-radius:14px; font-size:17px; line-height:1.6;"></div>
+
+
+      <!-- 3. 用藥時段 -->
+      <section class="task-card" id="card-med">
+        <div class="task-header">
+          <div class="task-ico-box">💊</div>
+          <h3 class="task-title">用藥時段</h3>
+          <span class="badge" id="badge-med">○ 未記錄</span>
+        </div>
+        <p class="task-sub">只記錄時段，不填寫藥品名稱或劑量，也不會提供用藥提醒。</p>
+        <p class="field-label">今天已完成哪些時段？</p>
+        <div class="choice-grid-2" id="med-grid"></div>
+        <button type="button" class="save-record-btn" onclick="saveMed()">儲存紀錄</button>
+      </section>
+
+      <!-- 4. 飲食 -->
+      <section class="task-card" id="card-diet">
+        <div class="task-header">
+          <div class="task-ico-box">🥗</div>
+          <h3 class="task-title">飲食</h3>
+          <span class="badge" id="badge-diet">○ 未記錄</span>
+        </div>
+        <p class="task-sub">每個時段可以選一張照片。照片只會縮小後存在這台裝置，不會上傳，也不做影像辨識。</p>
+        <div class="meal-grid" id="meal-grid"></div>
+        <p style="margin-top:10px; font-size:16px; color:var(--text-muted);" id="photo-count-text">已選擇 0 張照片。</p>
+        <button type="button" class="save-record-btn" onclick="saveDiet()">儲存紀錄</button>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2 style="font-size:20px; font-weight:700;">昨天的紀錄</h2>
+      <p style="margin-top:4px; font-size:15px; color:var(--text-muted);">紀錄過了就會留在這裡，只做回看，不追溯修改。</p>
+      <div id="history-list" style="margin-top:10px;"></div>
     </section>
-
-    <section id="view-safety" class="view" aria-labelledby="safety-title" hidden>
-      <div class="page-heading">
-        <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span>安心學習，不急著作答</p>
-        <h1 id="safety-title">安全小關卡</h1>
-        <p class="intro">先看本機動畫，再練習 5 題；內容待專業審查，僅供草稿展示。</p>
-      </div>
-      <div class="safety-layout">
-        <div class="scenario-picker" role="group" aria-label="選擇安全情境">
-          <button class="scenario-button is-selected" type="button" data-scenario="fire" aria-pressed="true"><img src="../assets/images/fire-icon.svg" alt=""><span>公共場所火災</span></button>
-          <button class="scenario-button" type="button" data-scenario="quake" aria-pressed="false"><img src="../assets/images/quake-icon.svg" alt=""><span>地震</span></button>
-          <button class="scenario-button" type="button" data-scenario="fraud" aria-pressed="false"><img src="../assets/images/fraud-icon.svg" alt=""><span>疑似詐騙</span></button>
-        </div>
-        <article class="scenario-panel">
-          <span id="scenario-review-status" class="demo-badge">草稿練習・待專業審查</span>
-          <h2 id="scenario-title">公共場所火災</h2>
-          <section class="scenario-media" aria-label="情境動畫與重點">
-            <div class="scenario-animation">
-              <div id="scenario-video" class="scenario-video" aria-label="本機情境動畫畫面"></div>
-              <div class="scenario-animation-controls">
-                <button id="scenario-play" class="button button-primary" type="button" aria-pressed="false">播放情境</button>
-                <button id="scenario-replay" class="button button-secondary" type="button">重看</button>
-                <span id="scenario-step-status" class="scenario-step-status" aria-live="polite"></span>
-              </div>
-              <p id="scenario-video-caption" class="video-caption"></p>
-            </div>
-            <div class="scenario-keypoint-panel">
-              <h3>情境重點</h3>
-              <ul id="scenario-key-points" class="key-points"></ul>
-              <p class="source-note">本機動畫不需連線；官方原片另開 YouTube。題目、動畫重點與解析仍待專業審查。</p>
-            </div>
-          </section>
-          <div class="scenario-question-heading">
-            <p id="scenario-question-count" class="question-count">第 1 題 / 5</p>
-            <p id="scenario-prompt" class="scenario-prompt"></p>
-          </div>
-          <form id="scenario-form">
-            <fieldset id="scenario-options">
-              <legend>選擇你認為合適的答案</legend>
-            </fieldset>
-            <button id="scenario-submit" class="button button-primary" type="submit">記錄草稿作答</button>
-            <p id="scenario-message" class="form-message" aria-live="polite"></p>
-          </form>
-          <div id="scenario-feedback" class="feedback-box" aria-live="polite" hidden></div>
-          <div class="question-navigation" aria-label="題目導覽">
-            <button id="scenario-previous" class="button button-secondary" type="button">上一題</button>
-            <button id="scenario-next" class="button button-secondary" type="button">下一題</button>
-          </div>
-          <div class="help-card"><strong>需要立即協助？</strong><p>若正處於危險，請依所在地官方指引聯絡緊急服務，或向附近工作人員求助。本示範不能取代專業建議。</p></div>
-          <p class="source-note">官方原片：<a id="scenario-source" href="https://www.nfa.gov.tw/" target="_blank" rel="noopener noreferrer">內政部消防署</a>，另開 YouTube 播放；本機情境動畫可離線觀看。</p>
-        </article>
-      </div>
-      <section class="history-section" aria-labelledby="history-title">
-        <h2 id="history-title">練習紀錄</h2>
-        <p id="attempt-count">目前尚無練習紀錄。</p>
-        <ol id="attempt-list" class="attempt-list"></ol>
-      </section>
-    </section>
-
-    <section id="view-garden" class="view" aria-labelledby="garden-title" hidden>
-      <div class="page-heading">
-        <p class="eyebrow"><span class="eyebrow-flower" aria-hidden="true">✿</span>一點一滴，慢慢養成</p>
-        <h1 id="garden-title">我的花園小天地</h1>
-        <p class="intro">用收集到的星星照顧植物、開闢新花圃。今天想怎麼布置呢？</p>
-      </div>
-      <div class="garden-overview">
-        <div class="balance-card"><span class="summary-icon" aria-hidden="true">⭐</span><div><span>我的星星</span><strong><span id="garden-points">0</span> 顆</strong></div><p>完成健康任務就能收集；不看數值、步數或用藥量。</p></div>
-        <div class="garden-scene"><div class="garden-topline"><strong>🌷 花園地圖</strong><span id="garden-capacity">1 格</span></div><div id="garden-grid" class="garden-grid" aria-label="花園植物"></div></div>
-      </div>
-      <section class="garden-care" aria-labelledby="care-title">
-        <h2 id="care-title">花園小舖</h2>
-        <label class="select-label" for="plant-select">先選一株植物</label>
-        <select id="plant-select"></select>
-        <div class="care-grid">
-          <article class="care-card"><span aria-hidden="true">💧</span><h3>澆澆水</h3><p>讓選取的植物精神滿滿</p><button class="button button-secondary" type="button" data-garden-action="water">澆水・10 ⭐</button></article>
-          <article class="care-card"><span aria-hidden="true">🌱</span><h3>種新朋友</h3><p>在空花圃種下一株幼苗</p><button class="button button-secondary" type="button" data-garden-action="plant">種植・20 ⭐</button></article>
-          <article class="care-card"><span aria-hidden="true">🌿</span><h3>擴大花園</h3><p>多開一格，迎接新植物</p><button class="button button-secondary" type="button" data-garden-action="expand">擴建・30 ⭐</button></article>
-          <article class="care-card"><span aria-hidden="true">🌼</span><h3>植物升級</h3><p>讓選取的植物再長大一階</p><button class="button button-secondary" type="button" data-garden-action="upgrade">升級・40 ⭐</button></article>
-        </div>
-        <p id="garden-message" class="form-message" aria-live="polite"></p>
-      </section>
-    </section>
-
-    <details class="data-settings">
-      <summary>資料與設定</summary>
-      <section class="data-tools" aria-label="資料管理">
-        <button id="clear-data" class="button button-text" type="button">清除這部裝置上的所有紀錄</button>
-        <p>紀錄只存在目前瀏覽器；清除後無法復原。</p>
-      </section>
-    </details>
   </main>
 
-  <nav class="bottom-nav" aria-label="主要導覽">
-    <button class="nav-button is-active" type="button" data-view="today"><span aria-hidden="true">☀</span>每日冒險</button>
-    <button class="nav-button" type="button" data-view="safety"><span aria-hidden="true">🛟</span>安全關卡</button>
-    <button class="nav-button" type="button" data-view="garden"><span aria-hidden="true">🌷</span>我的花園</button>
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav-item active"><span class="nav-ico">☀️</span><span>每日冒險</span></a>
+    <a href="outdoor.html" class="bottom-nav-item"><span class="nav-ico">🧭</span><span>戶外探險</span></a>
+    <a href="safety.html" class="bottom-nav-item"><span class="nav-ico">🛡️</span><span>安全關卡</span></a>
+    <a href="garden.html" class="bottom-nav-item"><span class="nav-ico">🌱</span><span>我的花園</span></a>
   </nav>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "health_garden_data_v1";
+    const ACTIVITIES = new Array("👣 散步、走路", "🚲 騎腳踏車", "🤸 體操、伸展", "🏠 做家事、整理環境", "🪜 上下樓梯", "🌻 園藝、曬太陽", "⋯ 其他活動");
+    const MED_SLOTS = new Array("早上", "中午", "晚上", "睡前");
+    const MEALS = new Array("早餐", "午餐", "晚餐", "點心", "消夜");
+
+    let pickedAct = "";
+    let pickedMeds = new Array();
+    let mealPhotos = {};
+
+    function getTaipeiNow() { return new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Taipei" })); }
+    function getTodayKey() {
+      const tw = getTaipeiNow();
+      return `${tw.getFullYear()}-${String(tw.getMonth() + 1).padStart(2, "0")}-${String(tw.getDate()).padStart(2, "0")}`;
+    }
+
+    function updateClockAndDate() {
+      const tw = getTaipeiNow();
+      const weekdays = new Array("日", "一", "二", "三", "四", "五", "六");
+      document.getElementById("today-label").textContent = `${tw.getFullYear()} 年 ${tw.getMonth() + 1} 月 ${tw.getDate()} 日・星期${weekdays.at(tw.getDay())}`;
+      const endOfDay = new Date(tw.getFullYear(), tw.getMonth(), tw.getDate(), 23, 59, 59);
+      const diffMins = Math.max(0, Math.floor((endOfDay - tw) / 60000));
+      document.getElementById("countdown-text").innerHTML = `今天的紀錄隨時可以修改或取消。還剩下 <strong>${Math.floor(diffMins / 60)} 小時 ${diffMins % 60} 分</strong> 可以調整，過了今天 24:00 就會鎖定。`;
+    }
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      return raw ? JSON.parse(raw) : { stars: 0, days: {} };
+    }
+    function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2500);
+    }
+
+    function commitCategory(cat, summary) {
+      const d = loadData();
+      const today = getTodayKey();
+      if (!d.days[today]) d.days[today] = {};
+      const isFirst = !d.days[today][cat];
+      d.days[today][cat] = summary;
+      if (isFirst) { d.stars += 10; showToast("🎉 儲存成功！獲得 +10 顆星 ⭐"); }
+      else { showToast("✅ 已更新今日紀錄！"); }
+      saveData(d);
+      render();
+    }
+
+    function saveActivity() {
+      if (!pickedAct) return showToast("⚠️ 請先選擇一種活動方式");
+      commitCategory("activity", pickedAct);
+    }
+
+        function saveBP() {
+      const sys = Number(document.getElementById("bp-sys").value);
+      const dia = Number(document.getElementById("bp-dia").value);
+      if (!Number.isInteger(sys) || !Number.isInteger(dia) || sys <= 0 || dia <= 0) {
+        return showToast("⚠️ 請輸入正整數血壓值");
+      }
+      if (sys <= dia) {
+        return showToast("⚠️ 收縮壓（高）必須大於舒張壓（低）");
+      }
+
+      const alertBox = document.getElementById("bp-alert");
+      alertBox.style.display = "block";
+
+      if (sys >= 140 || dia >= 90) {
+        alertBox.style.background = "#FCE8E6";
+        alertBox.style.border = "1.5px solid #F5C2C7";
+        alertBox.style.color = "#B71C1C";
+        alertBox.innerHTML = `<strong>⚠️ 溫馨提醒：今日血壓數值偏高（${sys}/${dia} mmHg）</strong><br>建議先坐下休息 5～10 分鐘後再測量一次；若數值持續偏高，或有頭暈、肩頸緊繃、胸悶等不適，<strong>請記得帶著紀錄去給醫生檢查喔！</strong>`;
+      } else if (sys < 90 || dia < 60) {
+        alertBox.style.background = "#FEF3C7";
+        alertBox.style.border = "1.5px solid #FCD34D";
+        alertBox.style.color = "#92400E";
+        alertBox.innerHTML = `<strong>⚠️ 溫馨提醒：今日血壓數值偏低（${sys}/${dia} mmHg）</strong><br>起身或走路時請放慢動作避免頭暈，若感到疲倦或暈眩，<strong>建議前往診所或醫院請醫生評估喔！</strong>`;
+      } else {
+        alertBox.style.background = "#E6F4EA";
+        alertBox.style.border = "1.5px solid #A5D6A7";
+        alertBox.style.color = "#1E6F3D";
+        alertBox.innerHTML = `<strong>✅ 數值平穩（${sys}/${dia} mmHg）</strong><br>今天的血壓紀錄已儲存，請繼續保持規律作息與好心情！`;
+      }
+
+      commitCategory("bp", `收縮壓 ${sys} / 舒張壓 ${dia} mmHg`);
+    }
+
+
+    function saveMed() {
+      if (pickedMeds.length === 0) return showToast("⚠️ 請至少勾選一個用藥時段");
+      commitCategory("med", pickedMeds.join("、"));
+    }
+
+    function handlePhoto(meal, input) {
+      const file = input.files.at(0);
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => { mealPhotos[meal] = e.target.result; renderMeals(); };
+      reader.readAsDataURL(file);
+    }
+
+    function saveDiet() {
+      const count = Object.keys(mealPhotos).length;
+      if (count === 0) return showToast("⚠️ 請至少為一個時段選擇照片");
+      commitCategory("diet", `已記錄 ${count} 餐飲食照片（${Object.keys(mealPhotos).join("、")}）`);
+    }
+
+    function renderChoices() {
+      const actBox = document.getElementById("activity-grid");
+      actBox.innerHTML = "";
+      ACTIVITIES.forEach(item => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill-choice ${pickedAct === item ? "active" : ""}`;
+        btn.innerHTML = `<span>${pickedAct === item ? "◉" : "○"}</span><span>${item}</span>`;
+        btn.onclick = () => { pickedAct = item; renderChoices(); };
+        actBox.appendChild(btn);
+      });
+
+      const medBox = document.getElementById("med-grid");
+      medBox.innerHTML = "";
+      MED_SLOTS.forEach(slot => {
+        const checked = pickedMeds.includes(slot);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `pill-choice ${checked ? "active" : ""}`;
+        btn.innerHTML = `<span>${checked ? "☑" : "☐"}</span><span>${slot}</span>`;
+        btn.onclick = () => {
+          pickedMeds = checked ? pickedMeds.filter(s => s !== slot) : pickedMeds.concat(slot);
+          renderChoices();
+        };
+        medBox.appendChild(btn);
+      });
+    }
+
+    function renderMeals() {
+      const grid = document.getElementById("meal-grid");
+      grid.innerHTML = "";
+      MEALS.forEach(meal => {
+        const box = document.createElement("div");
+        box.className = "meal-box";
+        const imgSrc = mealPhotos[meal];
+        box.innerHTML = `<div class="meal-name">${meal}</div><label class="photo-drop">${imgSrc ? `<img src="${imgSrc}" alt="${meal}" />` : `<span>📷</span><span>選擇照片</span>`}<input type="file" accept="image/*" style="display:none;" onchange="handlePhoto('${meal}', this)" /></label>`;
+        grid.appendChild(box);
+      });
+      document.getElementById("photo-count-text").textContent = `已選擇 ${Object.keys(mealPhotos).length} 張照片。`;
+    }
+
+    function render() {
+      const d = loadData();
+      const today = getTodayKey();
+      const day = d.days[today] || {};
+      document.getElementById("header-stars").textContent = d.stars;
+      document.getElementById("star-balance").textContent = d.stars;
+
+      const keys = new Array("activity", "bp", "med", "diet");
+      const names = { activity: "👣 活動", bp: "💗 血壓", med: "💊 用藥時段", diet: "🥗 飲食" };
+      let done = 0;
+      const list = document.getElementById("history-list");
+      list.innerHTML = "";
+
+      keys.forEach(k => {
+        const card = document.getElementById(`card-${k}`);
+        const badge = document.getElementById(`badge-${k}`);
+        if (day[k]) {
+          done++;
+          card.classList.add("completed");
+          badge.className = "badge done";
+          badge.textContent = "✓ 已記錄";
+          const row = document.createElement("div");
+          row.className = "history-item";
+          row.innerHTML = `<strong>${names[k]}</strong><span>${day[k]}</span>`;
+          list.appendChild(row);
+        } else {
+          card.classList.remove("completed");
+          badge.className = "badge";
+          badge.textContent = "○ 未記錄";
+        }
+      });
+
+      if (done === 0) list.innerHTML = `<p style="color:var(--text-muted); font-size:16px;">今天尚未記錄任何項目。</p>`;
+      document.getElementById("progress-text").textContent = `${done} / 4 類`;
+      document.getElementById("progress-bar").style.width = `${Math.round((done / 4) * 100)}%`;
+      renderChoices();
+      renderMeals();
+    }
+
+    updateClockAndDate();
+    setInterval(updateClockAndDate, 30000);
+    render();
+  </script>
 </body>
 </html>
+

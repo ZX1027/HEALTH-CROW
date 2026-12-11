@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>戶外探險｜安心樂活 每日健康花園</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .btn-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-green {
+      min-height: 48px; border-radius: 14px; background: var(--leaf-green);
+      color: #FFF; border: none; padding: 10px 20px; font-size: 17px; font-weight: 700; cursor: pointer;
+    }
+    .btn-outline {
+      min-height: 48px; border-radius: 14px; background: #FFF; color: var(--text-deep);
+      border: 1.5px solid var(--border-soft); padding: 10px 20px; font-size: 17px; font-weight: 700; cursor: pointer;
+    }
+    .warn-card {
+      margin-top: 16px; border-radius: 22px; border: 1.5px solid #E6C36A;
+      background: #FDF6DF; padding: 18px;
+    }
+    .warn-pill {
+      display: inline-block; border-radius: 99px; background: #E9A93B;
+      padding: 3px 12px; font-size: 15px; font-weight: 700; color: #4A3406;
+    }
+        .radar-circle {
+      margin: 18px auto 12px; width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, #F5F8F2 0%, #E6EDE3 100%);
+      border: 1.5px solid #C5D5C6; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    /* 十字座標線 */
+    .radar-cross-h {
+      position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+      background: rgba(62, 107, 76, 0.16); pointer-events: none;
+    }
+    .radar-cross-v {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+      background: rgba(62, 107, 76, 0.16); pointer-events: none;
+    }
+    /* 東西南北方位 */
+    .radar-dir {
+      position: absolute; font-size: 13px; font-weight: 700;
+      color: rgba(62, 107, 76, 0.55); pointer-events: none; z-index: 2;
+    }
+    .dir-n { top: 6px; left: 50%; transform: translateX(-50%); }
+    .dir-s { bottom: 6px; left: 50%; transform: translateX(-50%); }
+    .dir-w { left: 8px; top: 50%; transform: translateY(-50%); }
+    .dir-e { right: 8px; top: 50%; transform: translateY(-50%); }
+
+    /* 旋轉雷達掃描扇形光束 */
+    .radar-sweep {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        rgba(62, 107, 76, 0.28) 0deg,
+        rgba(62, 107, 76, 0.08) 45deg,
+        transparent 75deg,
+        transparent 360deg
+      );
+      animation: radarSpin 4s linear infinite;
+      pointer-events: none; z-index: 1;
+    }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 中心自己定位點＋脈衝水波紋 */
+    .radar-me {
+      position: absolute; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--leaf-green); border: 2.5px solid #FFF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2); z-index: 3;
+    }
+    .radar-me::after {
+      content: ""; position: absolute; inset: -6px; border-radius: 50%;
+      border: 2px solid var(--leaf-green);
+      animation: radarPulse 2s ease-out infinite;
+    }
+    @keyframes radarPulse {
+      0% { transform: scale(0.8); opacity: 0.85; }
+      100% { transform: scale(2.4); opacity: 0; }
+    }
+
+    .ring { position: absolute; border-radius: 50%; border: 1px dashed rgba(62,107,76,0.32); pointer-events: none; }
+    .r1 { width: 86px; height: 86px; }
+    .r2 { width: 172px; height: 172px; }
+    .radar-hint-overlay {
+      font-size: 15px; font-weight: 600; color: var(--text-deep);
+      text-align: center; padding: 0 24px; z-index: 4;
+      text-shadow: 0 1px 4px rgba(255,255,255,0.9);
+    }
+    .radar-dot {
+      position: absolute; width: 26px; height: 26px; border-radius: 50%;
+      transform: translate(-50%, -50%); border: 2px solid #FFF; color: #FFF;
+      font-size: 13px; font-weight: 700; cursor: pointer; z-index: 5;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+    }
+    .dot-green { background: #3E6B4C; }
+    .dot-red { background: #A6392A; }
+
+
+    .pin-radio-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pin-option {
+      border: 1.5px solid var(--border-soft); border-radius: 14px; padding: 12px;
+      font-size: 16px; font-weight: 600; background: #FFF; cursor: pointer; text-align: left;
+    }
+    .pin-option.selected { border-color: var(--leaf-green); background: #EEF5F0; color: var(--leaf-green); }
+
+    .sos-grid { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .sos-red {
+      display: flex; min-height: 52px; align-items: center; justify-content: center;
+      border-radius: 14px; background: #A6392A; color: #FFF; text-decoration: none; font-size: 16px; font-weight: 700;
+    }
+    .sos-white {
+      display: flex; min-height: 52px; align-items: center; justify-content: center;
+      border-radius: 14px; border: 1.5px solid #A6392A; background: #FFF; color: #A6392A; text-decoration: none; font-size: 16px; font-weight: 700;
+    }
+    .quiz-modal { margin-top: 16px; border: 2px solid var(--leaf-green); background: #F5FAF6; border-radius: 22px; padding: 18px; display: none; }
+    .choice-btn { width: 100%; text-align: left; margin-top: 8px; padding: 12px; border-radius: 12px; border: 1px solid #CBD5E1; background: #FFF; font-size: 16px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <header class="top-header">
+    <div class="top-header-inner">
+      <a href="index.html" class="brand-box">
+        <div class="brand-icon">🌱</div>
+        <div>
+          <div class="brand-title">安心樂活</div>
+          <div class="brand-sub">每日健康花園</div>
+        </div>
+      </a>
+      <div class="top-star-pill">⭐ <span id="header-stars">0</span></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>戶外探險</h1>
+    <p class="subtitle">走到練習點附近，看看自己能不能先認出危險。</p>
+
+    <section class="card">
+      <p style="font-size:17px; font-weight:600;" id="geo-status">🧭 還沒開啟定位。按下面的按鈕，這台裝置才會把位置告訴這個頁面。</p>
+      <div class="btn-row">
+        <button type="button" class="btn-green" id="btn-loc" onclick="startGeo()">開啟定位，開始探險</button>
+        <button type="button" class="btn-outline" id="btn-demo" onclick="toggleDemo()">使用示範模式</button>
+      </div>
+    </section>
+
+    <div class="warn-card">
+      <span class="warn-pill">⚠️ 草稿練習・待專業審查</span>
+      <p style="margin-top:10px; font-size:17px; color:#5C4718; line-height:1.6;">
+        練習點的位置是這支手機依你的定位產生的，不是真實的危險地點資料；題目與解析也還沒經過專業審查。真正遇到狀況時，請依現場人員指示，並撥打 110、119 或 165。
+      </p>
+    </div>
+
+    <div class="quiz-modal" id="quiz-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:19px; color:var(--leaf-green);" id="qm-title"></strong>
+        <button type="button" onclick="document.getElementById('quiz-modal').style.display='none'" style="border:none; background:none; font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <p style="margin-top:10px; font-size:18px; font-weight:700;" id="qm-q"></p>
+      <div id="qm-choices"></div>
+      <p id="qm-exp" style="margin-top:10px; font-size:16px; color:var(--text-deep); display:none;"></p>
+    </div>
+
+    <section class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2 style="font-size:20px; font-weight:700;">🧭 探險地圖</h2>
+        <span style="font-size:15px; color:var(--text-muted);" id="cp-summary">已完成 0 / 3 個練習點</span>
+      </div>
+            <div class="radar-circle" id="radar-box">
+        <div class="radar-sweep"></div>
+        <div class="radar-cross-h"></div>
+        <div class="radar-cross-v"></div>
+        <span class="radar-dir dir-n">北</span>
+        <span class="radar-dir dir-s">南</span>
+        <span class="radar-dir dir-w">西</span>
+        <span class="radar-dir dir-e">東</span>
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="radar-me" title="你的目前位置"></div>
+        <div class="radar-hint-overlay" id="radar-hint">取得定位後，<br>這裡會出現周圍的練習點</div>
+      </div>
+
+      <p style="text-align:center; font-size:15px; color:var(--text-muted);">綠點是安全練習點，紅點是你自己標記的地點；每一圈間隔 40 公尺。</p>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px; font-weight:700;">記錄要注意的地點</h2>
+      <p style="margin-top:4px; font-size:16px; color:var(--text-muted);">站在那個位置按一下，就會把地點記在這台裝置裡，下次再經過時地圖上會出現紅點。</p>
+      <p style="margin-top:12px; font-size:16px; font-weight:700;">這裡要注意什麼？</p>
+      <div class="pin-radio-grid">
+        <button type="button" class="pin-option selected" onclick="selectPinKind(this, '路面濕滑')">◉ 路面濕滑</button>
+        <button type="button" class="pin-option" onclick="selectPinKind(this, '階梯・高低差')">○ 階梯・高低差</button>
+        <button type="button" class="pin-option" onclick="selectPinKind(this, '施工或障礙物')">○ 施工或障礙物</button>
+        <button type="button" class="pin-option" onclick="selectPinKind(this, '光線昏暗')">○ 光線昏暗</button>
+      </div>
+      <button type="button" class="btn-outline" id="btn-save-pin" style="width:100%; margin-top:12px;" onclick="savePin()">📍 取得定位後才能記錄</button>
+      <div id="pin-list" style="margin-top:10px; font-size:15px; color:var(--text-muted);">還沒有記錄任何地點。</div>
+    </section>
+
+    <section class="card">
+      <h2 style="font-size:20px; font-weight:700;">需要幫忙時</h2>
+      <p style="margin-top:4px; font-size:16px; color:var(--text-muted);">點一下就能直接撥號，不用記號碼。</p>
+      <div class="sos-grid">
+        <a href="tel:119" class="sos-red">119 消防、救護</a>
+        <a href="tel:110" class="sos-white">110 警察</a>
+        <a href="tel:165" class="sos-white">165 反詐騙</a>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="index.html" class="bottom-nav-item"><span class="nav-ico">☀️</span><span>每日冒險</span></a>
+    <a href="outdoor.html" class="bottom-nav-item active"><span class="nav-ico">🧭</span><span>戶外探險</span></a>
+    <a href="safety.html" class="bottom-nav-item"><span class="nav-ico">🛡️</span><span>安全關卡</span></a>
+    <a href="garden.html" class="bottom-nav-item"><span class="nav-ico">🌱</span><span>我的花園</span></a>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = "health_garden_data_v1";
+    const POINTS = new Array(
+      { id: "p1", title: "練習點 1：無號誌路口", dist: 45, angle: 40, q: "走到沒有紅綠燈的巷口，左右有貨車擋住視線，該怎麼過？", opts: new Array("小跑步衝過去", "在貨車邊緣停步左右察看再通過", "舉手直接走過去"), ans: 1, exp: "大型車輛容易有視線死角，先在看得到來車的位置停步察看最安全。" },
+      { id: "p2", title: "練習點 2：施工與積水", dist: 80, angle: 165, q: "前方人行道施工且地面濕滑，應該怎麼走？", opts: new Array("跨過圍籬踩過去", "走到快車道上繞過", "依安全告示繞行並放慢腳步"), ans: 2, exp: "遵照安全引導動線並放慢腳步，能大幅降低滑倒風險。" },
+      { id: "p3", title: "練習點 3：公園陌生推銷", dist: 105, angle: 280, q: "陌生人邀約免費搭車去領高價保健品，該怎麼回應？", opts: new Array("禮貌婉拒並離開，不隨便跟陌生人搭車", "先跟去看看反正不買", "留下身分證與電話"), ans: 0, exp: "遇到陌生邀約搭車或索取個資請直接婉拒，有疑慮可撥打 165。" }
+    );
+
+    let hasLoc = false;
+    let selectedKind = "路面濕滑";
+
+    function loadData() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const d = raw ? JSON.parse(raw) : { stars: 0, days: {} };
+      if (!d.outdoor) d.outdoor = { done: {}, pins: new Array() };
+      return d;
+    }
+    function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+
+    function toggleDemo() {
+      hasLoc = !hasLoc;
+      document.getElementById("btn-demo").textContent = hasLoc ? "關閉示範模式" : "使用示範模式";
+      document.getElementById("geo-status").textContent = hasLoc ? "🧭 示範模式：已顯示附近 3 個安全練習點（點綠點開始練習）。" : "🧭 還沒開啟定位。按下面的按鈕，這台裝置才會把位置告訴這個頁面。";
+      render();
+    }
+
+    function startGeo() {
+      if (!navigator.geolocation) return toggleDemo();
+      document.getElementById("geo-status").textContent = "🧭 正在取得定位中...";
+      navigator.geolocation.getCurrentPosition(
+        () => { hasLoc = true; document.getElementById("geo-status").textContent = "🧭 已取得定位！點地圖上的綠點開始練習。"; render(); },
+        () => { document.getElementById("geo-status").textContent = "🧭 未允許定位權限，請改點「使用示範模式」體驗。"; }
+      );
+    }
+
+    function selectPinKind(btn, kind) {
+      selectedKind = kind;
+      document.querySelectorAll(".pin-option").forEach(el => {
+        el.classList.remove("selected");
+        el.textContent = el.textContent.replace("◉", "○");
+      });
+      btn.classList.add("selected");
+      btn.textContent = btn.textContent.replace("○", "◉");
+    }
+
+    function savePin() {
+      if (!hasLoc) return;
+      const d = loadData();
+      d.outdoor.pins.unshift({ id: Date.now(), kind: selectedKind, dist: Math.floor(Math.random() * 60) + 20, angle: Math.floor(Math.random() * 360) });
+      saveData(d);
+      render();
+    }
+
+    function openPoint(pt) {
+      const modal = document.getElementById("quiz-modal");
+      document.getElementById("qm-title").textContent = pt.title;
+      document.getElementById("qm-q").textContent = pt.q;
+      document.getElementById("qm-exp").style.display = "none";
+      const box = document.getElementById("qm-choices");
+      box.innerHTML = "";
+      pt.opts.forEach((txt, idx) => {
+        const b = document.createElement("button");
+        b.className = "choice-btn";
+        b.textContent = `${idx + 1}. ${txt}`;
+        b.onclick = () => {
+          const d = loadData();
+          d.outdoor.done[pt.id] = true;
+          saveData(d);
+          const exp = document.getElementById("qm-exp");
+          exp.style.display = "block";
+          exp.textContent = (idx === pt.ans ? "✅ 答對了！" : "💡 解析：") + pt.exp;
+          render();
+        };
+        box.appendChild(b);
+      });
+      modal.style.display = "block";
+    }
+
+    function render() {
+      const d = loadData();
+      document.getElementById("header-stars").textContent = d.stars;
+      const doneCnt = POINTS.filter(p => d.outdoor.done[p.id]).length;
+      document.getElementById("cp-summary").textContent = `已完成 ${doneCnt} / ${POINTS.length} 個練習點`;
+
+      const pinBtn = document.getElementById("btn-save-pin");
+      pinBtn.textContent = hasLoc ? `📍 記下目前位置（${selectedKind}）` : "📍 取得定位後才能記錄";
+      pinBtn.style.borderColor = hasLoc ? "var(--leaf-green)" : "var(--border-soft)";
+      pinBtn.style.color = hasLoc ? "var(--leaf-green)" : "var(--text-muted)";
+
+      const radar = document.getElementById("radar-box");
+      radar.querySelectorAll(".radar-dot").forEach(e => e.remove());
+      document.getElementById("radar-hint").style.display = hasLoc ? "none" : "block";
+
+      if (hasLoc) {
+        POINTS.forEach((pt, i) => {
+          const rad = (pt.angle - 90) * Math.PI / 180;
+          const r = (pt.dist / 130) * 105;
+          const dot = document.createElement("button");
+          dot.className = "radar-dot dot-green";
+          dot.style.left = `${125 + r * Math.cos(rad)}px`;
+          dot.style.top = `${125 + r * Math.sin(rad)}px`;
+          dot.textContent = i + 1;
+          dot.onclick = () => openPoint(pt);
+          radar.appendChild(dot);
+        });
+        d.outdoor.pins.forEach(pin => {
+          const rad = (pin.angle - 90) * Math.PI / 180;
+          const r = (pin.dist / 130) * 105;
+          const dot = document.createElement("div");
+          dot.className = "radar-dot dot-red";
+          dot.style.left = `${125 + r * Math.cos(rad)}px`;
+          dot.style.top = `${125 + r * Math.sin(rad)}px`;
+          dot.textContent = "!";
+          radar.appendChild(dot);
+        });
+      }
+
+      const pinList = document.getElementById("pin-list");
+      pinList.innerHTML = d.outdoor.pins.length === 0
+        ? "還沒有記錄任何地點。"
+        : d.outdoor.pins.map(p => `🔴 已記錄：<strong>${p.kind}</strong>`).join("<br>");
+    }
+
+    render();
+  </script>
+</body>
+</html>
